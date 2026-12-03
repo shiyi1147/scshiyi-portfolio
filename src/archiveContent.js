@@ -4114,7 +4114,12 @@ const projects = [
       "intro": "我独立完成静态与动态壁纸的制作和优化。静态作品重点调整构图、色彩与光影，动态作品重点处理节奏与画面连贯性。",
       "motionReview": {
         "title": "雪山云光 · 制作复盘",
-        "text": "我调整了镜头视角与云雾动效。成片以雪峰为视觉中心，云层沿山势流动，拉开画面的空间层次。暖光逐渐点亮山脊，让光影变化与云雾的流动形成呼应。"
+        "text": "我调整了镜头视角与云雾动效。成片以雪峰为视觉中心，云层沿山势流动，拉开画面的空间层次。暖光逐渐点亮山脊，让光影变化与云雾的流动形成呼应。",
+        "frames": [
+          {"src": "assets/vcg-motion/sunlit-peak-review-1.webp", "time": "0.5 秒", "caption": "近景框住谷地"},
+          {"src": "assets/vcg-motion/sunlit-peak-review-2.webp", "time": "2.3 秒", "caption": "云雾拉开层次"},
+          {"src": "assets/vcg-motion/sunlit-peak-review-3.webp", "time": "4.3 秒", "caption": "暖光点亮山脊"}
+        ]
       },
       "metricsLabel": "个人日均最终交付约",
       "metrics": [

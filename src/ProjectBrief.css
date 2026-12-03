@@ -32,6 +32,11 @@
 .projectBriefReview {margin-top:20px;padding-top:14px;border-top:1px solid #c7fbe428;}
 .projectBriefReview h4 {margin:0 0 7px;font-size:13px;font-weight:500;color:#d3e6da;}
 .projectBriefReview p {margin:0;font-size:12px;line-height:1.85;color:#b8cec2;}
+.projectBriefReviewFrames {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;}
+.projectBriefReviewFrames figure {margin:0;min-width:0;}
+.projectBriefReviewFrames img {display:block;width:100%;height:auto;}
+.projectBriefReviewFrames figcaption {display:grid;gap:3px;margin-top:7px;font-size:11px;line-height:1.65;color:#b8cec2;}
+.projectBriefReviewFrames figcaption span:first-child {font-variant-numeric:tabular-nums;color:#dbebe1;}
 .projectBriefSelection .projectBriefMotion {gap:9px;border-color:#b8dac84a;background:#c5dfcc; color:#172b22;}
 .projectBriefSelection .projectBriefMotion:hover {background:#deeddf;}
 .projectBriefMotion>span {font-size:10px;opacity:.7;white-space:nowrap;}

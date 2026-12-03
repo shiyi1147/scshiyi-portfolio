@@ -4,6 +4,8 @@
 .immersiveViewSwitch {position:absolute;z-index:9;right:40px;top:104px;display:flex;padding:4px;border:1px solid #cfdfd42d;border-radius:4px;background:#0b1412d9;backdrop-filter:blur(14px);color:#a7b5ac;}
 .immersiveViewSwitch button {display:flex;align-items:center;justify-content:center;gap:9px;min-height:36px;padding:0 15px;border:0;border-radius:2px;background:none;color:inherit;font:inherit;font-size:12px;letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s;}
 .immersiveViewSwitch button[aria-pressed=true] {background:#d7e5da;color:#182720;}
+.immersiveArchiveLabel {display:flex;align-items:center;gap:inherit;}
+.immersiveArchiveAction {display:none;}
 .immersiveViewSwitch button:hover:not([aria-pressed=true]) {color:#edf4ed;background:#d9eadb0a;}
 .immersiveViewSwitch button:focus-visible {outline:2px solid #d5ebd7;outline-offset:3px;}
 .immersiveWork[data-view=overview] {background:#0d1412;color:#e5e9df;}
@@ -61,6 +63,11 @@ body:has(#top[data-view=overview]:not([hidden])) .workAtlasHeader {mix-blend-mod
 @media(max-width:760px) {
  .immersiveViewSwitch {top:213px;right:22px;padding:3px;}
  .immersiveViewSwitch button {min-height:44px;padding:0 12px;gap:7px;font-size:11px;}
+ .immersiveWork[data-view=exhibition] .immersiveViewSwitch button[aria-pressed=true] {background:#20362e;color:#e3f0e8;box-shadow:inset 0 0 0 1px #d7e5da66;}
+ .immersiveWork[data-view=exhibition] .immersiveArchiveLabel {display:none;}
+ .immersiveWork[data-view=exhibition] .immersiveArchiveAction {display:flex;align-items:center;gap:inherit;}
+ .immersiveWork[data-view=exhibition] .immersiveViewSwitch button:last-child {color:#e3f0e8;}
+ .immersiveWork[data-view=exhibition] .immersiveInfo button {display:none;}
  .immersiveWork[data-view=overview] .immersiveViewSwitch {top:79px;}
  .immersiveOverviewTopline {left:22px;top:95px;font-size:9px;letter-spacing:.06em;}
  .immersiveOverviewTopline>span {display:block;margin:5px 0 0;font-size:9px;}

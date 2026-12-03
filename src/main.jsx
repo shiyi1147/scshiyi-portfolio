@@ -284,6 +284,10 @@ function App() {
       <div className="workAtlasResume">
         <p className="workAtlasEyebrow">SELECTED EXPERIENCE</p>
         <div className="workAtlasResumeHeading"><span>2025 - 2026</span><h2>实习经历</h2></div>
+        <nav className="workAtlasResumeCases" aria-label="代表实习案例">
+          <button type="button" onClick={() => openResumeCase('archive-vcg')}>视觉中国 · vivo 壁纸 <ArrowUpRight size={15} aria-hidden="true"/></button>
+          <button type="button" onClick={() => openResumeCase('archive-watchfaces')}>腕间万象 · 智能表盘 <ArrowUpRight size={15} aria-hidden="true"/></button>
+        </nav>
         <div className="workAtlasExperienceGrid">
           <article><p className="workAtlasResumeDate">2026.05 - 2026.08</p><h3>视觉中国</h3><p className="workAtlasResumeRole">AI VISUAL DESIGN INTERN / vivo 项目组 · 静态与动态壁纸</p><ul><li>围绕 vivo 壁纸主题调整构图、色彩与光影，优化动态节奏与视觉连贯性。</li><li>使用小云雀搭建视频生成工作流，参与工具配置与模型选择；整理可复用提示词模板，结合可灵 AI、Seedance、Gemini 开展生成测试、素材筛选与后期优化。</li><li>个人独立完成制作与优化，日均最终交付约 <strong>72 张静态壁纸</strong>、<strong>30 条动态壁纸</strong>。</li></ul><button className="workAtlasInlineCase" type="button" onClick={() => openResumeCase('archive-vcg')}>查看 vivo 壁纸案例 <ArrowUpRight size={15} /></button></article>
           <article><p className="workAtlasResumeDate">2025.12 - 2026.04</p><h3>吉林变刻科技有限公司</h3><p className="workAtlasResumeRole">UI DESIGN INTERN / 小米智能穿戴表盘外包项目</p><ul><li>使用 Figma 完成表盘界面、配色、图形与信息层级方案。</li><li>梳理时间、健康数据与功能信息的阅读优先级，兼顾视觉表现与使用效率。</li><li>月均完成约 <strong>8 款表盘</strong> 的设计与交付，配合需求迭代保持多主题方案的统一性。</li></ul><button className="workAtlasInlineCase" type="button" onClick={() => openResumeCase('archive-watchfaces')}>查看腕间万象 <ArrowUpRight size={15} /></button></article>
@@ -305,9 +309,12 @@ function App() {
       </section>
       <footer id="contact" hidden={page !== 'contact'} className="workAtlasContact">
         <p className="workAtlasEyebrow">START A CONVERSATION</p>
-        <a className="contactStatement" href="mailto:1483399012@qq.com"><span>设计不只是美学</span><span>更是解决问题</span></a>
+        <h2 className="contactStatement"><span>设计不只是美学</span><span>更是解决问题</span></h2>
         <div className="workAtlasContactAvailability"><p className="workAtlasContactRole">求职方向 · AI 视觉 / UI 设计实习</p><InternshipAvailability /></div>
-        <a className="workAtlasResumeDownload" href={resumeDownloadUrl} download={resumeDownloadName}>下载简历 PDF <ArrowDown size={16} /></a>
+        <div className="workAtlasContactPrimary">
+          <a href="mailto:1483399012@qq.com">发邮件 <ArrowUpRight size={16} aria-hidden="true"/></a>
+          <a href={resumeDownloadUrl} download={resumeDownloadName}>下载简历 PDF <ArrowDown size={16} aria-hidden="true"/></a>
+        </div>
         <ContactActions />
         <span>1483399012@qq.com / 13347214948 / SHI YI / 2026</span>
       </footer>

@@ -274,7 +274,10 @@ export default function ImmersiveWork({ stages, featured, onOpen, onCancelPendin
     {overview&&<div className="immersiveOverviewTopline">WORK INDEX <span>/ {String(stages.length).padStart(2,'0')} 个项目与系列</span></div>}
     <div className="immersiveViewSwitch" role="group" aria-label="作品浏览方式">
       <button type="button" aria-pressed={!overview} onClick={()=>changeView(false)}><Monitor size={14} aria-hidden="true"/><span>沉浸展厅</span></button>
-      <button type="button" aria-pressed={overview} onClick={()=>changeView(true)}><LayoutGrid size={14} aria-hidden="true"/><span>作品总览</span></button>
+      <button type="button" aria-pressed={overview} onClick={()=>changeView(true)}>
+        <span className="immersiveArchiveLabel"><LayoutGrid size={14} aria-hidden="true"/>作品总览</span>
+        <span className="immersiveArchiveAction">查看全部作品 <ArrowUpRight size={14} aria-hidden="true"/></span>
+      </button>
     </div>
     <div className="immersiveExhibition" hidden={overview}>
     {(stageMounted || (!hidden && !suspended && !overview)) && <SpatialStage project={preview} paused={reduced || motionPaused || suspended || hidden || overview} cameraPaused={reduced || motionPaused || hidden || overview} instant={Boolean(openingId)} intent={intent} screenRef={screenRef} onOpen={()=>open(preview.id)} />}

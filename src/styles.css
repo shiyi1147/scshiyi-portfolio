@@ -1852,7 +1852,12 @@ body, button, input, textarea, select { font-family: var(--portfolio-font); }
 /* Case-study viewer */
 .workAtlasPdfLink { display:inline-flex; align-items:center; gap:8px; margin:15px 0 0 17px; color:rgba(243,238,230,.72); font-size:10px; font-weight:700; letter-spacing:.09em; text-decoration:none; }
 .workAtlasPdfLink:hover,.workAtlasInlineCase:hover { color:var(--stage-accent,var(--accent)); }
-.workAtlasInlineCase { display:inline-flex; align-items:center; gap:8px; margin-top:24px; padding:0 0 7px; border:0; border-bottom:1px solid var(--accent,#ebc99b); color:#171512; background:transparent; font:700 10px var(--portfolio-font); letter-spacing:.1em; cursor:pointer; }
+.workAtlasInlineCase { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:12px; padding:0 0 7px; border:0; border-bottom:1px solid var(--accent,#ebc99b); color:#171512; background:transparent; font:700 10px var(--portfolio-font); letter-spacing:.1em; cursor:pointer; }
+.workAtlasResumeCases {display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;}
+.workAtlasResumeCases button {display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 12px;border:1px solid #bff3df66;background:#bff3df0d;color:#dcf2e7;font:inherit;font-size:12px;cursor:pointer;}
+.workAtlasResumeCases button:hover {background:#bff3df24;}
+.workAtlasResume .workAtlasInlineCase {color:#dcf2e7;}
+@media(max-width:760px) {.workAtlasHeader .workAtlasMenu {min-height:44px;}}
 .workAtlasCaseDialog { position:fixed; z-index:100; inset:0; display:grid; place-items:center; padding:26px; background:rgba(7,8,7,.72); backdrop-filter:blur(18px); animation:caseDialogIn .32s ease both; }
 .workAtlasCaseSheet { position:relative; width:min(96vw,1440px); max-height:92svh; overflow:auto; padding:clamp(30px,4vw,64px); color:#171512; background:#e7e0d5; box-shadow:0 28px 90px rgba(0,0,0,.42); }
 .workAtlasCaseSheet::after { position:absolute; right:-12%; bottom:-38%; width:56%; aspect-ratio:1; border:1px solid rgba(23,21,18,.18); border-radius:50%; content:""; pointer-events:none; }
@@ -1897,11 +1902,8 @@ body, button, input, textarea, select { font-family: var(--portfolio-font); }
 .workAtlasNutritionGallery figcaption { position:absolute; right:9px; bottom:9px; padding:7px 9px; color:#fff; background:rgba(12,12,12,.46); backdrop-filter:blur(8px); font-size:9px; font-weight:700; letter-spacing:.1em; }
 @media (max-width:760px) { .workAtlasNutritionGallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0 0 30px; }.workAtlasNutritionGallery figure.is-featured { grid-column:span 2; }.workAtlasNutritionGallery img { height:130px; }.workAtlasNutritionGallery .is-featured img { height:245px; } }
 /* Bundled typefaces for consistent rendering beyond the local machine. */
-@font-face { font-family:"庞门正道粗书体6.0"; src:url("/assets/fonts/pangmen-display-subset.woff2?v=f9608a97457a") format("woff2"); font-style:normal; font-weight:400; font-display:swap; }
+@font-face { font-family:"庞门正道粗书体6.0"; src:url("/assets/fonts/pangmen-display-subset.woff2?v=7fda2b6b235d") format("woff2"); font-style:normal; font-weight:400; font-display:swap; }
 :root { --portfolio-font:"MiSans Portfolio", "MiSans", "MiSans Normal", "Noto Sans SC", sans-serif; }
-.workAtlasResumeDownload { display:inline-flex; align-items:center; gap:9px; width:fit-content; margin-top:26px; padding:10px 0 8px; border-bottom:1px solid #0f1110; color:#0f1110; font:700 11px var(--portfolio-font); letter-spacing:.1em; text-decoration:none; transition:gap .22s ease; }
-.workAtlasResumeDownload:hover { gap:15px; }
-@media (max-width:760px) { .workAtlasResumeDownload { margin-top:24px; font-size:10px; } }
 
 /* Interactive illustration gallery */
 .workAtlasCaseGalleryStage { --gallery-x:0; --gallery-y:0; isolation:isolate; cursor:grab; perspective:1100px; touch-action:pan-y; }
@@ -1964,7 +1966,6 @@ html { scroll-snap-type:none; overscroll-behavior-y:auto; scroll-padding-top:0; 
 .workAtlasProjectLink svg,.workAtlasPdfLink svg { transition:transform .3s; }
 .workAtlasProjectLink:hover svg,.workAtlasPdfLink:hover svg { transform:translate(3px,-3px); }
 .workAtlasAbout h2 { line-height:1.17; }
-.workAtlasContact .workAtlasResumeDownload { font-size:12px; line-height:1.5; letter-spacing:.06em; }
 .workAtlasCaseSheet { overscroll-behavior:contain; }
 .workAtlasCaseSheet h2 { line-height:1.12; }
 .workAtlasCaseGalleryCard img { object-fit:contain; }
@@ -2002,10 +2003,21 @@ html { scroll-snap-type:none; overscroll-behavior-y:auto; scroll-padding-top:0; 
 
 .contactActions{width:100%;max-width:580px}.contactActionButtons{display:flex;flex-wrap:wrap;gap:12px}.workAtlasContact .contactActionButtons button,.workAtlasContact .contactActionButtons a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1px solid #bff3df55;background:transparent;color:inherit;font:inherit;font-size:13px;letter-spacing:.04em;text-decoration:none;cursor:pointer}.contactActionButtons button:focus-visible,.contactActionButtons a:focus-visible{outline:2px solid #bff3df;outline-offset:4px}.contactCopyStatus{font-size:12px;line-height:1.8;min-height:44px;margin:12px 0 0;overflow-wrap:anywhere;user-select:text}
 
-.workAtlasContact .contactStatement{font-family:var(--portfolio-font),"Microsoft YaHei",sans-serif;font-size:clamp(32px,6.8vw,110px);line-height:1.35;letter-spacing:-.035em;margin-bottom:28px}.contactStatement span{display:block}@media(max-width:760px){.workAtlasContact .contactStatement{font-size:clamp(24px,7.8vw,54px);line-height:1.5;letter-spacing:-.035em}}
+.workAtlasContact .contactStatement{font-family:var(--portfolio-font),"Microsoft YaHei",sans-serif;font-size:clamp(32px,6.8vw,110px);font-weight:400;line-height:1.35;letter-spacing:-.035em;margin:0 0 28px}.contactStatement span{display:block}@media(max-width:760px){.workAtlasContact .contactStatement{font-size:clamp(24px,7.8vw,54px);line-height:1.5;letter-spacing:-.035em}}
+.workAtlasContactPrimary {display:flex;flex-wrap:wrap;gap:10px;margin:0 0 15px;}
+.workAtlasContact .workAtlasContactPrimary a {display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:8px 13px;border:1px solid #172e25;color:#172e25;line-height:1.4;font-size:12px;letter-spacing:.04em;}
+.workAtlasContact .workAtlasContactPrimary a:first-child {background:#172e25;color:#d5f1e5;}
+.workAtlasContact .workAtlasContactPrimary a:hover {box-shadow:inset 0 0 0 1px currentColor;}
 .workAtlasContactAvailability {width:fit-content;max-width:100%;margin:0 0 24px;padding:16px 0;border-block:1px solid #0f111026;}
 .workAtlasContactRole {margin:0;font-size:13px;line-height:1.8;font-weight:500;letter-spacing:.025em;}
 .workAtlasContactAvailability .internshipAvailability {margin:8px 0 0;color:#34453a;font-size:12px;}
 .workAtlasContactAvailability .internshipAvailability strong {color:#17281d;font-weight:600;}
 .workAtlasContactAvailability .internshipAvailability i {font:inherit;color:#607266;}
-@media(max-width:760px) {.workAtlasContactAvailability {padding:14px 0;margin-bottom:22px;}.workAtlasContactRole {font-size:12px;}.workAtlasContactAvailability .internshipAvailability {font-size:11px;}}
+@media(max-width:760px) {
+ .workAtlasContact {justify-content:flex-start;padding-top:clamp(108px,18svh,155px);}
+ .workAtlasContact .contactStatement {margin-bottom:20px;}
+ .workAtlasContactAvailability {padding:12px 0;margin-bottom:16px;}
+ .workAtlasContactRole {font-size:12px;}
+ .workAtlasContactAvailability .internshipAvailability {font-size:11px;}
+ .workAtlasContact > span {margin-top:auto;padding-top:28px;}
+}
