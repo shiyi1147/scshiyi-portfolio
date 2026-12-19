@@ -298,7 +298,7 @@ function App() {
         <div className="workAtlasCredentialsGrid">
           <article className="workAtlasCredentialProjects">
             <p className="workAtlasCredentialLabel">SELECTED PROJECTS</p><h2>项目与荣誉</h2>
-            <div><b>营养快线品牌创意策划</b><span>2025.09｜领队，带领 4 人团队完成品牌调研及全案视觉设计</span><span>第 17 届全国大学生广告艺术大赛</span><span className="workAtlasProjectAward">全国优秀奖｜作品收录大赛年鉴</span><button className="workAtlasInlineCase" type="button" onClick={() => openResumeCase('archive-nutrition')}>查看营养快线案例 <ArrowUpRight size={15} /></button></div>
+            <div><b>营养快线品牌创意策划</b><span>2025.09｜4 人团队领队，亲自负责问卷、主题推导和主视觉（KV）</span><span>第 17 届全国大学生广告艺术大赛</span><span className="workAtlasProjectAward">全国优秀奖｜作品收录大赛年鉴</span><button className="workAtlasInlineCase" type="button" onClick={() => openResumeCase('archive-nutrition')}>查看营养快线案例 <ArrowUpRight size={15} /></button></div>
             <div><b>广告艺术大赛命题创作</b><span>2024.09｜队员，参与命题创意、系列海报及宣传物料设计</span><span>第 15 届湖南省大学生广告艺术大赛</span><span className="workAtlasProjectAward">湖南省三等奖</span></div>
             <div><b>校学生会主席</b><span>2023.09 - 2025.06｜主导活动主视觉及传播物料设计，累计完成 20 余件设计内容</span><span>统筹校级活动 30 余场，累计服务 5,000 余名师生</span></div>
           </article>
@@ -310,7 +310,7 @@ function App() {
       <footer id="contact" hidden={page !== 'contact'} className="workAtlasContact">
         <p className="workAtlasEyebrow">START A CONVERSATION</p>
         <h2 className="contactStatement"><span>设计不只是美学</span><span>更是解决问题</span></h2>
-        <div className="workAtlasContactAvailability"><p className="workAtlasContactRole">求职方向 · AI 视觉 / UI 设计实习</p><InternshipAvailability /></div>
+        <div className="workAtlasContactAvailability"><p className="workAtlasContactRole">求职方向 · AI 视觉 / UI 设计</p><InternshipAvailability /></div>
         <div className="workAtlasContactPrimary">
           <a href="mailto:1483399012@qq.com">发邮件 <ArrowUpRight size={16} aria-hidden="true"/></a>
           <a href={resumeDownloadUrl} download={resumeDownloadName}>下载简历 PDF <ArrowDown size={16} aria-hidden="true"/></a>

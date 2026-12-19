@@ -13,8 +13,10 @@ export default function ProjectBrief({ project, onBrowse, entryMotion }) {
   const motionCount = project.items.filter(item => item.video).length;
   const featured = [[0, '静态壁纸'], [motionIndex, '动态壁纸']].filter(([index]) => index >= 0);
   return <section className="exhibitionBrief" aria-label="实习项目概览" tabIndex={0}>
-    <header className="projectBriefHeading"><p>{brief.role}<span>{brief.period}</span></p><h3>{brief.headline}</h3><p className="projectBriefIntro">{brief.intro}</p></header>
-    <div className="projectBriefColumns">
+    <header className="projectBriefHeading"><p>{brief.role}<span>{brief.period}</span></p><h3>{brief.headline}</h3><p className="projectBriefIntro">{brief.intro}</p>
+      <p className="projectBriefOutcome">{brief.metricsLabel} {brief.metrics.map(([value,label])=>`${value} ${label}`).join('、')}</p>
+    </header>
+    <div className="projectBriefLead">
       <div className="projectBriefSelection">
         <div className="projectBriefSelectionPreview">{featured.map(([index, kind]) => {
           const item = project.items[index];
@@ -25,6 +27,18 @@ export default function ProjectBrief({ project, onBrowse, entryMotion }) {
           </button>;
         })}</div>
         <div className="projectBriefActions"><button type="button" onClick={()=>onBrowse(0)}>浏览壁纸作品 <ArrowUpRight size={16} aria-hidden="true"/></button>{motionIndex>=0&&<button className="projectBriefMotion" type="button" onClick={()=>onBrowse(motionIndex)}><Play size={14} aria-hidden="true"/>观看动态壁纸<span>{motionCount} 条</span></button>}{comparison&&<button type="button" onClick={()=>comparisonRef.current?.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>查看优化示意 <ArrowUpRight size={16} aria-hidden="true"/></button>}{entryMotion}</div>
+      </div>
+    </div>
+    {comparison&&<section className="projectBriefComparison" ref={comparisonRef} aria-labelledby="project-comparison-title">
+      <header><div><p>VISUAL REFINEMENT / {String(comparisons.length).padStart(2,'0')} STUDIES</p><h3 id="project-comparison-title">从生成到成品</h3><p>模拟示意</p></div></header>
+      <div className="projectBriefComparisonPicker" role="group" aria-label="选择优化示意">{comparisons.map((item,index)=><button key={item.id} type="button" aria-pressed={comparisonIndex===index} aria-controls="project-comparison-panel" aria-label={`查看${item.label}优化示意`} onClick={()=>setComparisonIndex(index)}><img src={item.thumb} alt="" loading="lazy" width="36" height="64"/><span><b>{item.label}</b><small>{item.focus}</small></span></button>)}</div>
+      <p className="projectBriefComparisonCase" aria-live="polite">{String(comparisonIndex+1).padStart(2,'0')} / {String(comparisons.length).padStart(2,'0')}<span>{comparison.label} · {comparison.focus}</span></p>
+      <div className="projectBriefComparisonBody" id="project-comparison-panel" role="region" aria-label={`${comparison.label}优化示意`}>
+        <WallpaperComparison key={comparison.id} comparison={comparison}/>
+        <aside className="projectBriefComparisonNotes"><h4>示意优化方向</h4><ol>{comparison.notes.map(([title,description],index)=><li key={title}><h5><span>{String(index+1).padStart(2,'0')}</span>{title}</h5><p>{description}</p></li>)}</ol></aside>
+      </div>
+    </section>}
+    <div className="projectBriefColumns">
         {brief.motionReview && <div className="projectBriefReview">
           <h4>{brief.motionReview.title}</h4>
           <p>{brief.motionReview.text}</p>
@@ -35,21 +49,11 @@ export default function ProjectBrief({ project, onBrowse, entryMotion }) {
             </figure>)}
           </div>
         </div>}
-      </div>
       <div>
         <h4 className="projectBriefWorkflowTitle">我的工作与制作流程</h4>
         <ol className="projectBriefWorkflow">{brief.workflow.map(([title,description],index)=><li key={title}><span>{String(index+1).padStart(2,'0')}</span><div><h4>{title}</h4><p>{description}</p></div></li>)}</ol>
-        <div className="projectBriefMetrics"><p>{brief.metricsLabel}</p><div>{brief.metrics.map(([value,label])=><div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></div>
       </div>
     </div>
-    {comparison&&<section className="projectBriefComparison" ref={comparisonRef} aria-labelledby="project-comparison-title">
-      <header><div><p>VISUAL REFINEMENT / {String(comparisons.length).padStart(2,'0')} STUDIES</p><h3 id="project-comparison-title">从生成到成品</h3></div></header>
-      <div className="projectBriefComparisonPicker" role="group" aria-label="选择优化示意">{comparisons.map((item,index)=><button key={item.id} type="button" aria-pressed={comparisonIndex===index} aria-controls="project-comparison-panel" aria-label={`查看${item.label}优化示意`} onClick={()=>setComparisonIndex(index)}><img src={item.thumb} alt="" loading="lazy" width="36" height="64"/><span><b>{item.label}</b><small>{item.focus}</small></span></button>)}</div>
-      <p className="projectBriefComparisonCase" aria-live="polite">{String(comparisonIndex+1).padStart(2,'0')} / {String(comparisons.length).padStart(2,'0')}<span>{comparison.label} · {comparison.focus}</span></p>
-      <div className="projectBriefComparisonBody" id="project-comparison-panel" role="region" aria-label={`${comparison.label}优化示意`}>
-        <WallpaperComparison key={comparison.id} comparison={comparison}/>
-        <aside className="projectBriefComparisonNotes"><h4>示意优化方向</h4><ol>{comparison.notes.map(([title,description],index)=><li key={title}><h5><span>{String(index+1).padStart(2,'0')}</span>{title}</h5><p>{description}</p></li>)}</ol></aside>
-      </div>
-    </section>}
+
   </section>;
 }

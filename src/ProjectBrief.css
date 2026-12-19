@@ -6,13 +6,9 @@
 .projectBriefHeading>p:first-child>span {color:#8ea99d;font-variant-numeric:tabular-nums;}
 .projectBriefHeading h3 {margin:15px 0 16px;font-size:clamp(26px,3.3vw,48px);font-weight:400;line-height:1.4;letter-spacing:.02em;}
 .projectBriefIntro {max-width:760px;margin:0;color:#bed2c9;font-size:13px;line-height:1.9;}
+.projectBriefOutcome {margin:8px 0 0;color:#d5f1df;font-size:12px;line-height:1.65;font-variant-numeric:tabular-nums;}
+.projectBriefLead {max-width:540px;margin-top:22px;}
 .projectBriefColumns {display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);margin-top:28px;}
-.projectBriefMetrics {border-block:1px solid #c7fbe428;padding:15px 0 19px;margin-top:24px;}
-.projectBriefMetrics>p {margin:0 0 12px;font-size:11px;color:#9fbeb0;}
-.projectBriefMetrics>div {display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-.projectBriefMetrics>div>div {display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 12px;}
-.projectBriefMetrics strong {font-size:42px;line-height:1.2;font-weight:400;letter-spacing:-.04em;color:#d5f1df;font-variant-numeric:tabular-nums;}
-.projectBriefMetrics span {font-size:12px;color:#bdd4c7;}
 .projectBriefWorkflowTitle {margin:0 0 18px;font-size:12px;font-weight:400;color:#abc8b9;}
 .projectBriefWorkflow {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 25px;list-style:none;padding:0;margin:0;}
 .projectBriefWorkflow li {display:flex;gap:12px;align-items:flex-start;}
@@ -44,6 +40,7 @@
 .projectBriefComparison>header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:24px;}
 .projectBriefComparison>header p {margin:0 0 10px;font-size:10px;letter-spacing:.12em;color:#9fbeb0;}
 .projectBriefComparison h3 {margin:0;font-size:clamp(26px,3vw,42px);font-weight:400;line-height:1.35;color:#edf0df;}
+.projectBriefComparison>header h3+p {margin:7px 0 0;}
 .projectBriefComparisonPicker {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px;}
 .projectBriefComparisonPicker button {display:flex;align-items:center;gap:12px;min-width:0;min-height:72px;padding:9px 12px;border:1px solid #c7fbe428;background:#0b1a1866;color:#c4d3c6;text-align:left;cursor:pointer;}
 .projectBriefComparisonPicker button:hover {background:#bfdccf14;border-color:#c7fbe45c;}
@@ -73,8 +70,6 @@
  .projectBriefHeading h3 {margin:13px 0;font-size:26px;}
  .projectBriefIntro {font-size:12px;line-height:1.85;}
  .projectBriefColumns {grid-template-columns:minmax(0,1fr);gap:26px;margin-top:22px;}
- .projectBriefMetrics strong {font-size:36px;}.projectBriefMetrics span {font-size:11px;}
- .projectBriefMetrics>div {gap:12px;}
  .projectBriefWorkflow {grid-template-columns:minmax(0,1fr);gap:17px;}
  .projectBriefActions button {gap:8px;padding-inline:9px;font-size:11px;}
  .projectBriefComparison {margin-top:32px;padding-top:22px;}

@@ -160,16 +160,17 @@ export default function ImmersiveWork({ stages, featured, onOpen, onCancelPendin
     cancelSelection();
     gsap.killTweensOf(listRef.current);
     wheelState.current.running = false;
+    if (next && !overview) setFilter('all');
     setOverview(next);
     const url = new URL(window.location.href);
     if (next) url.searchParams.set('view', 'overview');
     else url.searchParams.delete('view');
     window.history.replaceState(window.history.state, '', url);
   };
-  const openFromOverview = id => {
+  const openFromOverview = (id, sequence) => {
     cancelOpen();warmProjectExhibition();
     cancelSelection();
-    onOpen(id, visible.map(work => work.id), null);
+    onOpen(id, sequence, null);
   };
   useEffect(() => {
     const sync = () => setOverview(new URLSearchParams(window.location.search).get('view') === 'overview');
@@ -313,7 +314,7 @@ export default function ImmersiveWork({ stages, featured, onOpen, onCancelPendin
     <div ref={cursorRef} className="immersiveCursor" aria-hidden="true"><span>VIEW</span></div>
     <span className="immersiveEdgeLabel" aria-hidden="true">SHI YI — DESIGN & EXPLORATION — 2026</span>
     </div>
-    {(archiveMounted || (overview && !hidden && !suspended)) && <WorkArchive projects={ordered} visible={visible} featuredIds={featuredIds} category={filter} counts={counts} onCategoryChange={chooseFilter} hidden={!overview} onOpen={openFromOverview}/>}
+    {(archiveMounted || (overview && !hidden && !suspended)) && <WorkArchive projects={ordered} visible={visible} category={filter} counts={counts} onCategoryChange={chooseFilter} hidden={!overview} onOpen={openFromOverview}/>}
   </section>;
 }
 
