@@ -138,3 +138,17 @@
 @media (prefers-reduced-motion:reduce) {.is-spatial .immersiveInfo {animation:none;}}
 .immersiveWork[data-motion="paused"]:has(~ .exhibitionLoading) .immersiveList {opacity:0;}
 body:has(.exhibition,.wcShell) .immersiveList,body:has(.exhibition,.wcShell) .immersiveInfo {opacity:0;transition:opacity .25s ease;}
+
+@media(min-width:761px) {
+ .is-spatial .immersiveFilters button {opacity:.84;}
+ .is-spatial .immersiveFilters button small {font-size:12px;opacity:.94;}
+ .is-spatial .immersiveFilterCount {font-size:11px;opacity:.84;}
+ .is-spatial .immersiveFooter>span {font-size:11px;opacity:.74;}
+ .is-spatial .immersiveBrowseHint {font-size:12px;color:#dbe8e2;}
+}
+@media(min-width:761px) and (min-height:501px) and (max-height:850px) {
+ .workAtlas[data-page="top"] .immersiveWork.is-spatial .immersiveFilters {top:max(158px,23%);bottom:219px;}
+ .is-spatial .immersiveFilterCount {display:none;}
+ .is-spatial .immersiveFilterItems {gap:1px;}
+ .is-spatial .immersiveFilters button {min-height:clamp(36px,5vh,42px);gap:2px;padding-block:2px;}
+}

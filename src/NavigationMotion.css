@@ -19,3 +19,37 @@ html.portfolio-transitioning,html.portfolio-transitioning body {overflow:hidden!
   .workAtlas[data-page="about"] .workAtlasAbout h2 {font-size:clamp(34px,4.5vw,78px);letter-spacing:-.05em;}
 }
 .workAtlas[data-page="about"] .workAtlasEyebrow {color:#66766d;}
+.workAtlasAbout h2 .aboutJobTitle {display:inline-block;white-space:nowrap;font-size:min(.87em,10vw);letter-spacing:-.025em;}
+
+.workAtlas #about {padding:clamp(110px,10vw,165px) 9vw clamp(44px,6vw,105px);}
+.workAtlas #about .workAtlasAboutGrid {gap:7vw;grid-template-columns:1.12fr 1fr;align-items:end;}
+#about .workAtlasAboutGrid p {margin-top:18px;color:#484940;}
+.aboutPractice h3 {margin:0;font-weight:500;font-size:20px;}
+.aboutPractice dl {margin:22px 0 0;}
+.aboutPractice dl div {display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid #17151238;padding:13px 0;font-size:13px;}
+.aboutPractice dd {margin:0;text-align:right;color:#4b524c;font-size:12px;}
+.aboutFigures {display:grid;grid-template-columns:repeat(4,1fr);gap:3vw;margin-top:clamp(36px,5vw,86px);}
+.aboutFigures > * {position:relative;display:grid;gap:10px;padding:16px 0 10px;text-align:left;color:#171512;background:none;border:0;border-top:1px solid #17151266;text-decoration:none;cursor:pointer;}
+.aboutFigures b {font-size:clamp(36px,4.5vw,76px);font-weight:400;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.045em;}
+.aboutFigures span {font-size:13px;color:#4b524c;}
+.aboutFigures svg {position:absolute;top:16px;right:0;width:18px;height:18px;}
+.aboutFigures > :is(:hover,:focus-visible) {color:#11624f;border-color:currentColor;}
+@media(min-width:761px) {
+ .workAtlas .workAtlasNav a {font-size:12px;letter-spacing:.12em;display:flex;align-items:center;min-height:44px;padding:0 3px;}
+ .workAtlas .workAtlasNav a::after {bottom:6px;}
+ .workAtlas .workAtlasBrand {display:flex;align-items:center;min-height:44px;font-size:16px;}
+}
+@media(max-width:950px) {
+ .workAtlas #about {padding:104px max(20px,6vw) 48px;}
+ .workAtlas #about .workAtlasAboutGrid {grid-template-columns:1fr;gap:34px;}
+ #about .workAtlasAboutGrid p {max-width:unset;}
+ .aboutFigures {grid-template-columns:repeat(2,1fr);gap:18px 24px;}
+ .aboutFigures span {font-size:12px;}
+ .aboutPractice dl div {font-size:12px;}
+ .aboutPractice dd {font-size:11px;}
+ .aboutPractice dt {flex-shrink:0;}
+}
+@media(max-width:760px) {
+ .workAtlas .workAtlasMenu,.workAtlas .workAtlasNav.is-open a {min-height:44px;display:flex;align-items:center;}
+ .workAtlas .workAtlasNav.is-open a {font-size:13px;padding:0 8px;}
+}

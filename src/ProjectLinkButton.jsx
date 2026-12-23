@@ -1,14 +1,21 @@
+import shares from './projectShares.json';
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, Link } from 'lucide-react';
 import './ProjectLinkButton.css';
 
-export default function ProjectLinkButton({ projectId }) {
+export default function ProjectLinkButton({ projectId, island }) {
   const [status, setStatus] = useState('');
   const inputRef = useRef(null);
   const timer = useRef(null);
   const url = new URL(document.querySelector('link[rel="canonical"]')?.href || '/', window.location.origin);
   url.search = '';
-  url.hash = `top?work=${encodeURIComponent(projectId)}`;
+  url.hash = '';
+  if (shares[projectId]) {
+    url.pathname = '/work/' + shares[projectId].slug + '/';
+    if (island) url.searchParams.set('island',island);
+  } else {
+    url.hash = 'top?work=' + encodeURIComponent(projectId);
+  }
   const link = url.href;
   useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => {

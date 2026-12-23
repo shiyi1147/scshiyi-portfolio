@@ -11,7 +11,7 @@
     "prepare:plans": "node scripts/prepare-plan-reader.cjs",
     "prepare:film-preview": "node scripts/prepare-film-preview.cjs",
     "prebuild": "npm run prepare:assets",
-    "postbuild": "node scripts/finalize-build.cjs"
+    "postbuild": "node scripts/build-shares.cjs && node scripts/finalize-build.cjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",

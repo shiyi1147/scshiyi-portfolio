@@ -30,8 +30,15 @@ import { withWatchfaceCollection } from './watchfaceCollection';
 import { NavigationTransition, usePortfolioNavigation } from './NavigationMotion';
 
 const portfolioProjects = withBoboPoster(sourcePortfolioProjects);
-const archiveProjects = withWatchfaceCollection(withBoboPoster(sourceArchiveProjects), import.meta.env.BASE_URL);
-const spatialShowcase = ['archive-shanhai', 'archive-vcg', 'archive-film', 'archive-watchfaces'].map(id => archiveProjects.find(project => project.id === id));
+const collectedProjects = withWatchfaceCollection(withBoboPoster(sourceArchiveProjects), import.meta.env.BASE_URL);
+const openingIds = ['archive-shanhai', 'archive-vcg', 'archive-shengsi', 'archive-watchfaces', 'archive-nutrition', 'archive-film'];
+const archiveProjects = [...collectedProjects].sort((a,b) => {
+  const rank = project => openingIds.includes(project.id) ? openingIds.indexOf(project.id) : openingIds.length;
+  return rank(a) - rank(b);
+}).map((project,index) => ({ ...project, number: String(index+1).padStart(2,'0') }));
+const spatialShowcase = archiveProjects.slice(0,openingIds.length);
+const watchfaceTotal = archiveProjects.find(p => p.id === 'archive-watchfaces').watchfaceCount;
+const islandTotal = archiveProjects.find(p => p.id === 'archive-shengsi').islandCount;
 
 
 
@@ -158,13 +165,13 @@ const systemSignals = [
   { value: '04', label: '创意探索能力', text: '持续探索 AI 与视觉创意的更多可能，兼顾实验性、表达力与实际落地。' },
 ];
 const sectionNotes = [
-  ['求职定位', '当前网站用于求职展示，目标方向为 AI视觉设计师、用户体验与交互设计、品牌视觉策略设计。'],
+  ['求职定位', '2027 届校招全职，求职方向为 AI 视觉设计师。'],
   ['工作方式', '擅长从参考拆解、风格探索到最终统一输出，把抽象需求转成更完整的视觉结果。'],
   ['项目能力', '适合参与视觉概念、网页氛围、品牌包装、数字内容和体验展示相关项目。'],
 ];
 const profileRows = [
   { label: '姓名', value: '石宜', text: '个人网站将作为求职作品集首页与长期更新的展示入口。' },
-  { label: '求职方向', value: 'AI视觉 / 交互体验 / 品牌策略', text: '希望进入更重视创意表达、品牌感知与数字体验的岗位。' },
+  { label: '求职方向', value: 'AI 视觉设计师', text: '希望进入更重视创意表达、品牌感知与数字体验的岗位。' },
   { label: '一句话介绍', value: '探索 AI 与视觉创意的更多可能', text: '把技术、视觉和叙事感结合成更有记忆点的作品表达。' },
   { label: '联系与材料', value: '1483399012@qq.com / PDF作品集', text: '网站负责快速浏览，PDF 适合投递、面试或完整查看项目资料。' },
 ];
@@ -226,7 +233,7 @@ function App() {
   const nextCase = useMemo(() => {
     const projects = [...stages, ...archiveProjects, ...sourceArchiveProjects];
     const defaultSequence = caseId?.startsWith('archive-')
-      ? [...spatialShowcase, ...archiveProjects.filter(project => !spatialShowcase.some(featured => featured.id === project.id))]
+      ? archiveProjects
       : stages;
     const ids = (caseSequence.includes(caseId) ? caseSequence : defaultSequence.map(project => project.id))
       .filter(id => projects.some(project => project.id === id));
@@ -234,7 +241,7 @@ function App() {
     return index >= 0 && ids.length > 1 ? projects.find(project => project.id === ids[(index + 1) % ids.length]) : null;
   }, [caseId, caseSequence]);
   const openResumeCase = id => {
-    setCaseSequence(archiveProjects.map(project => project.id));
+    setCaseSequence([]);
     setCaseId(id);
   };
   const closeCase=()=>{setCaseId(null);setCaseEntryRect(null);};
@@ -268,16 +275,25 @@ function App() {
         <p className="workAtlasEyebrow">ABOUT THE PRACTICE</p>
         <div className="workAtlasAboutGrid">
           <div>
-            <h2>设计是沟通的艺术</h2>
-            <p>我是石宜，吉首大学视觉传达设计专业 2027 届学生，关注 AI 视觉与 UI 设计。曾参与视觉中国 vivo 壁纸设计及小米智能穿戴表盘外包项目。</p>
-            <p>熟练使用 Photoshop、Illustrator、Figma，并结合 AI 工作流开展创作。具备内容策划与数据复盘能力，注重视觉表现、信息传达与使用体验。</p>
+            <h2>石宜<br/><span className="aboutJobTitle">AI 视觉设计师</span></h2>
+            <p>我是吉首大学视觉传达设计专业 2027 届学生，专注于生成式视觉和动态影像，也为智能穿戴和海岛文创设计产品。</p>
+            <p>做 vivo 动态壁纸时，我调整视角和云雾的运动，让雪峰始终是画面焦点。设计「鸭探长」表盘时，我让手电光束照亮时间。在嵊泗，我把同一个河豚角色画进盲盒包装，又把它带到门店展架上。</p>
           </div>
-          <div className="workAtlasCapabilityList" aria-label="专业能力">
-            <span>01 <b>BRAND VISUAL</b> 品牌视觉</span>
-            <span>02 <b>UI DESIGN</b> UI 视觉</span>
-            <span>03 <b>AIGC CONTENT</b> AI 内容设计</span>
-            <span>04 <b>MOTION</b> 动态视觉</span>
+          <div className="aboutPractice">
+            <h3>我的工作方式</h3>
+            <p>先确定观众第一眼要看到什么，再比较构图、色彩和动效。最后回到实际尺寸，检查屏幕上的信息和包装上的图形是否清楚。</p>
+            <dl>
+              <div><dt>生成与筛选</dt><dd>小云雀 · 可灵 AI · Seedance</dd></div>
+              <div><dt>图形与版式</dt><dd>Photoshop · Illustrator · Figma</dd></div>
+              <div><dt>剪辑与动效</dt><dd>Premiere Pro · After Effects</dd></div>
+            </dl>
           </div>
+        </div>
+        <div className="aboutFigures" role="group" aria-label="代表经历与作品">
+          <a href="#resume"><b>02</b><span>段设计实习</span><ArrowUpRight aria-hidden="true"/></a>
+          <button type="button" onClick={() => openResumeCase('archive-watchfaces')}><b>{watchfaceTotal}</b><span>款表盘设计</span><ArrowUpRight aria-hidden="true"/></button>
+          <button type="button" onClick={() => openResumeCase('archive-shengsi')}><b>{islandTotal}</b><span>个海岛文创项目</span><ArrowUpRight aria-hidden="true"/></button>
+          <button type="button" onClick={() => openResumeCase('archive-nutrition')}><b>01</b><span>项全国优秀奖 · 团队</span><ArrowUpRight aria-hidden="true"/></button>
         </div>
       </section>
       <section id="resume" hidden={page !== 'resume'} aria-label="经历与教育">
@@ -298,6 +314,7 @@ function App() {
         <div className="workAtlasCredentialsGrid">
           <article className="workAtlasCredentialProjects">
             <p className="workAtlasCredentialLabel">SELECTED PROJECTS</p><h2>项目与荣誉</h2>
+            <div><b>嵊泗商事 · 海岛文创设计</b><span>独立完成「东海打工豚」角色、盲盒包装、展架与售卖机外观设计。</span><span>参与「来摸鱼吧！」鱼类插画、实体造型、证书设计与现场陈列。</span><button className="workAtlasInlineCase" type="button" onClick={() => openResumeCase('archive-shengsi')}>查看嵊泗商事 <ArrowUpRight size={15} /></button></div>
             <div><b>营养快线品牌创意策划</b><span>2025.09｜4 人团队领队，亲自负责问卷、主题推导和主视觉（KV）</span><span>第 17 届全国大学生广告艺术大赛</span><span className="workAtlasProjectAward">全国优秀奖｜作品收录大赛年鉴</span><button className="workAtlasInlineCase" type="button" onClick={() => openResumeCase('archive-nutrition')}>查看营养快线案例 <ArrowUpRight size={15} /></button></div>
             <div><b>广告艺术大赛命题创作</b><span>2024.09｜队员，参与命题创意、系列海报及宣传物料设计</span><span>第 15 届湖南省大学生广告艺术大赛</span><span className="workAtlasProjectAward">湖南省三等奖</span></div>
             <div><b>校学生会主席</b><span>2023.09 - 2025.06｜主导活动主视觉及传播物料设计，累计完成 20 余件设计内容</span><span>统筹校级活动 30 余场，累计服务 5,000 余名师生</span></div>
@@ -310,7 +327,7 @@ function App() {
       <footer id="contact" hidden={page !== 'contact'} className="workAtlasContact">
         <p className="workAtlasEyebrow">START A CONVERSATION</p>
         <h2 className="contactStatement"><span>设计不只是美学</span><span>更是解决问题</span></h2>
-        <div className="workAtlasContactAvailability"><p className="workAtlasContactRole">求职方向 · AI 视觉 / UI 设计</p><InternshipAvailability /></div>
+        <div className="workAtlasContactAvailability"><p className="workAtlasContactRole">求职方向 · AI 视觉设计师</p><InternshipAvailability /></div>
         <div className="workAtlasContactPrimary">
           <a href="mailto:1483399012@qq.com">发邮件 <ArrowUpRight size={16} aria-hidden="true"/></a>
           <a href={resumeDownloadUrl} download={resumeDownloadName}>下载简历 PDF <ArrowDown size={16} aria-hidden="true"/></a>

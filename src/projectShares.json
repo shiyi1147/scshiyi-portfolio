@@ -1,0 +1,26 @@
+{
+  "archive-vcg": {
+    "slug": "vivo",
+    "title": "视觉中国 · vivo 静态与动态壁纸设计",
+    "description": "在视觉中国 vivo 项目组独立制作与优化壁纸。查看静态与动态成片、构图对照示意和《雪山云光》制作复盘。",
+    "images": ["vcg-selected/light-tea.webp","vcg-motion/sunlit-peak.webp","vcg-selected/nature-whale.webp"]
+  },
+  "archive-shengsi": {
+    "slug": "shengsi",
+    "title": "嵊泗商事 · 海岛文创与商业设计",
+    "description": "从「东海打工豚」盲盒到「来摸鱼吧！」现场陈列，查看嵊泗海岛文创的角色、包装和零售空间设计。",
+    "images": ["shengsi/cards/quick/blindbox.webp"]
+  },
+  "archive-watchfaces": {
+    "slug": "watchfaces",
+    "title": "腕间万象 · 智能穿戴界面设计",
+    "description": "从鸭探长的手电光束到心情啵啵的压力表情，探索小屏幕上的读时、情绪表达与多屏形适配。",
+    "images": ["posters/watchfaces/collection-featured.webp"]
+  },
+  "archive-nutrition": {
+    "slug": "nutrition",
+    "title": "营养快线 · 大广赛全国优秀奖",
+    "description": "带领 4 人团队完成品牌创意提案，负责问卷、主题推导与主视觉。查看团队获奖作品和完整策划案。",
+    "images": ["portfolio/nutrition-cover-thumb.webp"]
+  }
+}

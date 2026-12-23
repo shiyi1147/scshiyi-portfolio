@@ -1,0 +1,5 @@
+.sectionNav {position:sticky;top:0;z-index:5;display:flex;gap:clamp(16px,3vw,40px);margin-bottom:18px;background:#0b1819;border-bottom:1px solid #bfdccf30;}
+.sectionNav button {min-height:44px;padding:0 2px;border:0;border-bottom:2px solid transparent;background:none;color:#acbdb7;font:inherit;font-size:13px;cursor:pointer;}
+.sectionNav button:hover,.sectionNav button[aria-current] {color:#c5f4df;border-bottom-color:currentColor;}
+.exhibitionBrief:has(.sectionNav) {scroll-padding-top:58px;padding-top:0;}
+@media(max-width:600px){.sectionNav {gap:0;justify-content:space-between;margin-bottom:12px;}.sectionNav button {font-size:12px;}}

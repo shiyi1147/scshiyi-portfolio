@@ -1,6 +1,28 @@
 // Independent projects and series; source mapping is recorded in output/archive-source-manifest.json.
 const projects = [
   {
+    "id": "archive-shengsi",
+    "title": "嵊泗商事",
+    "name": "嵊泗商事",
+    "islandCount": 13,
+    "contextLabel": "海岛文创 · 13 个项目",
+    "group": "brand",
+    "category": "CULTURAL DESIGN",
+    "displayTitle": ["嵊泗商事"],
+    "number": "05",
+    "eyebrow": "浙江舟山 · 海岛文创设计",
+    "note": "海岛文创设计 / 13 个项目",
+    "summary": "13 个海岛文创项目。我独立设计了「东海打工豚」的角色、盲盒包装、展架与售卖机外观，也参与了「来摸鱼吧！」的鱼类插画与现场陈列。",
+    "details": [
+      ["东海打工豚", "独立完成角色、盲盒包装、展架与售卖机外观设计。"],
+      ["来摸鱼吧！", "参与鱼类插画、实体造型、证书设计、活动策划与现场陈列。"]
+    ],
+    "accent": "#f6cd8a",
+    "cover": "assets/shengsi/cards/quick/blindbox.webp",
+    "preview": "assets/shengsi/cards/quick/blindbox.webp",
+    "items": [{"label":"东海打工豚","src":"assets/shengsi/cards/quick/blindbox.webp"}]
+  },
+  {
     "id": "archive-bobo",
     "title": "心情啵啵",
     "name": "心情啵啵",
@@ -147,7 +169,7 @@ const projects = [
       "IN MOTION"
     ],
     "eyebrow": "CHATGPT / PREMIERE PRO / 剪映",
-    "summary": "以东方建筑、云海和巨大构筑物展开空间想象。横屏呈现建筑群与环境，竖屏聚焦纵深与光源，以三种氛围探索幻想影像的表达。",
+    "summary": "2 条横屏、5 条竖屏。横屏让宫殿群沿云海铺开，竖屏借树干、通道与光柱引导视线，探索同一题材在不同画幅中的空间感。",
     "details": [
       [
         "创作工具",
@@ -164,7 +186,11 @@ const projects = [
       [
         "青金幽城",
         "约 29 秒竖屏影像。青蓝环境与暖金光源形成冷暖对照，通道与悬桥引导视线。"
-      ]
+      ],
+      ["横屏影像 04", "两侧高塔框住中央宫殿，瀑布从云层之间垂落，用垂直落差衬托建筑的高度。"],
+      ["竖屏影像 05", "低处的拱门与屋檐围出一片蓝色空间，树干从楼阁间向上延伸。"],
+      ["竖屏影像 06", "用底部的人群作尺度参照，红色纹理与金色亮部沿两侧向远处汇聚。"],
+      ["竖屏影像 07", "红色光柱贯穿青绿色建筑，前景悬浮的碎石与远处的云层拉开距离。"]
     ],
     "items": [
       {
@@ -232,7 +258,7 @@ const projects = [
     "name": "山海幻兽",
     "group": "illustration",
     "category": "ILLUSTRATION",
-    "summary": "围绕神兽、云气与山川意象，以夸张的主体尺度、流动线条和冷暖光色，呈现幻想生物与环境之间的关系。从十七张作品中选取六张展开。",
+    "summary": "17 幅东方幻想插画。以山川为参照，放大神兽的尺度，再用羽毛、鳞片和云气的走向串起主体与环境。",
     "details": [
       [
         "创作工具",
@@ -244,7 +270,7 @@ const projects = [
       ],
       [
         "系列展示",
-        "六张作品以全景、飞禽形象、近景与明亮的结尾构成阅读节奏。"
+        "全景用山势衬托神兽的体量，近景则把视线拉回羽毛和鳞片的纹理。"
       ],
       [
         "作品标题",
@@ -4123,14 +4149,14 @@ const projects = [
       "role": "AI 视觉设计实习生 / vivo 项目组",
       "period": "2026.05 - 2026.08",
       "headline": "静态与动态壁纸设计",
-      "intro": "我独立完成静态与动态壁纸的制作和优化。静态作品重点调整构图、色彩与光影，动态作品重点处理节奏与画面连贯性。",
+      "intro": "我用小云雀搭建视频生成流程，独立制作并优化壁纸。静态画面调整构图与光影，动态画面控制镜头视角、运动节奏与连贯性。",
       "motionReview": {
-        "title": "雪山云光 · 制作复盘",
-        "text": "我调整了镜头视角与云雾动效。成片以雪峰为视觉中心，云层沿山势流动，拉开画面的空间层次。暖光逐渐点亮山脊，让光影变化与云雾的流动形成呼应。",
+        "title": "雪山云光 · 云在动，视线留在山峰",
+        "text": "我调整了镜头视角和云雾动效。看这三帧，峰顶始终落在画面中轴附近，云雾在山腰聚散，露出不同层次的雪坡。暖光从峰顶铺向山脊，雪峰的轮廓一直清晰，视线可以沿着光线读出山势。",
         "frames": [
-          {"src": "assets/vcg-motion/sunlit-peak-review-1.webp", "time": "0.5 秒", "caption": "近景框住谷地"},
-          {"src": "assets/vcg-motion/sunlit-peak-review-2.webp", "time": "2.3 秒", "caption": "云雾拉开层次"},
-          {"src": "assets/vcg-motion/sunlit-peak-review-3.webp", "time": "4.3 秒", "caption": "暖光点亮山脊"}
+          {"src": "assets/vcg-motion/sunlit-peak-review-1.webp", "time": "0.5 秒", "caption": "峰顶勾出轮廓"},
+          {"src": "assets/vcg-motion/sunlit-peak-review-2.webp", "time": "2.3 秒", "caption": "山腰云团受光"},
+          {"src": "assets/vcg-motion/sunlit-peak-review-3.webp", "time": "4.3 秒", "caption": "暖光铺向雪坡"}
         ]
       },
       "metricsLabel": "个人日均最终交付约",
@@ -4151,15 +4177,15 @@ const projects = [
         ],
         [
           "生成工作流",
-          "使用小云雀搭建视频生成工作流，参与工具配置与模型选择。"
+          "我用小云雀搭建视频生成流程，参与配置工具、选择模型。"
         ],
         [
           "测试与筛选",
-          "整理可复用提示词模板，结合可灵 AI、Seedance、Gemini 开展生成测试与素材筛选。"
+          "我把反复使用的提示词整理成模板，结合可灵 AI、Seedance 和 Gemini 测试生成效果，筛选素材。"
         ],
         [
           "制作与优化",
-          "结合画面内容完成后期优化，调整动态节奏与视觉连贯性。"
+          "以《雪山云光》为例，我调整镜头视角和云雾运动，让云层沿山势展开，保留雪峰的主体轮廓。"
         ]
       ],
       "comparisons": [

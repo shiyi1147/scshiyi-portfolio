@@ -88,3 +88,5 @@
  .projectBriefComparisonNotes h5 {font-size:14px;}
  .projectBriefComparisonNotes h5>span {font-size:20px;}
 }
+.projectBriefReview .projectBriefActions button {display:flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:10px 14px;border:1px solid #c7fbe45c;background:#bfdccf14;color:inherit;font-size:12px;cursor:pointer;}
+.projectBriefReview .projectBriefActions button:hover {background:#bfdccf28;}

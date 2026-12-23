@@ -7,6 +7,7 @@ import { useReducedMotion } from './ImmersiveWork';
 import './ProjectExhibition.css';
 import ImageLightbox from './ImageLightbox';
 import WatchfaceExhibition from './WatchfaceExhibition';
+import ShengsiReader, { islandRoute } from './ShengsiReader';
 import ExhibitionTransition from './ExhibitionTransition';
 import ProjectBrief from './ProjectBrief';
 import ProjectStrategy from './ProjectStrategy';
@@ -41,6 +42,8 @@ function ExhibitionImage({ item, src, title, attempt, onError }) {
 
 function StandardProjectExhibition({ project, coverPreview, nextProject, onClose, onNextProject, entryRect, seamlessEntry, flight }) {
   const [view, setView] = useState('intro');
+  const isShengsi = project.id === 'archive-shengsi';
+  const [islandOpen,setIslandOpen] = useState(() => isShengsi && !!islandRoute());
   const [frame, setFrame] = useState(0);
   const [previous, setPrevious] = useState(null);
   const [direction, setDirection] = useState(1);
@@ -88,6 +91,7 @@ function StandardProjectExhibition({ project, coverPreview, nextProject, onClose
   }, [onClose, reduced, seamlessEntry]);
 
   const select = (index) => {
+    if (isShengsi && index >= 0) { setIslandOpen(true); return; }
     if (index < 0) { setView('intro'); return; }
     const next = Math.min(project.items.length - 1, index);
     if (!isIntro && next === frame) return;
@@ -104,7 +108,7 @@ function StandardProjectExhibition({ project, coverPreview, nextProject, onClose
     : item.artworks?.length > 1
       ? { index:zoomArtwork, total:item.artworks.length, onChange:setZoomArtwork, kind:'artwork' }
       : undefined;
-  navigation.current = { step, infoOpen, zoomOpen, readerOpen, close };
+  navigation.current = { step, infoOpen, zoomOpen, readerOpen: readerOpen || islandOpen, close };
 
   useLayoutEffect(() => {
     if (reduced || seamlessEntry) return;
@@ -219,7 +223,7 @@ function StandardProjectExhibition({ project, coverPreview, nextProject, onClose
     };
     let lastWheel = 0, amount = 0;
     const handleWheel = event => {
-      if (event.ctrlKey || navigation.current.zoomOpen || navigation.current.infoOpen || event.target.closest('.exhibitionThumbnails, video, .exhibitionBrief')) return;
+      if (event.ctrlKey || navigation.current.readerOpen || navigation.current.zoomOpen || navigation.current.infoOpen || event.target.closest('.exhibitionThumbnails, video, .exhibitionBrief')) return;
       event.preventDefault();
       const now = performance.now();
       if (now - lastWheel < 800) return;
@@ -303,6 +307,7 @@ function StandardProjectExhibition({ project, coverPreview, nextProject, onClose
     </footer>
     {zoomOpen && <ImageLightbox src={zoomItem?.src || (reduced && item.still) || item.detail || item.src} label={zoomItem?.label || item.label} surface={zoomItem ? project.visualSurface : undefined} navigation={zoomNavigation} backgroundRef={rootRef} onClose={() => setZoomOpen(false)} />}
     {infoOpen && <div className="exhibitionInfoScrim" onClick={event=>{if(event.target===event.currentTarget)setInfoOpen(false);}}><aside ref={infoRef} id="exhibition-info" className="exhibitionInfoPanel" aria-label="项目说明"><div className="exhibitionInfoHeader"><span>PROJECT NOTES</span><button type="button" onClick={() => setInfoOpen(false)} aria-label="关闭项目说明"><X size={20}/></button></div><p className="exhibitionEyebrow">{notes.eyebrow}</p><h3>{notes.title}</h3><p className="exhibitionSummary">{notes.summary}</p><dl>{notes.details.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>{plan ? <button type="button" className="exhibitionDocument" onClick={openReader} aria-haspopup="dialog">阅读完整策划案 <ArrowDown size={16}/></button> : project.document && <a className="exhibitionDocument" href={project.document} target="_blank" rel="noreferrer">{project.documentLabel || '查看完整策划案 PDF'} <ArrowUpRight size={16}/></a>}</aside></div>}
+    {islandOpen && <ShengsiReader onClose={() => setIslandOpen(false)} />}
     {readerOpen && <PlanReader project={project} plan={plan} backgroundRef={rootRef} initialScroll={readerScroll.current} onClose={scroll => { readerScroll.current = scroll; setReaderOpen(false); }}/>}
   </section>, document.body);
 }

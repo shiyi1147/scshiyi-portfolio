@@ -1,0 +1,16 @@
+.shengsiReader{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:#081414;color:#eef8f1;font:inherit;overflow:hidden}
+.shengsiReader[open]{display:flex;flex-direction:column}
+.shengsiReader::backdrop{background:#081414}
+.shengsiReader iframe{display:block;width:100%;flex:1;min-height:0;border:0}
+.shengsiReader>header{display:flex;align-items:center;justify-content:space-between;padding:6px 4%;border-bottom:1px solid #34524d;background:#0c1c1d}
+.shengsiReader button{cursor:pointer;color:inherit;background:none;border:0;font:inherit}
+.shengsiReader>header>button{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px}
+.shengsiReader>button{margin:auto;padding:14px;border:1px solid #749997}
+.shengsiReader .projectLinkFallback{right:0;left:auto;z-index:3;max-width:90vw}
+@media(max-width:420px){
+  .shengsiReader>header{padding:5px 3%}
+  .shengsiReader>header>button{font-size:13px;padding:0;gap:3px}
+}
+.islandSections {display:flex;justify-content:center;gap:clamp(5px,3vw,44px);border-bottom:1px solid #34524d;background:#0c1c1d;}
+.shengsiReader .islandSections button {min-height:44px;font-size:clamp(11px,3vw,13px);padding:0 3px;color:#ccded8;}
+.shengsiReader .islandSections button:hover {color:white;text-decoration:underline;text-underline-offset:6px;}
