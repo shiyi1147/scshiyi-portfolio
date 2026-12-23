@@ -1,28 +1,45 @@
+import { featured } from './featuredProjects';
+import { readingPreview } from './readingPreview';
 import React, { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { resumeDownloadUrl, resumeDownloadName } from './resumeAsset';
+import { portfolioDownloadUrl, portfolioDownloadName } from './portfolioAsset';
 import InternshipAvailability from './InternshipAvailability';
 import './WorkArchive.css';
 import useProjectIntent from './useProjectIntent';
 
 const categories = [['all','全部'],['interface','智能表盘'],['motion','AI 影像'],['illustration','系列插画'],['brand','品牌设计'],['web','网页设计'],['spatial','3D 建模'],['wallpaper','壁纸作品']];
 const pad = value => String(value).padStart(2,'0');
-const featured = new Map([
-  ['archive-vcg', { title:'视觉中国 · vivo 壁纸', role:'搭建视频生成流程，独立制作并优化静态与动态壁纸。' }],
-  ['archive-shengsi', { title:'嵊泗商事', role:'独立设计「东海打工豚」角色、盲盒包装、展架与售卖机外观。' }],
-  ['archive-watchfaces', { title:'腕间万象', role:'设计表盘信息层级，完成方形、圆形和跑道形适配。' }],
-  ['archive-nutrition', { title:'营养快线', role:'带领 4 人团队，负责问卷、主题推导与主视觉（KV）。' }],
-]);
+
+
+function CoverImage({ src, priority, ...props }) {
+  const small = readingPreview(src);
+  return <picture className="archiveCover" key={src}>
+    {small !== src && <source media="(max-width: 760px)" srcSet={small}/>}
+    <img src={src} loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'low'} decoding="async" alt=""
+      onLoad={event => { event.currentTarget.parentElement.dataset.state = 'ready'; }}
+      onError={event => { event.currentTarget.parentElement.dataset.state = 'failed'; }} {...props}/>
+  </picture>;
+}
+
+function ArchiveActions() {
+  return <div className="archiveEndActions">
+    <a className="archiveResumeDownload" href={resumeDownloadUrl} download={resumeDownloadName}>下载简历<ArrowDown size={15} aria-hidden="true"/></a>
+    <a className="archivePortfolioDownload" href={portfolioDownloadUrl} download={portfolioDownloadName}>
+      下载作品集 <small>PDF · 4.2 MB</small><ArrowDown size={15} aria-hidden="true"/>
+    </a>
+    <a href="#contact">联系我<ArrowUpRight size={15} aria-hidden="true"/></a>
+  </div>;
+}
 
 function ArchiveCover({ project, priority }) {
-  const loading = priority ? 'eager' : 'lazy';
   if (project.id === 'archive-vcg') {
     const trio = ['圆窗茶影', '雪山云光', '鲸跃云海'].map(label => project.items.find(item => item.label === label)?.thumb);
     if (trio.every(Boolean)) return <div className="archiveWallpaperTrio">
-      {trio.map(src => <img key={src} src={src} loading={loading} decoding="async" width="360" height="640" alt="" />)}
+      {trio.map(src => <CoverImage key={src} src={src} priority={priority} width="360" height="640" />)}
     </div>;
   }
-  return <img loading={loading} decoding="async" src={project.preview || project.cover} alt="" width="640" height="400"/>;
+  return <CoverImage priority={priority} src={project.preview || project.cover} width="640" height="400"/>;
 }
 
 export default function WorkArchive({ projects, visible, category, counts, onCategoryChange, hidden, onOpen }) {
@@ -44,7 +61,7 @@ export default function WorkArchive({ projects, visible, category, counts, onCat
   return <section id="work-overview" hidden={hidden} ref={pane} className="workArchive" aria-label="作品总览">
     <div className="archiveHeading">
       <div><h1>石宜</h1><p className="archiveIntro">AI 视觉设计师</p><InternshipAvailability /></div>
-      <a className="archiveHeadingResume archiveResumeDownload" href={resumeDownloadUrl} download={resumeDownloadName}>下载简历 PDF <ArrowDown size={15} aria-hidden="true"/></a>
+      <ArchiveActions />
     </div>
     {highlights.length > 0 && <section className="archiveHighlights" aria-label="精选案例">
       <h2>精选案例</h2>
@@ -59,10 +76,7 @@ export default function WorkArchive({ projects, visible, category, counts, onCat
     <div className="archiveGrid">{remaining.map(project=>renderCard(project))}</div>
     <div className="archiveEnd">
       <span>SHI YI / DESIGN & EXPLORATION</span>
-      <div className="archiveEndActions">
-        <a className="archiveResumeDownload" href={resumeDownloadUrl} download={resumeDownloadName}>下载简历 PDF <ArrowDown size={15} aria-hidden="true"/></a>
-        <a href="#contact">聊聊新的可能 <ArrowUpRight size={15} aria-hidden="true"/></a>
-      </div>
+      <ArchiveActions />
       <span className="archiveEndNote"><ArrowDown size={12} aria-hidden="true"/> 已展示当前分类全部项目</span>
     </div>
   </section>;

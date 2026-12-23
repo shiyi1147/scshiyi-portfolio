@@ -12,15 +12,16 @@ const projects = [
     "number": "05",
     "eyebrow": "浙江舟山 · 海岛文创设计",
     "note": "海岛文创设计 / 13 个项目",
-    "summary": "13 个海岛文创项目。我独立设计了「东海打工豚」的角色、盲盒包装、展架与售卖机外观，也参与了「来摸鱼吧！」的鱼类插画与现场陈列。",
+    "summary": "这里收录了 13 个海岛文创项目。我独立设计了「东海打工豚」的角色、盲盒包装、展架和售卖机外观，也参与了「来摸鱼吧！」的鱼类插画、实体造型、证书设计和现场陈列。",
     "details": [
       ["东海打工豚", "独立完成角色、盲盒包装、展架与售卖机外观设计。"],
       ["来摸鱼吧！", "参与鱼类插画、实体造型、证书设计、活动策划与现场陈列。"]
     ],
     "accent": "#f6cd8a",
-    "cover": "assets/shengsi/cards/quick/blindbox.webp",
-    "preview": "assets/shengsi/cards/quick/blindbox.webp",
-    "items": [{"label":"东海打工豚","src":"assets/shengsi/cards/quick/blindbox.webp"}]
+    "cover": "assets/shengsi/cards/collection-wide.webp",
+    "coverPortrait": "assets/shengsi/cards/collection-portrait.webp",
+    "preview": "assets/shengsi/cards/collection-card.webp",
+    "items": [{"label":"海岛文创设计","src":"assets/shengsi/cards/collection-wide.webp"}]
   },
   {
     "id": "archive-bobo",
@@ -169,11 +170,11 @@ const projects = [
       "IN MOTION"
     ],
     "eyebrow": "CHATGPT / PREMIERE PRO / 剪映",
-    "summary": "2 条横屏、5 条竖屏。横屏让宫殿群沿云海铺开，竖屏借树干、通道与光柱引导视线，探索同一题材在不同画幅中的空间感。",
+    "summary": "横屏能装下整片宫殿，换成竖屏，怎样让人感到建筑的高度？这组影像中，2 条横屏作品用云海衬托建筑群，5 条竖屏作品借树干、悬桥和光柱引导视线。",
     "details": [
       [
         "创作工具",
-        "制作中使用 ChatGPT，并使用 Premiere Pro（PR）和剪映辅助。"
+        "使用 ChatGPT 辅助创作，用 Premiere Pro 和剪映剪辑。"
       ],
       [
         "云海宫阙",
@@ -258,7 +259,7 @@ const projects = [
     "name": "山海幻兽",
     "group": "illustration",
     "category": "ILLUSTRATION",
-    "summary": "17 幅东方幻想插画。以山川为参照，放大神兽的尺度，再用羽毛、鳞片和云气的走向串起主体与环境。",
+    "summary": "这组《山海经》题材的插画共 17 幅。远看，山脊衬出神兽的体量。近看，羽毛、鳞片与云气的走向让静止的画面也有了动势。",
     "details": [
       [
         "创作工具",
@@ -416,7 +417,7 @@ const projects = [
     "name": "岁时绮境",
     "group": "illustration",
     "category": "ILLUSTRATION",
-    "summary": "将人物、植物、器物与自然场景组织在修长画幅中，以流动曲线、细密装饰与色彩变化呈现季节气氛。",
+    "summary": "在细长的画幅里，白鹤的长颈、花枝的弧线和垂落的装饰，把视线从画面一端带到另一端。整组插画用 Procreate 手绘完成。",
     "details": [
       [
         "创作工具",
@@ -620,7 +621,7 @@ const projects = [
     "name": "人间时令",
     "group": "illustration",
     "category": "ILLUSTRATION",
-    "summary": "以人物与季节环境的关系展开画面，将花木、山川与流动的色块融入生活叙事。修长构图与柔和曲线串联人物和自然，让节气不只是一项时间标记，也成为可感知的情绪与风景。",
+    "summary": "人物走过金色田野，也在荷塘边停下脚步。画面中的色带顺着人物的动作延伸，把风吹过草木的方向也画了出来。",
     "details": [],
     "items": [
       {
@@ -807,7 +808,7 @@ const projects = [
     "name": "万物有灵",
     "group": "illustration",
     "category": "ILLUSTRATION",
-    "summary": "以草木生长与自然形态为视觉线索，通过夸张的尺度、层叠的植物和鲜明的季节色彩，表现自然世界的生命力。节气文字与插画相互呼应，让抽象的时序变化转化为具体的画面意象。",
+    "summary": "「雨水」把人物缩成叶尖下的一个小点，「春分」让燕子从花瓣间穿过。放大叶片与花朵，把节气的变化藏在这些细节里。",
     "details": [],
     "items": [
       {
@@ -994,7 +995,7 @@ const projects = [
     "name": "夏日场景",
     "group": "spatial",
     "category": "3D DESIGN",
-    "summary": "围绕夏日生活与安全主题，以三维物件组织视觉信息。通过清晰的造型、明快的配色与图标化排布，将救生用品、日常器物及提示符号组合成轻松易读的主题画面。",
+    "summary": "救生衣、急救箱和禁止标志用醒目的红橙色，背景保留泳池的蓝。每件物品都能单独作为三维图标，也能组合成夏日安全提示场景。",
     "details": [],
     "items": [
       {
@@ -1109,7 +1110,8 @@ const projects = [
     "color": "#ffdda7",
     "surface": "#101b1b",
     "cover": "assets/portfolio/nutrition-cover.webp",
-    "preview": "assets/portfolio/nutrition-cover-thumb.webp",
+    "preview": "assets/brand-covers/nutrition-card.webp",
+    "stageCover": "assets/brand-covers/nutrition-wide.webp",
     "displayTitle": [
       "NUTRITION",
       "EXPRESS"
@@ -1128,7 +1130,7 @@ const projects = [
       "image": "assets/plan-reader/nutrition-11-small.webp",
       "caption": "原策划案 · 主题推导"
     },
-    "summary": "以“告别脆皮，特种兵上线”为主题，围绕户外角色“快快”延展品牌视觉。我担任领队，带领 4 人团队完成品牌调研及全案视觉设计；项目获第 17 届全国大学生广告艺术大赛全国优秀奖，作品收录大赛年鉴。",
+    "summary": "我带领 4 人团队完成「告别脆皮，特种兵上线」品牌提案，负责问卷调研、主题推导与主视觉设计。团队获第 17 届全国大学生广告艺术大赛全国优秀奖，作品收录大赛年鉴。以下展示团队共同成果。",
     "strategy": [
       ["目标人群", "面向喜欢结伴出游、探索新鲜生活的年轻人，以学生与年轻白领为沟通重点。"],
       ["主题切入", "以“脆皮”自嘲与“特种兵”出游的反差切入，把日常疲惫转化为积极出发的品牌表达。"],
@@ -1137,7 +1139,7 @@ const projects = [
     "details": [
       [
         "项目性质",
-        "第 17 届全国大学生广告艺术大赛比赛提案，团队共同完成。"
+        "第 17 届全国大学生广告艺术大赛提案，由 4 人团队共同完成。"
       ],
       [
         "我的角色",
@@ -3382,7 +3384,7 @@ const projects = [
     "name": "三福提案",
     "group": "brand",
     "category": "BRAND DESIGN",
-    "summary": "围绕“不拘一格看世界”，以魔方与魔法师 IP FUFU 连接品牌识别、互动活动和传播物料，回应年轻人表达多面自我的需求。",
+    "summary": "「不拘一格看世界」从一只魔方开始。魔法师 FUFU 把魔方的彩色格纹穿在身上，再以出游、飞行和森林探险等不同造型出现在漫画、海报和包装上。",
     "strategyTitle": "不拘一格看世界",
     "strategy": [
       ["目标人群", "面向大学生、职场新人等 Z 世代年轻人，以潮流百货连接个性表达与多元日常。"],
@@ -3641,7 +3643,8 @@ const projects = [
     "color": "#e5ad83",
     "surface": "#111c1d",
     "cover": "assets/archive/sanfu-01.webp",
-    "preview": "assets/archive/sanfu-01-thumb.webp",
+    "preview": "assets/brand-covers/sanfu-card.webp",
+    "stageCover": "assets/brand-covers/sanfu-wide.webp",
     "displayTitle": [
       "三福",
       "品牌策划"
@@ -3657,7 +3660,7 @@ const projects = [
     "name": "云南白药",
     "group": "brand",
     "category": "BRAND DESIGN",
-    "summary": "以“了不起的三重奏”为主题，将牙刷、牙膏、漱口水拟人化为音乐伙伴，通过主题海报、互动活动与 IP 周边连接口腔护理和情绪陪伴。",
+    "summary": "把牙刷、牙膏和漱口水画成三位音乐伙伴，组成「了不起的三重奏」。用颜色和轮廓区分角色，再让他们在主题海报、互动礼盒和卡片中合奏。",
     "strategyTitle": "了不起的三重奏",
     "strategy": [
       ["目标人群", "面向 16—30 岁、关注口腔健康并追求快乐生活的年轻消费者。"],
@@ -3881,7 +3884,8 @@ const projects = [
     "color": "#e5ad83",
     "surface": "#111c1d",
     "cover": "assets/archive/yunnan-01.webp",
-    "preview": "assets/archive/yunnan-01-thumb.webp",
+    "preview": "assets/brand-covers/yunnan-card.webp",
+    "stageCover": "assets/brand-covers/yunnan-wide.webp",
     "displayTitle": [
       "云南白药",
       "品牌策划"
@@ -3898,7 +3902,7 @@ const projects = [
     "name": "一羌一绣",
     "group": "brand",
     "category": "BRAND DESIGN",
-    "summary": "通过原作品页面展示一羌一绣的创意构思与视觉呈现。可逐页浏览，也可打开完整 PDF 阅读。",
+    "summary": "从羌绣的花卉纹样中提取色彩和轮廓，让细密的刺绣与粗黑字形、彩色条纹并置。海报保留人物和服饰细节，包装则用重复图案串起整套产品。",
     "details": [],
     "items": [
       {
@@ -3978,7 +3982,7 @@ const projects = [
     "name": "安岳时刻",
     "group": "brand",
     "category": "BRAND DESIGN",
-    "summary": "通过原作品页面展示安岳时刻的创意构思与视觉呈现。可逐页浏览，也可打开完整 PDF 阅读。",
+    "summary": "把安岳石刻中的人物形象转化为圆脸、红脸颊的卡通角色。保留标志性的发型和手势，用表情和服饰区分不同造型，再延展到文创包装和旅行地图。",
     "details": [],
     "items": [
       {
@@ -4058,7 +4062,7 @@ const projects = [
     "name": "万能青旅",
     "group": "web",
     "category": "WEB DESIGN",
-    "summary": "通过原作品页面展示万能青旅的创意构思与视觉呈现。可逐页浏览，也可打开完整 PDF 阅读。",
+    "summary": "旅客选青旅时，既要看住宿环境，也要判断位置。首页用大幅风景照片呈现目的地，搜索页把房源卡片和地图放在一起，方便对照地点与房源信息。",
     "details": [],
     "items": [
       {
@@ -4122,7 +4126,7 @@ const projects = [
     "name": "视觉中国",
     "group": "wallpaper",
     "category": "WALLPAPER COLLECTION",
-    "summary": "2026 年 5 月至 8 月，在视觉中国 vivo 项目组担任 AI 视觉设计实习生，围绕壁纸主题开展静态与动态视觉设计，个人独立完成制作与优化。本页选览静态与动态壁纸作品。",
+    "summary": "2026 年 5 月至 8 月，我在视觉中国 vivo 项目组担任 AI 视觉设计实习生，独立制作并优化静态与动态壁纸。这里选取了 16 张静态壁纸和 8 条动态壁纸。",
     "details": [
       [
         "实习背景",
@@ -4138,7 +4142,7 @@ const projects = [
       ],
       [
         "个人交付",
-        "个人独立完成制作与优化，日均最终交付约 72 张静态壁纸、30 条动态壁纸。"
+        "独立制作并优化壁纸，日均交付约 72 张静态壁纸、30 条动态壁纸。"
       ],
       [
         "作品选览",
@@ -4171,22 +4175,10 @@ const projects = [
         ]
       ],
       "workflow": [
-        [
-          "主题视觉设计",
-          "围绕壁纸主题，调整构图层次、色彩搭配与光影表现。"
-        ],
-        [
-          "生成工作流",
-          "我用小云雀搭建视频生成流程，参与配置工具、选择模型。"
-        ],
-        [
-          "测试与筛选",
-          "我把反复使用的提示词整理成模板，结合可灵 AI、Seedance 和 Gemini 测试生成效果，筛选素材。"
-        ],
-        [
-          "制作与优化",
-          "以《雪山云光》为例，我调整镜头视角和云雾运动，让云层沿山势展开，保留雪峰的主体轮廓。"
-        ]
+        ["确定画面重点", "从壁纸主题出发，安排主体与背景的比例，再调整色彩和光影。静态画面先看构图，动态画面还要考虑视线如何移动。"],
+        ["搭建生成流程", "用小云雀搭建视频生成流程，参与工具配置与模型选择，把重复使用的提示词整理成模板。"],
+        ["测试与筛选", "结合可灵 AI、Seedance 和 Gemini 做生成测试。筛选素材时，关注构图层次、光影关系和连续画面中的运动节奏。"],
+        ["调整视角与动效", "以《雪山云光》为例，我调整了观看视角和云雾动效。对照下方三帧，可以看到山腰的云层在变化，峰顶始终靠近画面中轴。"]
       ],
       "comparisons": [
        {

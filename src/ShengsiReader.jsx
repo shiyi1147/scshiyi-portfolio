@@ -8,7 +8,7 @@ export function islandRoute() {
   return validRoute(new URLSearchParams(location.hash.split('?')[1]).get('island'));
 }
 
-export default function ShengsiReader({onClose}) {
+export default function ShengsiReader({onClose,directoryToggle}) {
   const dialog = useRef(null);
   const frame = useRef(null);
   const [start] = useState(islandRoute);
@@ -54,6 +54,7 @@ export default function ShengsiReader({onClose}) {
       <button type="button" disabled={!ready} onClick={()=>{
         frame.current?.contentWindow.postMessage({type:'shengsi-directory'},location.origin);
       }}>项目目录</button>
+      {directoryToggle}
       <ProjectLinkButton key={island} projectId="archive-shengsi" island={island}/>
     </header>
     {ready && !island && !failed && <nav className="islandSections" aria-label="专题分组">

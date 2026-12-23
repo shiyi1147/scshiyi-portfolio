@@ -17,7 +17,7 @@ const variantInfo = {
 };
 const frameLabel = item => item.label.split(' · ').slice(1).join(' · ') || item.label;
 const categories = ['全部', '重点案例', '趣味角色', '数字科技', '简约日常'];
-export default function WatchfaceExhibition({ project, onClose }) {
+export default function WatchfaceExhibition({ project, onClose, directoryToggle }) {
   const designs = useMemo(() => {
     const groups = new Map();
     project.items.forEach(item => {
@@ -125,7 +125,7 @@ export default function WatchfaceExhibition({ project, onClose }) {
     if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);
   };
   return createPortal(<section className="wcShell" ref={rootRef} role="dialog" aria-modal="true" aria-label="腕间万象展厅">
-    <header className="wcHeader"><span className="wcBrand">SHI YI <i>/</i> WATCHFACE COLLECTION</span><div className="wcHeaderActions"><ProjectLinkButton key={selectedId || project.id} projectId={selectedId || project.id}/><button type="button" className="wcClose" onClick={onClose} aria-label="关闭展厅"><span>返回首页</span><X size={20}/></button></div></header>
+    <header className="wcHeader"><span className="wcBrand">SHI YI <i>/</i> WATCHFACE COLLECTION</span><div className="wcHeaderActions"><ProjectLinkButton key={selectedId || project.id} projectId={selectedId || project.id}/>{directoryToggle}<button type="button" className="wcClose" onClick={onClose} aria-label="关闭展厅"><span>返回首页</span><X size={20}/></button></div></header>
     <div className="wcDirectory" ref={directoryRef} hidden={Boolean(selected)}>
       <div className="wcDirectoryHeading"><div><p className="wcEyebrow">{designs.length} DESIGNS · SMALL SCREENS, MANY STORIES</p><h1>腕间万象</h1><p>{project.summary}</p></div><span className="wcDirectoryCount">{designs.length} <small>款表盘</small></span></div>
       <nav className="wcFilters" aria-label="表盘风格分类">{categories.map(category=><button type="button" key={category} aria-pressed={filter===category} onClick={()=>{setFilter(category);directoryRef.current.scrollTop=0;}}>{category}<span>{category==='全部'?designs.length:designs.filter(d=>d.category===category).length}</span></button>)}</nav>

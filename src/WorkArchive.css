@@ -19,8 +19,6 @@ body:has(#top[data-view=overview]:not([hidden])) .workAtlasHeader {mix-blend-mod
 .archiveEyebrow {margin:0 0 14px;color:#90a28f;font-size:10px;letter-spacing:.17em;}
 .archiveHeading h1 {margin:0;font-size:clamp(36px,4vw,60px);font-weight:400;line-height:1.25;letter-spacing:.02em;}
 .archiveIntro {margin:10px 0 0;color:#bcdece;font-size:17px;line-height:1.8;}
-.archiveHeadingResume {display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;background:#d7e5da;color:#182720;text-decoration:none;font-size:12px;white-space:nowrap;}
-.archiveHeadingResume:hover {background:#edf4ed;}
 .archiveHighlights {margin-bottom:30px;}
 .archiveHighlights h2,.archiveAllTitle {margin:0 0 14px;font-size:16px;font-weight:500;}
 .archiveCardRole {margin:0;color:#d0ded1;font-size:12px;line-height:1.65;}
@@ -55,6 +53,7 @@ body:has(#top[data-view=overview]:not([hidden])) .workAtlasHeader {mix-blend-mod
 .archiveCard:hover .archiveCardCaption>svg {transform:translate(3px,-3px);}
 .archiveEnd {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:46px;padding-top:24px;border-top:1px solid #c5dac122;color:#7f9685;font-size:10px;letter-spacing:.07em;}
 .archiveEndActions {display:flex;gap:12px;}
+.archiveEndActions small {color:#aac0b7;font-size:10px;letter-spacing:0;}
 .archiveEndActions a {display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:0 16px;border:1px solid #c5dac13b;border-radius:2px;color:#c9dec0;text-decoration:none;font-size:12px;white-space:nowrap;transition:background .2s,border-color .2s;}
 .archiveEndActions a:hover {background:#c5dac110;border-color:#c5dac180;}
 .archiveEndActions .archiveResumeDownload {background:#d7e5da;border-color:#d7e5da;color:#182720;}
@@ -106,8 +105,9 @@ body:has(#top[data-view=overview]:not([hidden])) .workAtlasHeader {mix-blend-mod
  .archiveCollectionCount {right:7px;top:7px;font-size:9px;padding:3px 6px;}
  .archiveCardExplore {display:none;}
  .archiveEnd {margin-top:35px;gap:12px;font-size:9px;}
- .archiveEndActions {width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
- .archiveEndActions a {padding:0 10px;gap:7px;font-size:11px;letter-spacing:0;}
+ .archiveEndActions {gap:6px;}
+ .archiveEndActions a {padding:0 9px;gap:5px;font-size:12px;letter-spacing:0;}
+ .archiveEndActions small {display:none;}
  .archiveEndNote {width:100%;}
 }
 @media(max-width:350px) {
@@ -122,15 +122,38 @@ body:has(#top[data-view=overview]:not([hidden])) .workAtlasHeader {mix-blend-mod
 /* Featured artwork keeps its native proportions. */
 .archiveCard[data-project="archive-vcg"] .archiveCardImage {background:linear-gradient(145deg,#313c41,#18252d 57%,#182125);padding:0;}
 .archiveWallpaperTrio {position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2.4%;}
-.archiveWallpaperTrio img {width:28%;height:auto;aspect-ratio:9/16;border-radius:7% / 4%;box-shadow:0 4px 16px #0004;}
-.archiveWallpaperTrio img:nth-child(2) {width:32%;}
+.archiveCardImage > picture {display:block;width:100%;height:100%;}
+.archiveWallpaperTrio picture {display:block;width:28%;aspect-ratio:9/16;}
+.archiveWallpaperTrio img {border-radius:7% / 4%;box-shadow:0 4px 16px #0004;}
+.archiveWallpaperTrio picture:nth-child(2) {width:32%;}
 .archiveHighlights .archiveCardImage {padding:0;aspect-ratio:679/480;}
+@media(max-width:520px) {
+  .archiveHeading {flex-direction:column;align-items:stretch;gap:12px;padding-bottom:18px;}
+  .archiveHeading>div:first-child {display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:16px;}
+  .archiveHeading h1 {grid-row:span 2;}
+  .archiveHeading .archiveIntro,.archiveHeading .internshipAvailability {margin:0;}
+  .archiveEndActions {display:grid;width:100%;grid-template-columns:1fr 1.18fr .85fr;}
+  .archiveEndActions a {padding:0 2px;gap:3px;}
+}
 
 .archiveHighlights .archiveCard[data-project="archive-shengsi"] .archiveCardImage img {object-fit:cover;}
+.archiveCard:is([data-project="archive-sanfu"],[data-project="archive-yunnan"],[data-project="archive-nutrition"]) .archiveCardImage {padding:0;}
+.archiveCard:is([data-project="archive-sanfu"],[data-project="archive-yunnan"],[data-project="archive-nutrition"]) .archiveCardImage img {object-fit:cover;}
 .archiveHighlights .archiveCard[data-project="archive-watchfaces"] .archiveCardImage {background:radial-gradient(ellipse,#203f3a,#101f1e 80%);}
 .archiveHighlights .archiveCard[data-project="archive-watchfaces"] .archiveCardImage img {transform:scale(1.09);mask-image:linear-gradient(transparent 18%,black 28% 72%,transparent 82%);}
 .archiveHighlights .archiveCollectionCount {top:5%;right:4%;bottom:auto;left:auto;}
 @media(max-width:760px) {
   .archiveHighlights .archiveCollectionCount {font-size:8px;line-height:1;padding:1px 3px;top:1px;right:1px;background:#102019a6;border:0;}
   .archiveHighlights .archiveCard {grid-template-columns:clamp(88px,27vw,118px) minmax(0,1fr);}
+}
+
+.archiveCardImage:has(.archiveCover:not([data-state])) {background-color:#1c2a27;}
+.archiveCover[data-state="failed"] img {visibility:hidden;}
+.archiveCardImage:has(.archiveCover[data-state="failed"]) .archiveCardExplore {opacity:1;transform:none;inset:auto 0 0;justify-content:center;padding:6px 2px;gap:2px;}
+@media(prefers-reduced-motion:no-preference) {
+  .archiveCover[data-state="ready"] img {animation:archiveReveal .22s ease-out;}
+  @keyframes archiveReveal {from{opacity:.25}to{opacity:1}}
+}
+@media(max-width:760px) {
+  .workArchive {padding-inline:max(22px,env(safe-area-inset-left)) max(22px,env(safe-area-inset-right));padding-bottom:calc(30px + env(safe-area-inset-bottom));}
 }

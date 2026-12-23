@@ -21,6 +21,7 @@ import InternshipAvailability from './InternshipAvailability';
 import SiteEntrance from './SiteEntrance';
 import ScreenFlight from './ScreenFlight';
 import { resumeDownloadUrl, resumeDownloadName } from './resumeAsset';
+import { portfolioDownloadUrl, portfolioDownloadName } from './portfolioAsset';
 import { loadProjectExhibition } from './projectExhibitionLoader';
 const ProjectExhibition = lazy(loadProjectExhibition);
 import { portfolioProjects as sourcePortfolioProjects } from './portfolioContent';
@@ -178,7 +179,7 @@ const profileRows = [
 
 const featuredProjects = [
   { id: 'shanhai', number: '01', title: '山海经视觉插画设计', period: '2026.9 - 2026.10', discipline: '主题插画 / 东方幻想视觉', description: '以《山海经》神话意象为灵感，构建具有幻想感与视觉张力的东方题材插画系列。', role: '主题设定、画面风格探索、角色与意象表现、系列视觉统一。', cover: asset('projects/shanhai-cover.jpg') },
-  { id: 'nutrition', number: '02', title: '营养快线品牌创意策划', period: '2025.4 - 2025.9', discipline: '品牌策略 / 整合传播', description: '围绕品牌传播与年轻化表达展开创意策划，探索更具话题性与视觉识别度的品牌沟通方式。', role: '品牌洞察、创意概念、传播主题、视觉方向与提案整合。', document: asset('documents/nutrition-brand-plan.pdf'), documentLabel: '查看策划案 PDF' },
+  { id: 'nutrition', number: '02', title: '营养快线品牌创意提案', period: '2025.4 - 2025.9', discipline: '品牌策略 / 整合传播', description: '围绕品牌传播与年轻化表达展开创意策划，探索更具话题性与视觉识别度的品牌沟通方式。', role: '品牌洞察、创意概念、传播主题、视觉方向与提案整合。', document: asset('documents/nutrition-brand-plan.pdf'), documentLabel: '查看策划案 PDF' },
   { id: 'yunnan', number: '03', title: '云南白药品牌传播策划', period: '2024.4 - 2024.9', discipline: '品牌传播 / 视觉策略', description: '结合品牌特征与传播语境，提出更系统的品牌传播策略与视觉表达方向。', role: '品牌分析、传播策略、创意方向、视觉提案与项目整合。', document: asset('documents/yunnan-brand-plan.pdf'), documentLabel: '查看策划案 PDF' },
   { id: 'watchface', number: '04', title: '智能手表表盘视觉设计', period: '2025 - 2026', discipline: 'UI 视觉 / 智能穿戴', description: '围绕智能穿戴设备的使用场景，进行多风格表盘视觉设计探索，覆盖科技感、治愈系、像素风与萌趣主题。', role: '表盘主题设定、界面视觉设计、信息排版、色彩风格探索、多尺寸适配。', cover: asset('projects/watchface-cover.png') },
   { id: 'solar', number: '05', title: '岁时绮境 · 二十四节气插画', period: '2026.6 - 2026.7', discipline: '系列插画 / 东方自然美学', description: '以二十四节气为主题，通过插画语言表现四时变化、自然意象与东方审美氛围。', role: '主题梳理、插画创作、色彩系统、系列画面统一与延展。', cover: asset('projects/solar-terms-cover.jpg') },
@@ -245,7 +246,11 @@ function App() {
     setCaseId(id);
   };
   const closeCase=()=>{setCaseId(null);setCaseEntryRect(null);};
-  const exhibition=(close,flight)=><Suspense fallback={flight ? <div className="screenFlightLoading" aria-busy="true"/> : <div className="exhibitionLoading" role="status">正在打开作品…<button type="button" onClick={closeCase}>返回首页</button></div>}><ProjectExhibition key={caseId} project={selectedCase} nextProject={nextCase} entryRect={flight ? null : caseEntryRect} screenFlight={flight} onClose={close} onNextProject={()=>{setCaseEntryRect(null);if(nextCase)setCaseId(nextCase.id);}}/></Suspense>;
+  const exhibition=(close,flight)=><Suspense fallback={flight ? <div className="screenFlightLoading" aria-busy="true"/> : <div className="exhibitionLoading" role="status">正在打开作品…<button type="button" onClick={closeCase}>返回首页</button></div>}><ProjectExhibition key={caseId} project={selectedCase} nextProject={nextCase} directoryProjects={archiveProjects} onSwitchProject={id=>{
+    setCaseEntryRect(null);
+    if (!caseSequence.includes(id)) setCaseSequence([]);
+    setCaseId(id);
+  }} entryRect={flight ? null : caseEntryRect} screenFlight={flight} onClose={close} onNextProject={()=>{setCaseEntryRect(null);if(nextCase)setCaseId(nextCase.id);}}/></Suspense>;
 
   return (
     <main ref={shellRef} onClick={handleNavigationClick} className="workAtlas" data-page={page} aria-busy={navigating} style={{ '--accent': stages[0].accent, '--stage-surface': stages[0].surface }}>
@@ -272,21 +277,24 @@ function App() {
       }} />
 
       <section id="about" hidden={page !== 'about'} className="workAtlasAbout">
-        <p className="workAtlasEyebrow">ABOUT THE PRACTICE</p>
+        <p className="workAtlasEyebrow">ABOUT ME</p>
         <div className="workAtlasAboutGrid">
           <div>
             <h2>石宜<br/><span className="aboutJobTitle">AI 视觉设计师</span></h2>
-            <p>我是吉首大学视觉传达设计专业 2027 届学生，专注于生成式视觉和动态影像，也为智能穿戴和海岛文创设计产品。</p>
-            <p>做 vivo 动态壁纸时，我调整视角和云雾的运动，让雪峰始终是画面焦点。设计「鸭探长」表盘时，我让手电光束照亮时间。在嵊泗，我把同一个河豚角色画进盲盒包装，又把它带到门店展架上。</p>
+            <p>吉首大学 · 视觉传达设计本科<br/>2027 届｜校招全职</p>
+            <p>画「鸭探长」时，我让手电光束指向时间。画「东海打工豚」时，我把角色放到包装正面，让人隔着几步也能认出来。</p>
+            <a className="aboutExperienceLink" href="#resume">实习经历与设计工具 <ArrowUpRight size={15} aria-hidden="true"/></a>
           </div>
           <div className="aboutPractice">
-            <h3>我的工作方式</h3>
-            <p>先确定观众第一眼要看到什么，再比较构图、色彩和动效。最后回到实际尺寸，检查屏幕上的信息和包装上的图形是否清楚。</p>
-            <dl>
-              <div><dt>生成与筛选</dt><dd>小云雀 · 可灵 AI · Seedance</dd></div>
-              <div><dt>图形与版式</dt><dd>Photoshop · Illustrator · Figma</dd></div>
-              <div><dt>剪辑与动效</dt><dd>Premiere Pro · After Effects</dd></div>
-            </dl>
+            <h3>设计方向与代表作</h3>
+            {[
+              ['AI 视觉创作', '在视觉中国，我用小云雀搭建视频生成流程，独立制作和优化 vivo 静态与动态壁纸。', [['archive-vcg','视觉中国 · vivo 壁纸'],['archive-shanhai','山海幻兽']]],
+              ['商业视觉设计', '独立设计盲盒角色、包装、展架与售卖机外观。带领 4 人团队完成营养快线提案，获全国优秀奖。', [['archive-shengsi','嵊泗商事'],['archive-nutrition','营养快线']]],
+              ['数字产品设计', '用 Figma 设计智能表盘，根据方形、圆形和跑道形屏幕调整时间与健康数据的位置。', [['archive-watchfaces','腕间万象']]],
+            ].map(([title, description, cases]) => <section key={title}>
+              <h4>{title}</h4><p>{description}</p>
+              <div>{cases.map(([id,label]) => <button key={id} type="button" onClick={() => openResumeCase(id)}>{label}<ArrowUpRight size={14} aria-hidden="true"/></button>)}</div>
+            </section>)}
           </div>
         </div>
         <div className="aboutFigures" role="group" aria-label="代表经历与作品">
@@ -305,7 +313,7 @@ function App() {
           <button type="button" onClick={() => openResumeCase('archive-watchfaces')}>腕间万象 · 智能表盘 <ArrowUpRight size={15} aria-hidden="true"/></button>
         </nav>
         <div className="workAtlasExperienceGrid">
-          <article><p className="workAtlasResumeDate">2026.05 - 2026.08</p><h3>视觉中国</h3><p className="workAtlasResumeRole">AI VISUAL DESIGN INTERN / vivo 项目组 · 静态与动态壁纸</p><ul><li>围绕 vivo 壁纸主题调整构图、色彩与光影，优化动态节奏与视觉连贯性。</li><li>使用小云雀搭建视频生成工作流，参与工具配置与模型选择；整理可复用提示词模板，结合可灵 AI、Seedance、Gemini 开展生成测试、素材筛选与后期优化。</li><li>个人独立完成制作与优化，日均最终交付约 <strong>72 张静态壁纸</strong>、<strong>30 条动态壁纸</strong>。</li></ul><button className="workAtlasInlineCase" type="button" onClick={() => openResumeCase('archive-vcg')}>查看 vivo 壁纸案例 <ArrowUpRight size={15} /></button></article>
+          <article><p className="workAtlasResumeDate">2026.05 - 2026.08</p><h3>视觉中国</h3><p className="workAtlasResumeRole">AI VISUAL DESIGN INTERN / vivo 项目组 · 静态与动态壁纸</p><ul><li>围绕 vivo 壁纸主题调整构图、色彩与光影，优化动态节奏与视觉连贯性。</li><li>使用小云雀搭建视频生成工作流，参与工具配置与模型选择；整理可复用提示词模板，结合可灵 AI、Seedance、Gemini 开展生成测试、素材筛选与后期优化。</li><li>独立制作并优化壁纸，日均交付约 <strong>72 张静态壁纸</strong>、<strong>30 条动态壁纸</strong>。</li></ul><button className="workAtlasInlineCase" type="button" onClick={() => openResumeCase('archive-vcg')}>查看 vivo 壁纸案例 <ArrowUpRight size={15} /></button></article>
           <article><p className="workAtlasResumeDate">2025.12 - 2026.04</p><h3>吉林变刻科技有限公司</h3><p className="workAtlasResumeRole">UI DESIGN INTERN / 小米智能穿戴表盘外包项目</p><ul><li>使用 Figma 完成表盘界面、配色、图形与信息层级方案。</li><li>梳理时间、健康数据与功能信息的阅读优先级，兼顾视觉表现与使用效率。</li><li>月均完成约 <strong>8 款表盘</strong> 的设计与交付，配合需求迭代保持多主题方案的统一性。</li></ul><button className="workAtlasInlineCase" type="button" onClick={() => openResumeCase('archive-watchfaces')}>查看腕间万象 <ArrowUpRight size={15} /></button></article>
         </div>
       </div>
@@ -315,7 +323,7 @@ function App() {
           <article className="workAtlasCredentialProjects">
             <p className="workAtlasCredentialLabel">SELECTED PROJECTS</p><h2>项目与荣誉</h2>
             <div><b>嵊泗商事 · 海岛文创设计</b><span>独立完成「东海打工豚」角色、盲盒包装、展架与售卖机外观设计。</span><span>参与「来摸鱼吧！」鱼类插画、实体造型、证书设计与现场陈列。</span><button className="workAtlasInlineCase" type="button" onClick={() => openResumeCase('archive-shengsi')}>查看嵊泗商事 <ArrowUpRight size={15} /></button></div>
-            <div><b>营养快线品牌创意策划</b><span>2025.09｜4 人团队领队，亲自负责问卷、主题推导和主视觉（KV）</span><span>第 17 届全国大学生广告艺术大赛</span><span className="workAtlasProjectAward">全国优秀奖｜作品收录大赛年鉴</span><button className="workAtlasInlineCase" type="button" onClick={() => openResumeCase('archive-nutrition')}>查看营养快线案例 <ArrowUpRight size={15} /></button></div>
+            <div><b>营养快线品牌创意策划</b><span>2025.09｜4 人团队领队，亲自负责问卷、主题推导和主视觉（KV）</span><span>第 17 届全国大学生广告艺术大赛</span><span className="workAtlasProjectAward">团队获全国优秀奖｜作品收录大赛年鉴</span><button className="workAtlasInlineCase" type="button" onClick={() => openResumeCase('archive-nutrition')}>查看营养快线案例 <ArrowUpRight size={15} /></button></div>
             <div><b>广告艺术大赛命题创作</b><span>2024.09｜队员，参与命题创意、系列海报及宣传物料设计</span><span>第 15 届湖南省大学生广告艺术大赛</span><span className="workAtlasProjectAward">湖南省三等奖</span></div>
             <div><b>校学生会主席</b><span>2023.09 - 2025.06｜主导活动主视觉及传播物料设计，累计完成 20 余件设计内容</span><span>统筹校级活动 30 余场，累计服务 5,000 余名师生</span></div>
           </article>
@@ -326,14 +334,14 @@ function App() {
       </section>
       <footer id="contact" hidden={page !== 'contact'} className="workAtlasContact">
         <p className="workAtlasEyebrow">START A CONVERSATION</p>
-        <h2 className="contactStatement"><span>设计不只是美学</span><span>更是解决问题</span></h2>
+        <h2 className="contactStatement"><span>期待下一次，</span><span>把想法变成看得见的作品。</span></h2>
         <div className="workAtlasContactAvailability"><p className="workAtlasContactRole">求职方向 · AI 视觉设计师</p><InternshipAvailability /></div>
         <div className="workAtlasContactPrimary">
           <a href="mailto:1483399012@qq.com">发邮件 <ArrowUpRight size={16} aria-hidden="true"/></a>
-          <a href={resumeDownloadUrl} download={resumeDownloadName}>下载简历 PDF <ArrowDown size={16} aria-hidden="true"/></a>
+          <a href={resumeDownloadUrl} download={resumeDownloadName}>下载简历 <ArrowDown size={16} aria-hidden="true"/></a>
+          <a href={portfolioDownloadUrl} download={portfolioDownloadName}>下载作品集 <ArrowDown size={16} aria-hidden="true"/></a>
         </div>
         <ContactActions />
-        <span>1483399012@qq.com / 13347214948 / SHI YI / 2026</span>
       </footer>
       {selectedCase && (caseEntryRect?.kind==='screen' ? <ScreenFlight key={caseId} entry={caseEntryRect} onClose={closeCase}>{exhibition}</ScreenFlight> : exhibition(closeCase))}
       {entrance && <SiteEntrance onComplete={() => setEntrance(false)}/>}

@@ -272,3 +272,69 @@
   .exhibition.has-next-preview .exhibitionImageStage {top:210px;}
   .exhibition.has-narrative .exhibitionImageStage {top:242px;}
 }
+
+/* Gallery accents stay outside the artwork. */
+.exhibition .exhibitionProgress .is-active i {background:var(--highlight);box-shadow:0 0 12px color-mix(in srgb,var(--highlight) 45%,transparent);}
+.exhibition .exhibitionThumbnails button.is-active,.exhibition .exhibitionChapters button[aria-current=step],.exhibition .sectionNav button[aria-current] {border-color:var(--highlight);}
+.exhibition .sectionNav button[aria-current],.exhibition .exhibitionChapters button[aria-current=step],.exhibition .exhibitionControls span,.exhibition .exhibitionHeader button:hover,.exhibition .exhibitionFrameActions button:hover {color:var(--highlight);}
+.exhibitionFrame img.artworkWaiting {opacity:0;}
+.exhibitionFrame img.artworkReady {opacity:1;transition:opacity .32s ease;}
+.exhibitionFrame .artworkReady + .exhibitionImagePreview {opacity:0;transition:opacity .32s ease;}
+.exhibitionFrame .exhibitionImagePreview[hidden] {display:none;}
+.exhibitionFrame .exhibitionImagePreview {object-fit:contain;}
+.exhibition .cleanToggle {display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0;pointer-events:auto;}
+.exhibition .exhibitionFrameCaption {align-items:center;}
+.exhibition[data-clean] :is(.exhibitionHeader,.exhibitionFooter,.exhibitionThumbnails,.exhibitionProgress,.exhibitionFrameCaption,.exhibitionFrameMeta,.exhibitionChapters,.exhibitionGrain,.exhibitionVignette,.exhibitionBackdrop) {display:none!important;}
+.exhibition[data-clean] {background:#050909;}
+.exhibition[data-clean] .exhibitionGestureArea,.exhibition[data-clean] .exhibitionGalleryBody .exhibitionImageStage {inset:0!important;}
+.exhibition[data-clean] .exhibitionFrame > :is(img,video) {width:100%;height:100%;object-fit:contain;box-shadow:none;}
+.exhibition .restoreGallery {position:absolute;z-index:15;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#071413a8;color:#fff;opacity:.55;}
+.exhibition .restoreGallery:is(:hover,:focus-visible) {opacity:1;}
+@media(max-width:760px){.exhibition .cleanToggle span {display:none;}.exhibition .exhibitionFrameActions {gap:8px;}}
+@media(prefers-reduced-motion:reduce){.exhibitionFrame img.artworkReady,.exhibitionFrame .artworkReady + .exhibitionImagePreview {transition:none;}}
+
+@media(min-width:761px) and (min-height:681px) {
+  .exhibition.is-gallery .exhibitionFrameCaption {bottom:147px;}
+}
+.exhibition .exhibitionFrameActions .cleanToggle {color:var(--highlight);}
+.exhibition .exhibitionFrameActions .cleanToggle:hover {text-decoration:underline;text-underline-offset:4px;}
+.exhibition .exhibitionHeader .projectDirectoryToggle {color:var(--highlight);}
+.exhibition .exhibitionFrame .artworkWaiting + .exhibitionImagePreview {opacity:1;}
+
+/* Keep a single navigation row below the image on small screens. */
+@media(max-width:760px) {
+  .exhibition.has-next-preview .exhibitionFooter {left:12px;right:12px;bottom:max(6px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px;}
+  .exhibition.has-next-preview .exhibitionBack {grid-row:1;white-space:nowrap;}
+  .exhibition.has-next-preview .exhibitionControls {grid-row:1;}
+  .exhibition.has-next-preview .exhibitionNextProject {grid-column:3;border:0;padding:0;gap:4px;min-width:0;}
+  .exhibition.has-next-preview .exhibitionNextProject img {display:none;}
+  .exhibition.has-next-preview .exhibitionGestureArea {bottom:calc(58px + env(safe-area-inset-bottom));}
+  .exhibition.has-next-preview .exhibitionThumbnails {bottom:calc(56px + env(safe-area-inset-bottom));}
+  .exhibition.has-next-preview .exhibitionFrameCaption {bottom:calc(112px + env(safe-area-inset-bottom));}
+  .exhibition.has-next-preview .exhibitionImageStage {bottom:calc(160px + env(safe-area-inset-bottom));}
+}
+
+/* On short landscape screens the captions and filmstrip share a side column. */
+@media(orientation:landscape) and (max-height:540px) {
+  .exhibition {--edge:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));--foot:calc(52px + env(safe-area-inset-bottom));}
+  .exhibition .exhibitionHeader {inset:4px var(--edge) auto;display:flex;align-items:center;gap:10px;}
+  .exhibition .exhibitionProjectMark {min-width:0;flex:1;}
+  .exhibitionProjectMark h2 {white-space:nowrap;text-overflow:ellipsis;overflow:hidden;}
+  .exhibition .exhibitionClose {position:static;order:3;transform:none;padding:0;justify-content:center;width:44px;height:44px;}
+  .exhibitionClose span,.exhibitionProjectMark > span {display:none;}
+  .exhibition .exhibitionHeaderActions {gap:12px;flex-shrink:0;}
+  .exhibition.has-next-preview .exhibitionFooter {inset:auto var(--edge) env(safe-area-inset-bottom);height:50px;gap:6px;}
+  .exhibition.has-next-preview .exhibitionGestureArea,.exhibition .exhibitionGestureArea {inset:52px 0 var(--foot);}
+  .exhibition .exhibitionBrief {inset:0 var(--edge);}
+  .exhibition.is-gallery .exhibitionGalleryBody .exhibitionImageStage {inset:54px calc(var(--edge) + 12px) var(--foot) 36%;}
+  .exhibition .exhibitionChapters {inset:54px 66% auto var(--edge);overflow-x:auto;gap:12px;white-space:nowrap;scrollbar-width:none;}
+  .exhibition .exhibitionChapters button {flex-shrink:0;min-height:32px;}
+  .exhibition.is-gallery .exhibitionFrameMeta {inset:56px 66% calc(var(--foot) + 104px) var(--edge);width:auto;overflow-y:auto;display:block;pointer-events:auto;touch-action:pan-y;}
+  .exhibition.is-gallery.has-narrative .exhibitionFrameMeta {top:91px;}
+  .exhibition .exhibitionReadingNote {margin-top:5px;line-height:1.55;font-size:11px;}
+  .exhibition.is-gallery .exhibitionFrameCaption {inset:auto 66% calc(var(--foot) + 56px) var(--edge);}
+  .exhibitionFrameCaption > span,.exhibition .cleanToggle span,.exhibition .exhibitionProgress {display:none;}
+  .exhibition .exhibitionFrameActions {gap:8px;}
+  .exhibition.is-gallery .exhibitionThumbnails {inset:auto 66% var(--foot) var(--edge);transform:none;max-width:none;}
+  .exhibition .exhibitionThumbnails button {flex-basis:54px;height:44px;}
+}

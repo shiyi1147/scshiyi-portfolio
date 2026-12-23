@@ -15,7 +15,7 @@ export function stageMedia(project,variant=innerWidth<=760?'mobile':'desktop') {
   const bobo = project.id === 'archive-bobo' || project.id === 'watchface';
   const film = project.items.find(item => item.video);
   const preview=project.id==='archive-film'&&film?.video?.endsWith(filmPreview.source) ? filmPreview[variant] : null;
-  const cover = project.group === 'interface' ? project.cover : projectCoverPreview(project);
+  const cover = project.stageCover || (project.group === 'interface' ? project.cover : projectCoverPreview(project));
   return { bobo, src: bobo ? asset('posters/bobo/home-landscape.webp') : (film?.src || cover), video: preview?asset(preview.src.replace(/^assets\//,'')):film?.video };
 }
 

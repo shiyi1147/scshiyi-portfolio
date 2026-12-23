@@ -9,7 +9,7 @@
     "slug": "shengsi",
     "title": "嵊泗商事 · 海岛文创与商业设计",
     "description": "从「东海打工豚」盲盒到「来摸鱼吧！」现场陈列，查看嵊泗海岛文创的角色、包装和零售空间设计。",
-    "images": ["shengsi/cards/quick/blindbox.webp"]
+    "images": ["shengsi/cards/collection-wide.webp"]
   },
   "archive-watchfaces": {
     "slug": "watchfaces",
@@ -21,6 +21,6 @@
     "slug": "nutrition",
     "title": "营养快线 · 大广赛全国优秀奖",
     "description": "带领 4 人团队完成品牌创意提案，负责问卷、主题推导与主视觉。查看团队获奖作品和完整策划案。",
-    "images": ["portfolio/nutrition-cover-thumb.webp"]
+    "images": ["brand-covers/nutrition-wide.webp"]
   }
 }

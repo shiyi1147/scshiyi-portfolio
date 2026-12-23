@@ -1,3 +1,5 @@
+import { readingPreview } from './readingPreview';
+import retryMediaUrl from './retryMediaUrl';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Maximize2, Pause, Play, X } from 'lucide-react';
@@ -27,13 +29,19 @@ export default function WallpaperComparison({ comparison }) {
   const [pageVisible, setPageVisible] = useState(!document.hidden);
   const [playing, setPlaying] = useState(false);
 
-  useEffect(() => {
-    let cancelled = false;
-    Promise.all([beforeRef.current.decode(), afterRef.current.decode()]).then(() => {
-      if (!cancelled) setReady(true);
-    }).catch(() => { if (!cancelled) setFailed(true); });
-    return () => { cancelled = true; };
-  }, [fullscreen]);
+  const [attempt, setAttempt] = useState(0);
+  const imageUrl = src => retryMediaUrl(fullscreen ? src : readingPreview(src), attempt);
+  const loaded = () => {
+    if ([beforeRef.current, afterRef.current].every(img => img?.complete && img.naturalWidth)) {
+      setFailed(false);
+      setReady(true);
+    }
+  };
+  const retry = () => {
+    setFailed(false);
+    setReady(false);
+    setAttempt(Date.now());
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
@@ -54,7 +62,7 @@ export default function WallpaperComparison({ comparison }) {
       // Keep this dialog's keys away from the exhibition behind it.
       event.stopImmediatePropagation();
       if (event.key === 'Escape') {
-        event.preventDefault(); setPlaying(false); setReady(false); setVisible(false); setFullscreen(false); return;
+        event.preventDefault(); setPlaying(false); setReady(false); setFailed(false); setAttempt(0); setVisible(false); setFullscreen(false); return;
       }
       if (event.key !== 'Tab' || event.ctrlKey || event.metaKey || event.altKey) return;
       const nodes = Array.from(dialogRef.current.querySelectorAll('button:not(:disabled), input:not(:disabled), a[href]')).filter(node=>node.getClientRects().length);
@@ -119,9 +127,9 @@ export default function WallpaperComparison({ comparison }) {
     const background = content.closest('.exhibition');
     fullscreenContext.current = { brief, scrollTop: brief?.scrollTop || 0, background, wasInert: background?.inert };
     setPlaceholderHeight(content.getBoundingClientRect().height);
-    setReady(false); setVisible(false); setFullscreen(true);
+    setReady(false); setFailed(false); setAttempt(0); setVisible(false); setFullscreen(true);
   };
-  const closeFullscreen = () => { setPlaying(false); setReady(false); setVisible(false); setFullscreen(false); };
+  const closeFullscreen = () => { setPlaying(false); setReady(false); setFailed(false); setAttempt(0); setVisible(false); setFullscreen(false); };
 
   const content = <div className="wallpaperComparison" ref={contentRef}>
     <div className="wallpaperComparisonToolbar">
@@ -132,13 +140,13 @@ export default function WallpaperComparison({ comparison }) {
       <div className="wallpaperComparisonActions">{mode==='wipe'&&<button className="wallpaperComparisonPlay" type="button" onClick={togglePlayback} disabled={!ready} aria-pressed={playing}>{playing?<Pause size={13} aria-hidden="true"/>:<Play size={13} aria-hidden="true"/>}{playing?'暂停演示':'播放变化'}</button>}{!fullscreen&&<button ref={fullscreenButtonRef} className="wallpaperComparisonExpand" type="button" onClick={openFullscreen}><Maximize2 size={14} aria-hidden="true"/>全屏查看</button>}</div>
     </div>
     <div ref={stageRef} className={`wallpaperComparisonStage is-${mode}`} style={{'--comparison-split':`${split}%`}} aria-busy={!ready&&!failed}>
-      <figure className="wallpaperComparisonBefore"><img ref={beforeRef} src={comparison.before} alt={comparison.beforeAlt} loading="lazy" width="941" height="1672"/>{(mode==='side'||split>=20)&&<figcaption>修改前</figcaption>}</figure>
-      <figure className="wallpaperComparisonAfter"><img ref={afterRef} src={comparison.after} alt={comparison.afterAlt} loading="lazy" width="1440" height="2560"/>{(mode==='side'||split<=80)&&<figcaption>修改后</figcaption>}</figure>
+      <figure className="wallpaperComparisonBefore"><img ref={beforeRef} src={imageUrl(comparison.before)} onLoad={loaded} onError={() => setFailed(true)} alt={comparison.beforeAlt} loading={fullscreen ? "eager" : "lazy"} width="941" height="1672"/>{(mode==='side'||split>=20)&&<figcaption>修改前</figcaption>}</figure>
+      <figure className="wallpaperComparisonAfter"><img ref={afterRef} src={imageUrl(comparison.after)} onLoad={loaded} onError={() => setFailed(true)} alt={comparison.afterAlt} loading={fullscreen ? "eager" : "lazy"} width="1440" height="2560"/>{(mode==='side'||split<=80)&&<figcaption>修改后</figcaption>}</figure>
       {mode==='wipe'&&<>
         <div className="wallpaperComparisonDivider" aria-hidden="true"><span>‹ ›</span></div>
         <input className="wallpaperComparisonRange" type="range" min="0" max="100" step="1" value={Math.round(split)} disabled={!ready} aria-label="拖动分界线对比 AI 模拟与成品" aria-valuetext={`AI 模拟 ${Math.round(split)}%，成品 ${100-Math.round(split)}%`} onFocus={stop} onPointerDown={stop} onKeyDown={stop} onChange={event=>{stop();setSplit(Number(event.target.value));}}/>
       </>}
-      {!ready&&<p className="wallpaperComparisonLoading" role="status">{failed?'图片暂时无法载入':'图片加载中…'}</p>}
+      {!ready&&<p className="wallpaperComparisonLoading" role="status">{failed?<button type="button" onClick={retry}>重新加载</button>:"图片加载中…"}</p>}
     </div>
   </div>;
 

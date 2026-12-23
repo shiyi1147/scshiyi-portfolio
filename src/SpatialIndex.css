@@ -152,3 +152,16 @@ body:has(.exhibition,.wcShell) .immersiveList,body:has(.exhibition,.wcShell) .im
  .is-spatial .immersiveFilterItems {gap:1px;}
  .is-spatial .immersiveFilters button {min-height:clamp(36px,5vh,42px);gap:2px;padding-block:2px;}
 }
+
+@media(max-width:760px) and (orientation:landscape) and (max-height:540px) {
+  .workAtlas[data-page="top"] .immersiveWork.is-spatial {--row-height:78px;}
+  .workAtlas[data-page="top"] .immersiveWork.is-spatial :is(.immersiveHeading,.immersiveInfo,.immersiveBrowseHint) {display:none;}
+  .is-spatial .immersiveMobileFilters {top:76px;right:auto;gap:4px;}
+  .immersiveWork.is-spatial .immersiveViewSwitch {top:74px;}
+  .workAtlas[data-page="top"] .immersiveWork.is-spatial .immersiveList {top:128px;bottom:65px;padding-block:max(0px,calc(50dvh - 135.5px));left:30%;right:3%;}
+  .workAtlas[data-page="top"] .immersiveWork.is-spatial .immersivePosition {left:20px;right:auto;bottom:72px;}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:650px) {
+  .workAtlas[data-page="top"] .immersiveWork.is-spatial .immersiveList {bottom:145px;padding-block:max(0px,calc(50dvh - 239px));}
+  .is-spatial .immersiveBrowseHint {display:none;}
+}

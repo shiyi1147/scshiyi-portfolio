@@ -1,8 +1,9 @@
+import ProjectDirectory from './ProjectDirectory';
 import RefractiveBackdrop from './DeferredBackdrop';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { gsap } from 'gsap';
-import { ArrowDown, ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Eye, EyeOff, List, Play, X } from 'lucide-react';
 import { useReducedMotion } from './ImmersiveWork';
 import './ProjectExhibition.css';
 import ImageLightbox from './ImageLightbox';
@@ -20,6 +21,11 @@ import retryMediaUrl from './retryMediaUrl';
 import ScreenEntrySurface from './ScreenEntrySurface';
 import projectCoverPreview from './projectCoverPreview';
 
+const exhibitionAccents = {
+  'archive-shanhai':'#f4ce94', 'archive-vcg':'#a6dffe', 'archive-shengsi':'#81e6dc',
+  'archive-watchfaces':'#bff3df', 'archive-nutrition':'#ffb378', 'archive-film':'#d4b8ff'
+};
+
 const pad = n => String(n).padStart(2, '0');
 
 function ExhibitionVideo({ item, paused, onError, attempt }) {
@@ -34,13 +40,27 @@ function ExhibitionVideo({ item, paused, onError, attempt }) {
 
 function ExhibitionImage({ item, src, title, attempt, onError }) {
   const [loaded, setLoaded] = useState(false);
+  const preview = item.thumb && item.thumb !== src;
+  const reveal = async event => {
+    const image = event.currentTarget;
+    try { await image.decode(); } catch { if (!image.naturalWidth) return; }
+    if (image.isConnected) setLoaded(true);
+  };
   return <>
-    <img src={retryMediaUrl(src, attempt)} alt={`${title} · ${item.label}`} fetchPriority="high" decoding="async" draggable="false" onLoad={() => setLoaded(true)} onError={onError} />
-    {!loaded && item.thumb && item.thumb !== src && <img className="exhibitionImagePreview" src={item.thumb} alt="" aria-hidden="true" draggable="false" />}
+    <img className={loaded ? "artworkReady" : "artworkWaiting"} src={retryMediaUrl(src, attempt)} alt={`${title} · ${item.label}`} fetchPriority="high" decoding="async" draggable="false" onLoad={reveal} onError={onError} />
+    {preview && <img onError={e=>{e.currentTarget.hidden=true;}} className="exhibitionImagePreview" src={item.thumb} decoding="async" alt="" aria-hidden="true" draggable="false" />}
   </>;
 }
 
-function StandardProjectExhibition({ project, coverPreview, nextProject, onClose, onNextProject, entryRect, seamlessEntry, flight }) {
+function StandardProjectExhibition({ directoryToggle, directoryOpen, project, coverPreview, nextProject, onClose, onNextProject, entryRect, seamlessEntry, flight }) {
+  const [clean, setClean] = useState(false);
+  const cleanButton = useRef(null);
+  const restoreButton = useRef(null);
+  const restore = () => {
+    setClean(false);
+    requestAnimationFrame(()=>cleanButton.current?.focus({preventScroll:true}));
+  };
+  useLayoutEffect(()=>{ if (clean) restoreButton.current?.focus({preventScroll:true}); },[clean]);
   const [view, setView] = useState('intro');
   const isShengsi = project.id === 'archive-shengsi';
   const [islandOpen,setIslandOpen] = useState(() => isShengsi && !!islandRoute());
@@ -92,7 +112,7 @@ function StandardProjectExhibition({ project, coverPreview, nextProject, onClose
 
   const select = (index) => {
     if (isShengsi && index >= 0) { setIslandOpen(true); return; }
-    if (index < 0) { setView('intro'); return; }
+    if (index < 0) { if (clean) return; setView('intro'); return; }
     const next = Math.min(project.items.length - 1, index);
     if (!isIntro && next === frame) return;
     setDirection(next >= frame ? 1 : -1);
@@ -108,7 +128,7 @@ function StandardProjectExhibition({ project, coverPreview, nextProject, onClose
     : item.artworks?.length > 1
       ? { index:zoomArtwork, total:item.artworks.length, onChange:setZoomArtwork, kind:'artwork' }
       : undefined;
-  navigation.current = { step, infoOpen, zoomOpen, readerOpen: readerOpen || islandOpen, close };
+  navigation.current = { step, clean, restore, infoOpen, zoomOpen, readerOpen: readerOpen || islandOpen, close };
 
   useLayoutEffect(() => {
     if (reduced || seamlessEntry) return;
@@ -209,6 +229,7 @@ function StandardProjectExhibition({ project, coverPreview, nextProject, onClose
       if (event.target.closest?.('input') && !['Escape', 'Tab'].includes(event.key)) return;
       if (event.target.closest?.('video') && !['Escape', 'Tab'].includes(event.key)) return;
       if (event.target.closest?.('.exhibitionBrief') && !['Escape', 'Tab'].includes(event.key)) return;
+      if (event.key === 'Escape' && current.clean) {event.preventDefault(); current.restore(); return;}
       if (event.key === 'Escape') { event.preventDefault(); current.infoOpen ? setInfoOpen(false) : current.close(); }
       if (!current.infoOpen && ['ArrowRight', 'ArrowDown', 'PageDown', 'ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) {
         event.preventDefault(); current.step(['ArrowRight', 'ArrowDown', 'PageDown'].includes(event.key) ? 1 : -1);
@@ -263,17 +284,18 @@ function StandardProjectExhibition({ project, coverPreview, nextProject, onClose
     const dx = event.clientX - start.x, dy = event.clientY - start.y;
     const delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
     if (Math.abs(delta) > 45) step(delta < 0 ? 1 : -1);
+    else if (clean && Math.abs(delta) < 9) restore();
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
   };
 
-  return createPortal(<section ref={rootRef} data-project={project.id} className={`exhibition ${project.id?.startsWith('archive-') ? 'is-archive' : ''} ${isIntro ? 'is-intro' : 'is-gallery'} ${project.poster ? 'has-poster' : ''} ${project.brief || project.strategy ? 'has-brief' : ''} ${infoOpen ? 'has-info' : ''} ${chapters.length ? 'has-narrative' : ''} ${!isIntro && item.video ? 'has-video' : ''} ${project.visualSurface ? 'has-selected-art' : ''} ${nextProject ? 'has-next-preview' : ''} ${flight ? 'has-screen-entry' : ''} ${flight && !flight.revealed ? 'is-entering' : ''}`} role="dialog" aria-modal="true" aria-label={project.title} style={{ '--ex-accent': project.accent || '#c5f9e9' }} onPointerMove={pointerMove}>
-    <div className="exhibitionBackdrop" aria-hidden="true">{isIntro && flight ? <ScreenEntrySurface entry={flight.entry} active={!entryMotionPaused&&!reduced&&!infoOpen&&!zoomOpen&&!readerOpen} dim={(project.brief||project.strategy) ? .75 : .28} onBlocked={()=>setEntryMotionPaused(true)}/> : <RefractiveBackdrop src={isIntro ? (project.poster?.backgroundLandscape || coverPreview) : (item.thumb || item.src)} mobileSrc={isIntro ? project.poster?.backgroundPortrait : undefined} ready={isIntro || galleryReady} reduced={reduced} />}</div>
+  return createPortal(<section ref={rootRef} data-project={project.id} data-clean={clean || undefined} className={`exhibition ${project.id?.startsWith('archive-') ? 'is-archive' : ''} ${isIntro ? 'is-intro' : 'is-gallery'} ${project.poster ? 'has-poster' : ''} ${project.brief || project.strategy ? 'has-brief' : ''} ${infoOpen ? 'has-info' : ''} ${chapters.length ? 'has-narrative' : ''} ${!isIntro && item.video ? 'has-video' : ''} ${project.visualSurface ? 'has-selected-art' : ''} ${nextProject ? 'has-next-preview' : ''} ${flight ? 'has-screen-entry' : ''} ${flight && !flight.revealed ? 'is-entering' : ''}`} role="dialog" aria-modal="true" aria-label={project.title} style={{ '--highlight': exhibitionAccents[project.id] || '#bff3df', '--ex-accent': project.accent || '#c5f9e9' }} onPointerMove={pointerMove}>
+    <div className="exhibitionBackdrop" aria-hidden="true">{isIntro && flight ? <ScreenEntrySurface entry={flight.entry} active={!directoryOpen&&!entryMotionPaused&&!reduced&&!infoOpen&&!zoomOpen&&!readerOpen} dim={(project.brief||project.strategy) ? .75 : .28} onBlocked={()=>setEntryMotionPaused(true)}/> : <RefractiveBackdrop src={isIntro ? (project.poster?.backgroundLandscape || coverPreview) : (item.thumb || item.src)} mobileSrc={isIntro ? (project.poster?.backgroundPortrait || project.coverPortrait) : undefined} ready={isIntro || galleryReady} reduced={reduced} />}</div>
     <div className="exhibitionVignette" aria-hidden="true" />
     <div className="exhibitionGrain" aria-hidden="true" />
     <header className="exhibitionHeader">
       <div className="exhibitionProjectMark"><span>SHI YI / {project.number || '06'}</span><h2>{project.title}</h2></div>
       <button type="button" className="exhibitionClose" onClick={close} aria-label="关闭展厅"><X size={20}/><span>返回作品</span></button>
-      <div className="exhibitionHeaderActions"><ProjectLinkButton projectId={project.id}/><button ref={infoButtonRef} type="button" className="exhibitionInfoButton" onClick={() => setInfoOpen(true)} aria-expanded={infoOpen} aria-controls="exhibition-info">项目说明 <span>+</span></button></div>
+      <div className="exhibitionHeaderActions"><ProjectLinkButton projectId={project.id}/>{directoryToggle}<button ref={infoButtonRef} type="button" className="exhibitionInfoButton" onClick={() => setInfoOpen(true)} aria-expanded={infoOpen} aria-controls="exhibition-info">项目说明 <span>+</span></button></div>
     </header>
     <div className="exhibitionGestureArea" onPointerDown={pointerDown} onPointerUp={pointerUp} onPointerCancel={() => { gesture.current = null; }}>
       {isIntro ? <div className="exhibitionIntroBody">
@@ -288,13 +310,14 @@ function StandardProjectExhibition({ project, coverPreview, nextProject, onClose
         <div className="exhibitionImageStage">
           {!reduced && previous !== null && previous !== frame && <div className="exhibitionFrame exhibitionPrevious" ref={previousRef} aria-hidden="true" inert>{project.items[previous].artworks ? <SelectedVisualArt item={project.items[previous]} surface={project.visualSurface}/> : <img src={project.items[previous].src} alt="" />}</div>}
           <div className="exhibitionFrame exhibitionCurrent" key={frame} ref={imageRef}>
-            <React.Fragment key={`${mediaAttempt}:${artworkSrc}`}>{item.artworks ? <SelectedVisualArt item={item} surface={project.visualSurface} onOpen={openZoom} onStep={step} attempt={mediaAttempt} onError={() => setImageError(true)}/> : item.video ? <ExhibitionVideo item={item} paused={infoOpen} attempt={mediaAttempt} onError={() => setImageError(true)} /> : <ExhibitionImage item={item} src={artworkSrc} title={project.title} attempt={mediaAttempt} onError={() => setImageError(true)} />}</React.Fragment>
+            <React.Fragment key={`${mediaAttempt}:${artworkSrc}`}>{item.artworks ? <SelectedVisualArt item={item} surface={project.visualSurface} onOpen={openZoom} onStep={step} attempt={mediaAttempt} onError={() => setImageError(true)}/> : item.video ? <ExhibitionVideo item={item} paused={infoOpen || directoryOpen} attempt={mediaAttempt} onError={() => setImageError(true)} /> : <ExhibitionImage item={item} src={artworkSrc} title={project.title} attempt={mediaAttempt} onError={() => setImageError(true)} />}</React.Fragment>
             {imageError && <div className="exhibitionImageError" role="status"><span>{item.video ? '视频暂时无法载入' : '图片暂时无法载入'}</span><button type="button" onClick={() => { setImageError(false); setMediaAttempt(Date.now()); }}>重新加载</button><a href={item.video || item.src} target="_blank" rel="noreferrer">{item.video ? '打开视频' : '打开大图'} <ArrowUpRight size={14}/></a></div>}
           </div>
         </div>
-        <div className="exhibitionFrameCaption"><span>{project.browseLabel || 'FRAME'} {pad(frame + 1)} / {pad(project.items.length)}<i>{item.video ? '播放 / 全屏观看' : '拖动 / 滚动切换'}</i></span><div className="exhibitionFrameActions">{project.browseLabel && plan && <button type="button" onClick={openReader} aria-haspopup="dialog">完整策划案 <ArrowDown size={13}/></button>}{item.video ? <a href={item.video} target="_blank" rel="noreferrer">打开视频 <ArrowUpRight size={13}/></a> : <button type="button" onClick={() => openZoom()} aria-haspopup="dialog">放大查看 <ArrowUpRight size={13}/></button>}</div></div>
+        <div className="exhibitionFrameCaption"><span>{project.browseLabel || 'FRAME'} {pad(frame + 1)} / {pad(project.items.length)}<i>{item.video ? '播放 / 全屏观看' : '拖动 / 滚动切换'}</i></span><div className="exhibitionFrameActions"><button ref={cleanButton} className="cleanToggle" type="button" aria-label="纯净观看" title="纯净观看" onClick={()=>setClean(true)}><EyeOff size={15} aria-hidden="true"/><span>纯净观看</span></button>{project.browseLabel && plan && <button type="button" onClick={openReader} aria-haspopup="dialog">完整策划案 <ArrowDown size={13}/></button>}{item.video ? <a href={item.video} target="_blank" rel="noreferrer">打开视频 <ArrowUpRight size={13}/></a> : <button type="button" onClick={() => openZoom()} aria-haspopup="dialog">放大查看 <ArrowUpRight size={13}/></button>}</div></div>
       </div>}
     </div>
+    {clean && <button ref={restoreButton} className="restoreGallery" type="button" onClick={restore} aria-label="恢复界面" title="恢复界面 (Esc)"><Eye size={18} aria-hidden="true"/></button>}
     <aside className="exhibitionProgress" aria-label="展厅画面导航"><button type="button" className={isIntro ? 'is-active' : ''} onClick={() => setView('intro')} aria-label="返回项目封面" aria-current={isIntro ? 'step' : undefined}><i/><span>INTRO</span></button>{project.items.map((image,index)=><button key={image.src} type="button" className={!isIntro && frame === index ? 'is-active' : ''} onClick={() => select(index)} aria-label={`转到${image.label}`} aria-current={!isIntro && frame === index ? 'step' : undefined}><i/><span>{pad(index+1)}</span></button>)}</aside>
     {!isIntro && <nav className="exhibitionThumbnails" aria-label="选择作品图片">{project.items.map((image,index)=><button ref={node=>{thumbRefs.current[index]=node;}} type="button" key={image.src} className={frame===index?'is-active':''} aria-pressed={frame===index} aria-label={`查看${image.label}${image.video?'，播放视频':''}`} onClick={() => select(index)}>{showThumbnails && <img src={image.thumb || image.src} alt="" loading="lazy" fetchPriority="low" draggable="false"/>}{image.video&&<Play className="exhibitionThumbnailPlay" size={12} aria-hidden="true"/>}<span>{pad(index+1)}</span></button>)}</nav>}
     <footer className="exhibitionFooter">
@@ -307,17 +330,21 @@ function StandardProjectExhibition({ project, coverPreview, nextProject, onClose
     </footer>
     {zoomOpen && <ImageLightbox src={zoomItem?.src || (reduced && item.still) || item.detail || item.src} label={zoomItem?.label || item.label} surface={zoomItem ? project.visualSurface : undefined} navigation={zoomNavigation} backgroundRef={rootRef} onClose={() => setZoomOpen(false)} />}
     {infoOpen && <div className="exhibitionInfoScrim" onClick={event=>{if(event.target===event.currentTarget)setInfoOpen(false);}}><aside ref={infoRef} id="exhibition-info" className="exhibitionInfoPanel" aria-label="项目说明"><div className="exhibitionInfoHeader"><span>PROJECT NOTES</span><button type="button" onClick={() => setInfoOpen(false)} aria-label="关闭项目说明"><X size={20}/></button></div><p className="exhibitionEyebrow">{notes.eyebrow}</p><h3>{notes.title}</h3><p className="exhibitionSummary">{notes.summary}</p><dl>{notes.details.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>{plan ? <button type="button" className="exhibitionDocument" onClick={openReader} aria-haspopup="dialog">阅读完整策划案 <ArrowDown size={16}/></button> : project.document && <a className="exhibitionDocument" href={project.document} target="_blank" rel="noreferrer">{project.documentLabel || '查看完整策划案 PDF'} <ArrowUpRight size={16}/></a>}</aside></div>}
-    {islandOpen && <ShengsiReader onClose={() => setIslandOpen(false)} />}
+    {islandOpen && <ShengsiReader directoryToggle={directoryToggle} onClose={() => setIslandOpen(false)} />}
     {readerOpen && <PlanReader project={project} plan={plan} backgroundRef={rootRef} initialScroll={readerScroll.current} onClose={scroll => { readerScroll.current = scroll; setReaderOpen(false); }}/>}
   </section>, document.body);
 }
 
 export default function ProjectExhibition(props) {
   const project = useMemo(() => withSelectedVisuals(props.project), [props.project]);
-  return <ExhibitionTransition entry={props.entryRect} onClose={props.onClose}>{(close,innerFlight) => {
+  const [directoryOpen,setDirectoryOpen] = useState(false);
+  const directoryToggle = <button type="button" className="projectDirectoryToggle" aria-label="切换项目" aria-haspopup="dialog" aria-expanded={directoryOpen} onClick={()=>setDirectoryOpen(true)}><List size={17} aria-hidden="true"/><span>切换项目</span></button>;
+  return <>
+    {directoryOpen && <ProjectDirectory projects={props.directoryProjects} current={project} onSelect={props.onSwitchProject} onDismiss={()=>setDirectoryOpen(false)}/>}
+    <ExhibitionTransition entry={props.entryRect} onClose={props.onClose}>{(close,innerFlight) => {
     const flight=props.screenFlight || innerFlight;
-    return <ExhibitionReady onReady={flight?.onContentReady}>{props.project.id === "archive-watchfaces" ? <WatchfaceExhibition {...props} onClose={close}/> : <StandardProjectExhibition {...props} project={project} coverPreview={props.entryRect?.src || projectCoverPreview(props.project)} entryRect={null} seamlessEntry={Boolean(flight)} flight={flight} onClose={close}/>}</ExhibitionReady>;
-  }}</ExhibitionTransition>;
+    return <ExhibitionReady onReady={flight?.onContentReady}>{props.project.id === "archive-watchfaces" ? <WatchfaceExhibition directoryToggle={directoryToggle} {...props} onClose={close}/> : <StandardProjectExhibition directoryOpen={directoryOpen} directoryToggle={directoryToggle} {...props} project={project} coverPreview={props.entryRect?.src || projectCoverPreview(props.project)} entryRect={null} seamlessEntry={Boolean(flight)} flight={flight} onClose={close}/>}</ExhibitionReady>;
+  }}</ExhibitionTransition></>;
 }
 
 function ExhibitionReady({onReady,children}) {

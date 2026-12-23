@@ -4,7 +4,7 @@ import { ArrowUpRight, Play } from 'lucide-react';
 import './ProjectBrief.css';
 import WallpaperComparison from './WallpaperComparison';
 
-const chapters = [['项目概览','.projectBriefHeading'],['优化对照','.projectBriefComparison'],['复盘与流程','.projectBriefColumns']];
+const chapters = [['项目概览','.projectBriefHeading'],['优化对照','.projectBriefComparison'],['AI 流程','.projectBriefProcess'],['成片复盘','.projectBriefReview']];
 
 export default function ProjectBrief({ project, onBrowse, entryMotion }) {
   const brief = project.brief;
@@ -43,7 +43,10 @@ export default function ProjectBrief({ project, onBrowse, entryMotion }) {
         <aside className="projectBriefComparisonNotes"><h4>示意优化方向</h4><ol>{comparison.notes.map(([title,description],index)=><li key={title}><h5><span>{String(index+1).padStart(2,'0')}</span>{title}</h5><p>{description}</p></li>)}</ol></aside>
       </div>
     </section>}
-    <div className="projectBriefColumns">
+    <section className="projectBriefProcess" aria-label="AI 制作流程">
+      <h3>从生成测试到成片</h3>
+      <ol className="projectBriefWorkflow">{brief.workflow.map(([title,description],index)=><li key={title}><span>{String(index+1).padStart(2,'0')}</span><div><h4>{title}</h4><p>{description}</p></div></li>)}</ol>
+    </section>
         {brief.motionReview && <div className="projectBriefReview">
           <h4>{brief.motionReview.title}</h4>
           <p>{brief.motionReview.text}</p>
@@ -55,11 +58,7 @@ export default function ProjectBrief({ project, onBrowse, entryMotion }) {
           </div>
           {reviewIndex >= 0 && <div className="projectBriefActions"><button type="button" onClick={() => onBrowse(reviewIndex)}><Play size={14} aria-hidden="true"/>观看《雪山云光》成片</button></div>}
         </div>}
-      <div>
-        <h4 className="projectBriefWorkflowTitle">我的工作与制作流程</h4>
-        <ol className="projectBriefWorkflow">{brief.workflow.map(([title,description],index)=><li key={title}><span>{String(index+1).padStart(2,'0')}</span><div><h4>{title}</h4><p>{description}</p></div></li>)}</ol>
-      </div>
-    </div>
+
 
   </section>;
 }
