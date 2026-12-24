@@ -166,13 +166,13 @@ const systemSignals = [
   { value: '04', label: '创意探索能力', text: '持续探索 AI 与视觉创意的更多可能，兼顾实验性、表达力与实际落地。' },
 ];
 const sectionNotes = [
-  ['求职定位', '2027 届校招全职，求职方向为 AI 视觉设计师。'],
+  ['求职定位', '2027 届校招全职，求职设计管培生，方向为创意视觉与品牌设计。'],
   ['工作方式', '擅长从参考拆解、风格探索到最终统一输出，把抽象需求转成更完整的视觉结果。'],
   ['项目能力', '适合参与视觉概念、网页氛围、品牌包装、数字内容和体验展示相关项目。'],
 ];
 const profileRows = [
   { label: '姓名', value: '石宜', text: '个人网站将作为求职作品集首页与长期更新的展示入口。' },
-  { label: '求职方向', value: 'AI 视觉设计师', text: '希望进入更重视创意表达、品牌感知与数字体验的岗位。' },
+  { label: '求职方向', value: '创意视觉与品牌设计', text: '希望进入更重视创意表达、品牌感知与数字体验的岗位。' },
   { label: '一句话介绍', value: '探索 AI 与视觉创意的更多可能', text: '把技术、视觉和叙事感结合成更有记忆点的作品表达。' },
   { label: '联系与材料', value: '1483399012@qq.com / PDF作品集', text: '网站负责快速浏览，PDF 适合投递、面试或完整查看项目资料。' },
 ];
@@ -280,16 +280,16 @@ function App() {
         <p className="workAtlasEyebrow">ABOUT ME</p>
         <div className="workAtlasAboutGrid">
           <div>
-            <h2>石宜<br/><span className="aboutJobTitle">AI 视觉设计师</span></h2>
-            <p>吉首大学 · 视觉传达设计本科<br/>2027 届｜校招全职</p>
-            <p>画「鸭探长」时，我让手电光束指向时间。画「东海打工豚」时，我把角色放到包装正面，让人隔着几步也能认出来。</p>
+            <h2>石宜<br/><span className="aboutJobTitle">创意视觉与品牌设计</span></h2>
+            <p>吉首大学 · 视觉传达设计本科<br/>2027 届｜校招全职 · 设计管培生</p>
+            <p>做「东海打工豚」时，我把角色从盲盒包装带到门店展架。做营养快线提案时，我和团队把出游的故事画进四座城市的海报。</p>
             <a className="aboutExperienceLink" href="#resume">实习经历与设计工具 <ArrowUpRight size={15} aria-hidden="true"/></a>
           </div>
           <div className="aboutPractice">
             <h3>设计方向与代表作</h3>
             {[
-              ['AI 视觉创作', '在视觉中国，我用小云雀搭建视频生成流程，独立制作和优化 vivo 静态与动态壁纸。', [['archive-vcg','视觉中国 · vivo 壁纸'],['archive-shanhai','山海幻兽']]],
-              ['商业视觉设计', '独立设计盲盒角色、包装、展架与售卖机外观。带领 4 人团队完成营养快线提案，获全国优秀奖。', [['archive-shengsi','嵊泗商事'],['archive-nutrition','营养快线']]],
+              ['品牌与文创设计', '独立设计盲盒角色、包装、展架与售卖机外观。带领 4 人团队完成营养快线提案，获全国优秀奖。', [['archive-shengsi','嵊泗商事'],['archive-nutrition','营养快线']]],
+              ['AI 辅助视觉创作', '在视觉中国，我用小云雀搭建视频生成流程，独立制作和优化 vivo 静态与动态壁纸。', [['archive-vcg','视觉中国 · vivo 壁纸'],['archive-shanhai','山海幻兽']]],
               ['数字产品设计', '用 Figma 设计智能表盘，根据方形、圆形和跑道形屏幕调整时间与健康数据的位置。', [['archive-watchfaces','腕间万象']]],
             ].map(([title, description, cases]) => <section key={title}>
               <h4>{title}</h4><p>{description}</p>
@@ -335,7 +335,7 @@ function App() {
       <footer id="contact" hidden={page !== 'contact'} className="workAtlasContact">
         <p className="workAtlasEyebrow">START A CONVERSATION</p>
         <h2 className="contactStatement"><span>期待下一次，</span><span>把想法变成看得见的作品。</span></h2>
-        <div className="workAtlasContactAvailability"><p className="workAtlasContactRole">求职方向 · AI 视觉设计师</p><InternshipAvailability /></div>
+        <div className="workAtlasContactAvailability"><p className="workAtlasContactRole">求职意向 · 设计管培生</p><InternshipAvailability /></div>
         <div className="workAtlasContactPrimary">
           <a href="mailto:1483399012@qq.com">发邮件 <ArrowUpRight size={16} aria-hidden="true"/></a>
           <a href={resumeDownloadUrl} download={resumeDownloadName}>下载简历 <ArrowDown size={16} aria-hidden="true"/></a>

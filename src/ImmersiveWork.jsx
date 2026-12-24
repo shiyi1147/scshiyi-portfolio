@@ -283,7 +283,7 @@ export default function ImmersiveWork({ stages, featured, onOpen, onCancelPendin
     <div className="immersiveExhibition" hidden={overview}>
     {(stageMounted || (!hidden && !suspended && !overview)) && <SpatialStage project={preview} paused={reduced || motionPaused || suspended || hidden || overview} cameraPaused={reduced || motionPaused || hidden || overview} instant={Boolean(openingId)} intent={intent} screenRef={screenRef} onOpen={()=>open(preview.id)} />}
     <div className="immersiveGrid" aria-hidden="true" />
-    <div className="immersiveHeading"><h1>石宜 <span aria-hidden="true">/</span> AI 视觉设计师</h1><InternshipAvailability /></div>
+    <div className="immersiveHeading"><h1>石宜 <span aria-hidden="true">/</span> 创意视觉与品牌设计</h1><InternshipAvailability /></div>
     <aside className="immersiveFilters" aria-label="作品分类">
       <span className="immersiveMicro">EXPLORE THE WORK</span>
       <div className="immersiveFilterItems">{filters.map(([key,en,zh])=><button key={key} type="button" aria-pressed={filter===key} onClick={()=>chooseFilter(key)}><span>{en}<b className="immersiveCategoryCount">{String(counts[key]).padStart(2,'0')}</b></span><small>{zh}</small><i /></button>)}</div>

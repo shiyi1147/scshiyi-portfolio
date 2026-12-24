@@ -165,3 +165,17 @@ body:has(.exhibition,.wcShell) .immersiveList,body:has(.exhibition,.wcShell) .im
   .workAtlas[data-page="top"] .immersiveWork.is-spatial .immersiveList {bottom:145px;padding-block:max(0px,calc(50dvh - 239px));}
   .is-spatial .immersiveBrowseHint {display:none;}
 }
+
+/* On short portrait screens keep the view action above the screen artwork. */
+@media (orientation:portrait) and (max-width:760px) and (max-height:760px) {
+  .immersiveWork.is-spatial[data-view=exhibition] .immersiveViewSwitch {top:132px;right:16px;padding:0;}
+  .immersiveWork[data-view=exhibition] .immersiveViewSwitch button:first-child {display:none;}
+  .immersiveWork[data-view=exhibition] .immersiveViewSwitch button:last-child {padding:0 7px;font-size:11px;}
+  .is-spatial .immersiveMobileFilters {top:132px;left:16px;right:133px;gap:4px;}
+  .is-spatial .immersiveMobileFilters>button {padding:0 3px;min-width:62px;gap:6px;font-size:12px;}
+  .is-spatial .immersiveCategorySelect select {width:98px;font-size:12px;padding-left:3px;}
+}
+.is-spatial .immersiveWorkRow.is-active .immersiveRowOpen {text-shadow:0 1px 3px #000,0 1px 8px #000;}
+@media (max-width:760px) {
+  .is-spatial .immersiveWorkRow.is-active .immersiveRowOpen {background:#081511bf;padding:0 5px;border-radius:3px;}
+}

@@ -26,7 +26,7 @@ function ArchiveActions() {
   return <div className="archiveEndActions">
     <a className="archiveResumeDownload" href={resumeDownloadUrl} download={resumeDownloadName}>下载简历<ArrowDown size={15} aria-hidden="true"/></a>
     <a className="archivePortfolioDownload" href={portfolioDownloadUrl} download={portfolioDownloadName}>
-      下载作品集 <small>PDF · 4.2 MB</small><ArrowDown size={15} aria-hidden="true"/>
+      下载作品集 <small>PDF · 4.1 MB</small><ArrowDown size={15} aria-hidden="true"/>
     </a>
     <a href="#contact">联系我<ArrowUpRight size={15} aria-hidden="true"/></a>
   </div>;
@@ -60,7 +60,7 @@ export default function WorkArchive({ projects, visible, category, counts, onCat
   };
   return <section id="work-overview" hidden={hidden} ref={pane} className="workArchive" aria-label="作品总览">
     <div className="archiveHeading">
-      <div><h1>石宜</h1><p className="archiveIntro">AI 视觉设计师</p><InternshipAvailability /></div>
+      <div><h1>石宜</h1><p className="archiveIntro">创意视觉与品牌设计</p><InternshipAvailability /></div>
       <ArchiveActions />
     </div>
     {highlights.length > 0 && <section className="archiveHighlights" aria-label="精选案例">

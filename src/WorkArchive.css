@@ -157,3 +157,10 @@ body:has(#top[data-view=overview]:not([hidden])) .workAtlasHeader {mix-blend-mod
 @media(max-width:760px) {
   .workArchive {padding-inline:max(22px,env(safe-area-inset-left)) max(22px,env(safe-area-inset-right));padding-bottom:calc(30px + env(safe-area-inset-bottom));}
 }
+
+@media(min-width:2000px) {
+  .workArchive {padding-inline:calc((100% - clamp(1440px,72vw,2100px))/2);}
+  .archiveCardCaption h3 {font-size:clamp(19px,.88vw,26px);}
+  .archiveCardRole,.archiveIntro {font-size:clamp(15px,.68vw,20px);}
+  .archiveCardCaption span,.archiveCardCaption .archiveProjectContext,.archiveEndActions a,.archiveFilters button {font-size:clamp(13px,.58vw,16px);}
+}
