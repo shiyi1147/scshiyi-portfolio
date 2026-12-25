@@ -1,6 +1,6 @@
 import { featured } from './featuredProjects';
 import { readingPreview } from './readingPreview';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { resumeDownloadUrl, resumeDownloadName } from './resumeAsset';
 import { portfolioDownloadUrl, portfolioDownloadName } from './portfolioAsset';
@@ -13,6 +13,18 @@ const pad = value => String(value).padStart(2,'0');
 
 
 function CoverImage({ src, priority, ...props }) {
+  const frame = useRef(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (priority || near) return;
+    if (!window.IntersectionObserver) { setNear(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setNear(true);
+    }, { root: frame.current.closest('.workArchive'), rootMargin: '220px 0px' });
+    observer.observe(frame.current.closest('.archiveCardImage'));
+    return () => observer.disconnect();
+  }, [priority, near, src]);
+  if (!priority && !near) return <picture className="archiveCover" ref={frame}/>;
   const small = readingPreview(src);
   return <picture className="archiveCover" key={src}>
     {small !== src && <source media="(max-width: 760px)" srcSet={small}/>}

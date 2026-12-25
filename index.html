@@ -7,12 +7,27 @@
       name="description"
       content="石宜，2027 届校招，求职设计管培生。创意视觉与品牌设计作品涵盖海岛文创、品牌策划、智能表盘与 AI 辅助影像。"
     />
+    <template id="entry-fonts">
+      <link rel="preload" href="/assets/fonts/zaozigongfang-yihei-home.woff2?v=73b0d42d7dbe" as="font" type="font/woff2" crossorigin />
+      <link rel="preload" href="/assets/fonts/misans-normal-home.woff2?v=d9a70d739a9e" as="font" type="font/woff2" crossorigin />
+    </template>
     <script id="landing-boot">
 // Inlined into index.html by prepare-landing-assets.cjs, before the application.
 (() => {
   const media = {"scene":{"desktop":{"src":"assets/landing-previews/d4950dc4c2276cb3.webp","bytes":89190},"mobile":{"src":"assets/landing-previews/64b236c1b74779b3.webp","bytes":46300}},"shanhai":{"desktop":{"src":"assets/landing-previews/1ed24e285ddc7237.webp","bytes":49962},"mobile":{"src":"assets/landing-previews/33cbe152795db372.webp","bytes":25882}}};
   const hash = location.hash.slice(1).split('?');
-  const home = (!hash[0] || hash[0] === 'top') && !new URLSearchParams(hash[1] || '').has('work') && new URLSearchParams(location.search).get('view') !== 'overview';
+  const root = (!hash[0] || hash[0] === 'top') && !new URLSearchParams(hash[1] || '').has('work');
+  const overview = root && new URLSearchParams(location.search).get('view') === 'overview';
+  const home = root && !overview;
+  const fonts = document.getElementById('entry-fonts').content.children;
+  document.head.appendChild(fonts[home ? 0 : 1].cloneNode());
+  if (overview && matchMedia('(max-width: 760px)').matches) {
+    for (const href of ["assets/reading-previews/b799c3b9a133f2fc.webp","assets/reading-previews/9b7a0f8395cbb2ca.webp","assets/reading-previews/8925e69e870d82d7.webp"]) {
+      const link = document.createElement('link');
+      Object.assign(link, { rel: 'preload', as: 'image', href });
+      document.head.appendChild(link);
+    }
+  }
   let seen = false;
   const sessionKey = 'portfolio-entrance-v3';
   try { seen = Boolean(sessionStorage.getItem(sessionKey)); } catch { /* Storage is optional. */ }
@@ -40,7 +55,6 @@
 })();
 
 </script>
-    <link rel="preload" href="/assets/fonts/zaozigongfang-yihei-home.woff2?v=73b0d42d7dbe" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=sc" />
     <meta name="theme-color" content="#101916" />
     <link rel="canonical" href="https://www.shiyisc.top/" />

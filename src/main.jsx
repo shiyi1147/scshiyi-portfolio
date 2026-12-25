@@ -1,3 +1,4 @@
+import { featured } from './featuredProjects';
 import useProjectLink from './useProjectLink';
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -246,7 +247,16 @@ function App() {
     setCaseId(id);
   };
   const closeCase=()=>{setCaseId(null);setCaseEntryRect(null);};
-  const exhibition=(close,flight)=><Suspense fallback={flight ? <div className="screenFlightLoading" aria-busy="true"/> : <div className="exhibitionLoading" role="status">正在打开作品…<button type="button" onClick={closeCase}>返回首页</button></div>}><ProjectExhibition key={caseId} project={selectedCase} nextProject={nextCase} directoryProjects={archiveProjects} onSwitchProject={id=>{
+  const entry = featured.get(caseId);
+  const loading = selectedCase && <div className="exhibitionLoading">
+    <div role="status">
+      <small>正在打开作品…</small>
+      <h2>{entry?.title || selectedCase.name || selectedCase.title}</h2>
+      {entry && <p>{entry.role}</p>}
+    </div>
+    <button type="button" onClick={closeCase}>返回作品</button>
+  </div>;
+  const exhibition=(close,flight)=><Suspense fallback={flight ? <div className="screenFlightLoading" aria-busy="true"/> : loading}><ProjectExhibition key={caseId} project={selectedCase} nextProject={nextCase} directoryProjects={archiveProjects} onSwitchProject={id=>{
     setCaseEntryRect(null);
     if (!caseSequence.includes(id)) setCaseSequence([]);
     setCaseId(id);

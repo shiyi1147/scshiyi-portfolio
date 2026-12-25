@@ -17,7 +17,9 @@ module.exports=async function prepareLandingAssets(){
   shanhai:{desktop:await make(first.cover,960,78),mobile:await make(first.cover,640,76)},
  };
  fs.writeFileSync('src/landingMedia.json',JSON.stringify(manifest,null,2)+'\n');
- const boot=fs.readFileSync('scripts/landing-boot.js','utf8').replace('__LANDING_MEDIA__',JSON.stringify(manifest));
+ const previews=JSON.parse(fs.readFileSync('src/readingPreviews.json','utf8'));
+ const covers=Object.entries(previews).filter(([src])=>src.startsWith('assets/vcg-') && src.endsWith('-thumb.webp')).map(([,path])=>path);
+ const boot=fs.readFileSync('scripts/landing-boot.js','utf8').replace('__LANDING_MEDIA__',JSON.stringify(manifest)).replace('__OVERVIEW_PREVIEWS__',JSON.stringify(covers));
  const html=fs.readFileSync('index.html','utf8');
  const tag='<script id="landing-boot">\n'+boot+'\n</script>';
  const updated=html.includes('<script id="landing-boot">')?html.replace(/<script id="landing-boot">[\s\S]*?<\/script>/,()=>tag):html.replace('    <link rel="preload"', '    '+tag+'\n    <link rel="preload"');

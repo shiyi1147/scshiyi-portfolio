@@ -2,7 +2,18 @@
 (() => {
   const media = __LANDING_MEDIA__;
   const hash = location.hash.slice(1).split('?');
-  const home = (!hash[0] || hash[0] === 'top') && !new URLSearchParams(hash[1] || '').has('work') && new URLSearchParams(location.search).get('view') !== 'overview';
+  const root = (!hash[0] || hash[0] === 'top') && !new URLSearchParams(hash[1] || '').has('work');
+  const overview = root && new URLSearchParams(location.search).get('view') === 'overview';
+  const home = root && !overview;
+  const fonts = document.getElementById('entry-fonts').content.children;
+  document.head.appendChild(fonts[home ? 0 : 1].cloneNode());
+  if (overview && matchMedia('(max-width: 760px)').matches) {
+    for (const href of __OVERVIEW_PREVIEWS__) {
+      const link = document.createElement('link');
+      Object.assign(link, { rel: 'preload', as: 'image', href });
+      document.head.appendChild(link);
+    }
+  }
   let seen = false;
   const sessionKey = 'portfolio-entrance-v3';
   try { seen = Boolean(sessionStorage.getItem(sessionKey)); } catch { /* Storage is optional. */ }
