@@ -1,3 +1,4 @@
+import { wallpaperSelection } from './archiveContent';
 import SectionNav from './SectionNav';
 import React, { useRef, useState } from 'react';
 import { ArrowUpRight, Play } from 'lucide-react';
@@ -6,7 +7,7 @@ import WallpaperComparison from './WallpaperComparison';
 
 const chapters = [['项目概览','.projectBriefHeading'],['优化对照','.projectBriefComparison'],['AI 流程','.projectBriefProcess'],['成片复盘','.projectBriefReview']];
 
-export default function ProjectBrief({ project, onBrowse, entryMotion }) {
+export default function ProjectBrief({ project, onBrowse, entryMotion, children }) {
   const brief = project.brief;
   const comparisonRef = useRef(null);
   const [comparisonIndex, setComparisonIndex] = useState(0);
@@ -18,8 +19,9 @@ export default function ProjectBrief({ project, onBrowse, entryMotion }) {
   const featured = [[0, '静态壁纸'], [reviewIndex >= 0 ? reviewIndex : motionIndex, '动态壁纸']].filter(([index]) => index >= 0);
   return <section className="exhibitionBrief" aria-label="实习项目概览" tabIndex={0}>
     {comparison && <SectionNav sections={chapters}/>}
+    <div className="projectBriefOverview">
     <header className="projectBriefHeading"><p>{brief.role}<span>{brief.period}</span></p><h3>{brief.headline}</h3><p className="projectBriefIntro">{brief.intro}</p>
-      <p className="projectBriefOutcome">{brief.metricsLabel} {brief.metrics.map(([value,label])=>`${value} ${label}`).join('、')}</p>
+      <p className="projectBriefOutcome">作品选览　{wallpaperSelection}</p>
     </header>
     <div className="projectBriefLead">
       <div className="projectBriefSelection">
@@ -33,6 +35,7 @@ export default function ProjectBrief({ project, onBrowse, entryMotion }) {
         })}</div>
         <div className="projectBriefActions"><button type="button" onClick={()=>onBrowse(0)}>浏览静态壁纸 <ArrowUpRight size={16} aria-hidden="true"/></button>{motionIndex>=0&&<button className="projectBriefMotion" type="button" onClick={()=>onBrowse(motionIndex)}><Play size={14} aria-hidden="true"/>观看动态壁纸<span>{motionCount} 条</span></button>}{comparison&&<button type="button" onClick={()=>comparisonRef.current?.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>查看优化示意 <ArrowUpRight size={16} aria-hidden="true"/></button>}{entryMotion}</div>
       </div>
+    </div>
     </div>
     {comparison&&<section className="projectBriefComparison" ref={comparisonRef} aria-labelledby="project-comparison-title">
       <header><div><p>VISUAL REFINEMENT / {String(comparisons.length).padStart(2,'0')} STUDIES</p><h3 id="project-comparison-title">从生成到成品</h3><p>模拟示意</p></div></header>
@@ -60,5 +63,6 @@ export default function ProjectBrief({ project, onBrowse, entryMotion }) {
         </div>}
 
 
+    {children}
   </section>;
 }

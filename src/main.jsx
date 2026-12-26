@@ -26,7 +26,7 @@ import { portfolioDownloadUrl, portfolioDownloadName } from './portfolioAsset';
 import { loadProjectExhibition } from './projectExhibitionLoader';
 const ProjectExhibition = lazy(loadProjectExhibition);
 import { portfolioProjects as sourcePortfolioProjects } from './portfolioContent';
-import { archiveProjects as sourceArchiveProjects } from './archiveContent';
+import { archiveProjects as sourceArchiveProjects, wallpaperSelection } from './archiveContent';
 import { withBoboPoster } from './boboPoster';
 import { withWatchfaceCollection } from './watchfaceCollection';
 import { NavigationTransition, usePortfolioNavigation } from './NavigationMotion';
@@ -167,7 +167,7 @@ const systemSignals = [
   { value: '04', label: '创意探索能力', text: '持续探索 AI 与视觉创意的更多可能，兼顾实验性、表达力与实际落地。' },
 ];
 const sectionNotes = [
-  ['求职定位', '2027 届校招全职，求职设计管培生，方向为创意视觉与品牌设计。'],
+  ['求职定位', '2027 届校招全职，方向为创意视觉与品牌设计。'],
   ['工作方式', '擅长从参考拆解、风格探索到最终统一输出，把抽象需求转成更完整的视觉结果。'],
   ['项目能力', '适合参与视觉概念、网页氛围、品牌包装、数字内容和体验展示相关项目。'],
 ];
@@ -189,7 +189,7 @@ const caseStudies = {
   shanhai: { eyebrow: 'SERIES ILLUSTRATION / 2026', title: '山海经视觉插画设计', summary: '以东方神话意象为起点，围绕角色、山川与异兽展开系列插画创作，在统一的色彩氛围中建立具有叙事感的幻想世界。', details: [['项目目标', '以现代视觉语言重新演绎《山海经》的神话想象与东方气质。'], ['我的职责', '主题设定、画面风格探索、角色与意象表现、系列视觉统一。'], ['设计过程', '从意象提取、构图实验到色彩与光影控制，逐步扩展为完整的系列画面。'], ['项目成果', '完成 17 幅横幅插画，形成可用于展陈、内容传播与视觉延展的系列作品。']], gallery: 'shanhai' },
   nutrition: { eyebrow: 'BRAND CAMPAIGN / 2025', title: '营养快线品牌创意策划', summary: '围绕品牌年轻化表达展开研究与整合传播提案，以统一的创意概念连接主视觉、海报与衍生物料。', details: [['项目目标', '探索更具话题性与视觉识别度的年轻化品牌沟通方式。'], ['我的职责', '品牌洞察、创意概念、传播主题、视觉方向与提案整合。'], ['设计过程', '完成品牌研究、策略梳理、主视觉及系列物料的完整设计路径。'], ['项目成果', '带领 4 人团队完成品牌调研及全案视觉设计，获第 17 届全国大学生广告艺术大赛全国优秀奖，作品收录大赛年鉴。']], document: asset('documents/nutrition-brand-plan.pdf') },
   watchface: { eyebrow: 'UI VISUAL / 2025 - 2026', title: '智能手表表盘视觉设计', summary: '面向智能穿戴场景进行多主题表盘视觉设计，让时间、健康数据与功能信息在有限界面中清晰呈现。', details: [['项目目标', '兼顾主题表达、信息可读性与智能穿戴设备的实际使用场景。'], ['我的职责', '使用 Figma 进行主题设定、界面视觉、信息排版、配色与多尺寸适配。'], ['设计过程', '围绕不同主题梳理时间、健康数据与功能信息的阅读优先级，再完成视觉方案与迭代交付。'], ['项目成果', '月均完成约 8 款表盘设计与交付，保持多主题方案的风格统一与阅读效率。']] },
-  vcg: { eyebrow: 'AI VISUAL CONTENT / 2026', title: '视觉中国壁纸内容设计', summary: '使用 AI 工具参与静态与动态壁纸的规模化内容生产，在高频更新中维持主题的视觉一致性。', details: [['项目目标', '支持数字内容平台持续更新的静态与动态壁纸素材供给。'], ['我的职责', '参与提示词构建、素材生成、筛选、后期优化与动态节奏调整。'], ['设计过程', '围绕主题探索构图、色彩、光影与动态节奏，并通过人工筛选与优化控制成品质量。'], ['项目成果', '日均完成约 72 张静态壁纸、30 条动态壁纸的制作与优化。']] },
+  vcg: { eyebrow: 'AI VISUAL CONTENT / 2026', title: '视觉中国壁纸内容设计', summary: '使用 AI 工具参与静态与动态壁纸的规模化内容生产，在高频更新中维持主题的视觉一致性。', details: [['项目目标', '支持数字内容平台持续更新的静态与动态壁纸素材供给。'], ['我的职责', '参与提示词构建、素材生成、筛选、后期优化与动态节奏调整。'], ['设计过程', '围绕主题探索构图、色彩、光影与动态节奏，并通过人工筛选与优化控制成品质量。'], ['作品选览', wallpaperSelection]] },
 };
 const watchfaceGallery = [
   { label: '橙能引擎', src: asset('projects/watchfaces/orange-engine.png') },
@@ -291,7 +291,7 @@ function App() {
         <div className="workAtlasAboutGrid">
           <div>
             <h2>石宜<br/><span className="aboutJobTitle">创意视觉与品牌设计</span></h2>
-            <p>吉首大学 · 视觉传达设计本科<br/>2027 届｜校招全职 · 设计管培生</p>
+            <p>吉首大学 · 视觉传达设计本科<br/>2027 届｜校招全职</p>
             <p>做「东海打工豚」时，我把角色从盲盒包装带到门店展架。做营养快线提案时，我和团队把出游的故事画进四座城市的海报。</p>
             <a className="aboutExperienceLink" href="#resume">实习经历与设计工具 <ArrowUpRight size={15} aria-hidden="true"/></a>
           </div>
@@ -323,7 +323,7 @@ function App() {
           <button type="button" onClick={() => openResumeCase('archive-watchfaces')}>腕间万象 · 智能表盘 <ArrowUpRight size={15} aria-hidden="true"/></button>
         </nav>
         <div className="workAtlasExperienceGrid">
-          <article><p className="workAtlasResumeDate">2026.05 - 2026.08</p><h3>视觉中国</h3><p className="workAtlasResumeRole">AI VISUAL DESIGN INTERN / vivo 项目组 · 静态与动态壁纸</p><ul><li>围绕 vivo 壁纸主题调整构图、色彩与光影，优化动态节奏与视觉连贯性。</li><li>使用小云雀搭建视频生成工作流，参与工具配置与模型选择；整理可复用提示词模板，结合可灵 AI、Seedance、Gemini 开展生成测试、素材筛选与后期优化。</li><li>独立制作并优化壁纸，日均交付约 <strong>72 张静态壁纸</strong>、<strong>30 条动态壁纸</strong>。</li></ul><button className="workAtlasInlineCase" type="button" onClick={() => openResumeCase('archive-vcg')}>查看 vivo 壁纸案例 <ArrowUpRight size={15} /></button></article>
+          <article><p className="workAtlasResumeDate">2026.05 - 2026.08</p><h3>视觉中国</h3><p className="workAtlasResumeRole">AI VISUAL DESIGN INTERN / vivo 项目组 · 静态与动态壁纸</p><ul><li>围绕 vivo 壁纸主题调整构图、色彩与光影，优化动态节奏与视觉连贯性。</li><li>使用小云雀搭建视频生成工作流，参与工具配置与模型选择；整理可复用提示词模板，结合可灵 AI、Seedance、Gemini 开展生成测试、素材筛选与后期优化。</li><li>本次选展 <strong>{wallpaperSelection}</strong>。</li></ul><button className="workAtlasInlineCase" type="button" onClick={() => openResumeCase('archive-vcg')}>查看 vivo 壁纸案例 <ArrowUpRight size={15} /></button></article>
           <article><p className="workAtlasResumeDate">2025.12 - 2026.04</p><h3>吉林变刻科技有限公司</h3><p className="workAtlasResumeRole">UI DESIGN INTERN / 小米智能穿戴表盘外包项目</p><ul><li>使用 Figma 完成表盘界面、配色、图形与信息层级方案。</li><li>梳理时间、健康数据与功能信息的阅读优先级，兼顾视觉表现与使用效率。</li><li>月均完成约 <strong>8 款表盘</strong> 的设计与交付，配合需求迭代保持多主题方案的统一性。</li></ul><button className="workAtlasInlineCase" type="button" onClick={() => openResumeCase('archive-watchfaces')}>查看腕间万象 <ArrowUpRight size={15} /></button></article>
         </div>
       </div>
@@ -345,7 +345,7 @@ function App() {
       <footer id="contact" hidden={page !== 'contact'} className="workAtlasContact">
         <p className="workAtlasEyebrow">START A CONVERSATION</p>
         <h2 className="contactStatement"><span>期待下一次，</span><span>把想法变成看得见的作品。</span></h2>
-        <div className="workAtlasContactAvailability"><p className="workAtlasContactRole">求职意向 · 设计管培生</p><InternshipAvailability /></div>
+        <div className="workAtlasContactAvailability"><p className="workAtlasContactRole">创意视觉与品牌设计</p><InternshipAvailability /><p className="contactCities">意向城市　北京、上海、深圳、杭州</p></div>
         <div className="workAtlasContactPrimary">
           <a href="mailto:1483399012@qq.com">发邮件 <ArrowUpRight size={16} aria-hidden="true"/></a>
           <a href={resumeDownloadUrl} download={resumeDownloadName}>下载简历 <ArrowDown size={16} aria-hidden="true"/></a>

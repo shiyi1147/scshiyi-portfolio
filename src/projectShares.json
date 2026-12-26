@@ -22,5 +22,71 @@
     "title": "营养快线 · 大广赛全国优秀奖",
     "description": "带领 4 人团队完成品牌创意提案，负责问卷、主题推导与主视觉。查看团队获奖作品和完整策划案。",
     "images": ["brand-covers/nutrition-wide.webp"]
+  },
+  "archive-film": {
+    "slug": "film",
+    "title": "AI 东方幻想影像",
+    "description": "横屏能装下整片宫殿，换成竖屏，怎样让人感到建筑的高度？这组影像中，2 条横屏作品用云海衬托建筑群，5 条竖屏作品借树干、悬桥和光柱引导视线。",
+    "images": ["portfolio/film-cloud.webp"]
+  },
+  "archive-shanhai": {
+    "slug": "shanhai",
+    "title": "山海经 · 幻兽系列",
+    "description": "这组《山海经》题材的插画共 17 幅。远看，山脊衬出神兽的体量。近看，羽毛、鳞片与云气的走向让静止的画面也有了动势。",
+    "images": ["archive/shanhai-01.webp"]
+  },
+  "archive-solar": {
+    "slug": "solar",
+    "title": "岁时绮境",
+    "description": "在细长的画幅里，白鹤的长颈、花枝的弧线和垂落的装饰，把视线从画面一端带到另一端。整组插画用 Procreate 手绘完成。",
+    "images": ["archive/solar-01.webp","archive/solar-09.webp","archive/solar-17.webp"]
+  },
+  "archive-solar-life": {
+    "slug": "solar-life",
+    "title": "人间时令",
+    "description": "人物走过金色田野，也在荷塘边停下脚步。画面中的色带顺着人物的动作延伸，把风吹过草木的方向也画了出来。",
+    "images": ["archive/solar-life-01.webp","archive/solar-life-09.webp","archive/solar-life-17.webp"]
+  },
+  "archive-solar-nature": {
+    "slug": "solar-nature",
+    "title": "万物有灵",
+    "description": "「雨水」把人物缩成叶尖下的一个小点，「春分」让燕子从花瓣间穿过。放大叶片与花朵，把节气的变化藏在这些细节里。",
+    "images": ["archive/solar-nature-01.webp","archive/solar-nature-09.webp","archive/solar-nature-17.webp"]
+  },
+  "archive-summer-3d": {
+    "slug": "summer-3d",
+    "title": "夏日场景 · 3D 建模",
+    "description": "救生衣、急救箱和禁止标志用醒目的红橙色，背景保留泳池的蓝。每件物品都能单独作为三维图标，也能组合成夏日安全提示场景。",
+    "images": ["archive/summer-3d-01.webp"]
+  },
+  "archive-sanfu": {
+    "slug": "sanfu",
+    "title": "三福 · 品牌策划",
+    "description": "「不拘一格看世界」从一只魔方开始。魔法师 FUFU 把魔方的彩色格纹穿在身上，再以出游、飞行和森林探险等不同造型出现在漫画、海报和包装上。",
+    "images": ["brand-covers/sanfu-wide.webp"]
+  },
+  "archive-yunnan": {
+    "slug": "yunnan",
+    "title": "云南白药 · 品牌策划",
+    "description": "把牙刷、牙膏和漱口水画成三位音乐伙伴，组成「了不起的三重奏」。用颜色和轮廓区分角色，再让他们在主题海报、互动礼盒和卡片中合奏。",
+    "images": ["brand-covers/yunnan-wide.webp"]
+  },
+  "archive-qiang": {
+    "slug": "qiang",
+    "title": "一羌一绣",
+    "description": "从羌绣的花卉纹样中提取色彩和轮廓，让细密的刺绣与粗黑字形、彩色条纹并置。海报保留人物和服饰细节，包装则用重复图案串起整套产品。",
+    "images": ["archive/qiang-cover-left.webp"]
+  },
+  "archive-anyue": {
+    "slug": "anyue",
+    "title": "安岳时刻",
+    "description": "把安岳石刻中的人物形象转化为圆脸、红脸颊的卡通角色。保留标志性的发型和手势，用表情和服饰区分不同造型，再延展到文创包装和旅行地图。",
+    "images": ["archive/anyue-cover-left.webp"]
+  },
+  "archive-hostel": {
+    "slug": "hostel",
+    "title": "万能青旅",
+    "description": "旅客选青旅时，既要看住宿环境，也要判断位置。首页用大幅风景照片呈现目的地，搜索页把房源卡片和地图放在一起，方便对照地点与房源信息。",
+    "images": ["archive/hostel-cover-left.webp"]
   }
 }

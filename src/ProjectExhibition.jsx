@@ -1,3 +1,5 @@
+import CaseActions from './CaseActions';
+import { featured } from './featuredProjects';
 import ProjectDirectory from './ProjectDirectory';
 import RefractiveBackdrop from './DeferredBackdrop';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -62,6 +64,7 @@ function StandardProjectExhibition({ directoryToggle, directoryOpen, project, co
   };
   useLayoutEffect(()=>{ if (clean) restoreButton.current?.focus({preventScroll:true}); },[clean]);
   const [view, setView] = useState('intro');
+  const caseActions = featured.has(project.id) && <CaseActions nextProject={nextProject} onNextProject={onNextProject}/>;
   const isShengsi = project.id === 'archive-shengsi';
   const [islandOpen,setIslandOpen] = useState(() => isShengsi && !!islandRoute());
   const [frame, setFrame] = useState(0);
@@ -299,7 +302,7 @@ function StandardProjectExhibition({ directoryToggle, directoryOpen, project, co
     </header>
     <div className="exhibitionGestureArea" onPointerDown={pointerDown} onPointerUp={pointerUp} onPointerCancel={() => { gesture.current = null; }}>
       {isIntro ? <div className="exhibitionIntroBody">
-        {project.brief ? <ProjectBrief project={project} onBrowse={index=>select(index??0)} entryMotion={entryMotion}/> : project.strategy ? <ProjectStrategy project={project} coverPreview={coverPreview} onBrowse={()=>select(0)} onReadPlan={plan ? openReader : undefined}/> : <>
+        {project.brief ? <ProjectBrief project={project} onBrowse={index=>select(index??0)} entryMotion={entryMotion}>{caseActions}</ProjectBrief> : project.strategy ? <ProjectStrategy project={project} coverPreview={coverPreview} onBrowse={()=>select(0)} onReadPlan={plan ? openReader : undefined}>{caseActions}</ProjectStrategy> : <>
         {project.poster ? <picture className="exhibitionPoster"><source media="(max-aspect-ratio: 4/5)" srcSet={project.poster.portrait}/><img src={project.poster.landscape} alt={project.poster.alt} draggable="false" fetchPriority="high"/></picture> : <div className="exhibitionTitle" aria-hidden="true">{project.displayTitle.map((line,index)=><div key={index}><span>{line}</span></div>)}</div>}
         <div className="exhibitionIntroCopy"><span>{project.eyebrow}</span><p>{project.summary}</p><div className="exhibitionIntroActions"><button type="button" onClick={() => select(0)}>浏览作品 <ArrowDown size={14}/></button>{plan ? <button type="button" onClick={openReader} aria-haspopup="dialog">完整策划案 <ArrowDown size={14}/></button> : project.document && <a href={project.document} target="_blank" rel="noreferrer">{project.documentLabel || '完整策划案'} <ArrowUpRight size={14}/></a>}{entryMotion}</div></div>
         <span className="exhibitionScrollHint">SCROLL TO DISCOVER <i /></span>
@@ -330,7 +333,7 @@ function StandardProjectExhibition({ directoryToggle, directoryOpen, project, co
     </footer>
     {zoomOpen && <ImageLightbox src={zoomItem?.src || (reduced && item.still) || item.detail || item.src} label={zoomItem?.label || item.label} surface={zoomItem ? project.visualSurface : undefined} navigation={zoomNavigation} backgroundRef={rootRef} onClose={() => setZoomOpen(false)} />}
     {infoOpen && <div className="exhibitionInfoScrim" onClick={event=>{if(event.target===event.currentTarget)setInfoOpen(false);}}><aside ref={infoRef} id="exhibition-info" className="exhibitionInfoPanel" aria-label="项目说明"><div className="exhibitionInfoHeader"><span>PROJECT NOTES</span><button type="button" onClick={() => setInfoOpen(false)} aria-label="关闭项目说明"><X size={20}/></button></div><p className="exhibitionEyebrow">{notes.eyebrow}</p><h3>{notes.title}</h3><p className="exhibitionSummary">{notes.summary}</p><dl>{notes.details.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>{plan ? <button type="button" className="exhibitionDocument" onClick={openReader} aria-haspopup="dialog">阅读完整策划案 <ArrowDown size={16}/></button> : project.document && <a className="exhibitionDocument" href={project.document} target="_blank" rel="noreferrer">{project.documentLabel || '查看完整策划案 PDF'} <ArrowUpRight size={16}/></a>}</aside></div>}
-    {islandOpen && <ShengsiReader directoryToggle={directoryToggle} onClose={() => setIslandOpen(false)} />}
+    {islandOpen && <ShengsiReader directoryToggle={directoryToggle} onClose={() => setIslandOpen(false)}>{caseActions}</ShengsiReader>}
     {readerOpen && <PlanReader project={project} plan={plan} backgroundRef={rootRef} initialScroll={readerScroll.current} onClose={scroll => { readerScroll.current = scroll; setReaderOpen(false); }}/>}
   </section>, document.body);
 }

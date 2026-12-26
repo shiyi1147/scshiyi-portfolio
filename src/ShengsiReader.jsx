@@ -2,13 +2,15 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import ProjectLinkButton from './ProjectLinkButton';
 import './ShengsiReader.css';
+import { createPortal } from 'react-dom';
+import actionStyles from './CaseActions.css?inline';
 
 const validRoute = value => /^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(value || '') ? value : '';
 export function islandRoute() {
   return validRoute(new URLSearchParams(location.hash.split('?')[1]).get('island'));
 }
 
-export default function ShengsiReader({onClose,directoryToggle}) {
+export default function ShengsiReader({onClose,directoryToggle,children}) {
   const dialog = useRef(null);
   const frame = useRef(null);
   const [start] = useState(islandRoute);
@@ -62,5 +64,7 @@ export default function ShengsiReader({onClose,directoryToggle}) {
     </nav>}
     {failed ? <button type="button" onClick={()=>{fail(false);retry(Date.now());}}>重新加载</button> :
       <iframe ref={frame} title="嵊泗商事作品集" src={source} aria-busy={!ready}/>}
+    {ready && !failed && frame.current?.contentDocument?.body &&
+      createPortal(<><style>{actionStyles}</style>{children}</>, frame.current.contentDocument.body)}
   </dialog>;
 }

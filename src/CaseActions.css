@@ -1,0 +1,18 @@
+.caseActions {
+  display:flex;justify-content:center;gap:10px;align-items:center;
+  padding:24px 0 12px;margin:30px auto 0;border-top:1px solid #bce1d233;
+}
+.caseActions :is(button,a) {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:0 18px;color:#d2e9df;background:#172520;
+  border:1px solid #bce1d244;border-radius:3px;box-sizing:border-box;
+  font:inherit;font-size:13px;white-space:nowrap;text-decoration:none;cursor:pointer;
+}
+.caseActions button {background:#c5dfcc;color:#142421;}
+.caseActions :is(button,a):is(:hover,:focus-visible) {outline:1px solid #a3e0c1;outline-offset:2px;}
+body>.caseActions {background:#0d1412;margin:0;padding:20px 12px;}
+@media(max-width:520px) {
+  .caseActions {gap:6px;}
+  .caseActions :is(button,a) {font-size:12px;gap:3px;padding:0 4px;flex:1;}
+}
+@media(max-width:360px) {.caseActions svg {display:none;}}

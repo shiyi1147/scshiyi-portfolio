@@ -15,6 +15,15 @@ const pad = value => String(value).padStart(2,'0');
 function CoverImage({ src, priority, ...props }) {
   const frame = useRef(null);
   const [near, setNear] = useState(false);
+  const small = readingPreview(src);
+  const pending = priority && window.__portfolioLandingImages?.get(new URL(small, document.baseURI).href);
+  const [preview, setPreview] = useState(null);
+  useEffect(() => {
+    if (!pending) return;
+    let active = true;
+    pending.then(url => { if (active) setPreview({ small, url: url || small }); });
+    return () => { active = false; };
+  }, [pending, small]);
   useEffect(() => {
     if (priority || near) return;
     if (!window.IntersectionObserver) { setNear(true); return; }
@@ -24,10 +33,9 @@ function CoverImage({ src, priority, ...props }) {
     observer.observe(frame.current.closest('.archiveCardImage'));
     return () => observer.disconnect();
   }, [priority, near, src]);
-  if (!priority && !near) return <picture className="archiveCover" ref={frame}/>;
-  const small = readingPreview(src);
+  if ((!priority && !near) || (pending && preview?.small !== small)) return <picture className="archiveCover" ref={frame}/>;
   return <picture className="archiveCover" key={src}>
-    {small !== src && <source media="(max-width: 760px)" srcSet={small}/>}
+    {small !== src && <source media="(max-width: 760px)" srcSet={pending ? preview.url : small}/>}
     <img src={src} loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'low'} decoding="async" alt=""
       onLoad={event => { event.currentTarget.parentElement.dataset.state = 'ready'; }}
       onError={event => { event.currentTarget.parentElement.dataset.state = 'failed'; }} {...props}/>
@@ -65,14 +73,17 @@ export default function WorkArchive({ projects, visible, category, counts, onCat
   const sequence = [...highlights, ...remaining].map(project => project.id);
   const renderCard = (project, priority = false) => {
     const entry = featured.get(project.id);
-    return <button type="button" className="archiveCard" key={project.id} data-project={project.id} data-group={project.group} onPointerEnter={intent.enter} onPointerLeave={intent.leave} onPointerDown={intent.down} onFocus={intent.focus} onClick={()=>onOpen(project.id, sequence)} aria-label={`查看${project.title}`} aria-description={[entry?.role,project.contextLabel,project.achievementLabel,project.watchfaceCount?`${project.watchfaceCount} 款表盘`:null].filter(Boolean).join('，')||undefined} style={{'--card-accent':project.accent}}>
+    const result = project.islandCount && entry?.result ? `${project.islandCount} 个文创项目 · ${entry.result}` : entry?.result || project.achievementLabel || project.contextLabel;
+    return <button type="button" className="archiveCard" key={project.id} data-project={project.id} data-group={project.group} onPointerEnter={intent.enter} onPointerLeave={intent.leave} onPointerDown={intent.down} onFocus={intent.focus} onClick={()=>onOpen(project.id, sequence)} aria-label={`查看${project.title}`} aria-description={[entry?.role,result,project.watchfaceCount?`${project.watchfaceCount} 款表盘`:null].filter(Boolean).join('，')||undefined} style={{'--card-accent':project.accent}}>
       <div className="archiveCardImage"><ArchiveCover project={project} priority={priority}/>{project.watchfaceCount>0&&<span className="archiveCollectionCount">{project.watchfaceCount} 款表盘</span>}<span className="archiveCardExplore">查看项目 <ArrowUpRight size={19} aria-hidden="true"/></span></div>
-      <div className="archiveCardCaption"><div><h3>{entry?.title||project.name||project.title}</h3>{entry ? <p className="archiveCardRole">{entry.role}</p> : <span>{categories.find(([id])=>id===project.group)?.[1]}</span>}{(project.achievementLabel||project.contextLabel)&&<span className={`archiveProjectContext${project.achievementLabel?' is-achievement':''}`}>{project.achievementLabel||project.contextLabel}</span>}</div><ArrowUpRight size={19} aria-hidden="true"/></div>
+      <div className="archiveCardCaption"><div><h3>{entry?.title||project.name||project.title}</h3>{entry ? <p className="archiveCardRole">{entry.role}</p> : <span>{categories.find(([id])=>id===project.group)?.[1]}</span>}{result&&<span className={`archiveProjectContext${project.achievementLabel?' is-achievement':''}`}>{result}</span>}</div><ArrowUpRight size={19} aria-hidden="true"/></div>
     </button>;
   };
   return <section id="work-overview" hidden={hidden} ref={pane} className="workArchive" aria-label="作品总览">
     <div className="archiveHeading">
-      <div><h1>石宜</h1><p className="archiveIntro">创意视觉与品牌设计</p><InternshipAvailability /></div>
+      <div><h1>石宜</h1><p className="archiveIntro">创意视觉与品牌设计</p><InternshipAvailability />
+        <p className="archiveBio">参与 vivo 壁纸与小米智能穿戴表盘项目，<wbr/>有 AI 视觉创作、品牌提案与海岛文创落地经验。</p>
+      </div>
       <ArchiveActions />
     </div>
     {highlights.length > 0 && <section className="archiveHighlights" aria-label="精选案例">

@@ -90,3 +90,15 @@
 }
 .projectBriefReview .projectBriefActions button {display:flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:10px 14px;border:1px solid #c7fbe45c;background:#bfdccf14;color:inherit;font-size:12px;cursor:pointer;}
 .projectBriefReview .projectBriefActions button:hover {background:#bfdccf28;}
+
+@media(min-width:1024px) {
+  .projectBriefOverview {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:4%;padding-block:12px 20px;}
+  .projectBriefOverview .projectBriefLead {max-width:none;margin:0;}
+  .projectBriefHeading h3 {font-size:clamp(26px,2.5vw,44px);letter-spacing:0;}
+  .projectBriefIntro {font-size:clamp(14px,1.1vw,17px);line-height:1.95;}
+  .projectBriefOutcome {margin-top:20px;font-size:14px;color:#c1f4df;}
+  .projectBriefSample img {height:clamp(240px,min(29vw,43vh),480px);}
+  .projectBriefSample strong {font-size:15px;}
+  .projectBriefSelectionPreview {gap:16px;}
+  .projectBriefSelection .projectBriefActions button {gap:8px;flex:auto;justify-content:center;padding-inline:9px;}
+}

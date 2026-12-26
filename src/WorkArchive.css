@@ -164,3 +164,15 @@ body:has(#top[data-view=overview]:not([hidden])) .workAtlasHeader {mix-blend-mod
   .archiveCardRole,.archiveIntro {font-size:clamp(15px,.68vw,20px);}
   .archiveCardCaption span,.archiveCardCaption .archiveProjectContext,.archiveEndActions a,.archiveFilters button {font-size:clamp(13px,.58vw,16px);}
 }
+
+.archiveBio {margin:9px 0 0;color:#bed2c9;font-size:14px;line-height:1.65;text-wrap:balance;}
+@media(max-width:760px) {
+  .archiveBio {grid-column:1/-1;font-size:12px;line-height:1.5;margin-top:6px;}
+  .archiveHeading {padding-bottom:14px;}
+  .archiveHighlights .archiveCard {padding-block:7px;}
+  .archiveHighlights .archiveProjectContext {font-size:10px;margin-top:5px;}
+}
+@media(max-width:360px) {
+  .archiveBio {font-size:11px;}
+  .archiveHighlights .archiveCardCaption h3 {margin-bottom:3px;}
+}

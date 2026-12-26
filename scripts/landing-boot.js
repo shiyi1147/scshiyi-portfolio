@@ -7,13 +7,6 @@
   const home = root && !overview;
   const fonts = document.getElementById('entry-fonts').content.children;
   document.head.appendChild(fonts[home ? 0 : 1].cloneNode());
-  if (overview && matchMedia('(max-width: 760px)').matches) {
-    for (const href of __OVERVIEW_PREVIEWS__) {
-      const link = document.createElement('link');
-      Object.assign(link, { rel: 'preload', as: 'image', href });
-      document.head.appendChild(link);
-    }
-  }
   let seen = false;
   const sessionKey = 'portfolio-entrance-v3';
   try { seen = Boolean(sessionStorage.getItem(sessionKey)); } catch { /* Storage is optional. */ }
@@ -24,12 +17,14 @@
     document.documentElement.classList.add('portfolio-entering');
     window.__portfolioEntrance.watchdog = setTimeout(() => document.documentElement.classList.remove('portfolio-entering'), 8000);
   }
-  if (!home) return;
+  const phoneOverview = overview && matchMedia('(max-width: 760px)').matches;
+  if (!home && !phoneOverview) return;
   const artwork = media.shanhai[innerWidth <= 760 ? 'mobile' : 'desktop'];
   const scenery = media.scene[innerWidth / innerHeight < .95 ? 'mobile' : 'desktop'];
   window.__portfolioLandingImages = new Map();
-  [artwork, scenery].forEach(item => {
-    const src = new URL(item.src, document.baseURI).href;
+  const urls = phoneOverview ? __OVERVIEW_PREVIEWS__ : [artwork.src, scenery.src];
+  urls.forEach(path => {
+    const src = new URL(path, document.baseURI).href;
     // Share the downloaded bytes with every rendered copy, including when the
     // browser's HTTP cache is disabled. Document-owned blob URLs die on unload.
     const ready = fetch(src, { priority: 'high' }).then(response => {

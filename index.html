@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="石宜，2027 届校招，求职设计管培生。创意视觉与品牌设计作品涵盖海岛文创、品牌策划、智能表盘与 AI 辅助影像。"
+      content="石宜，2027 届校招全职，方向为创意视觉与品牌设计。查看 vivo 壁纸、嵊泗商事、腕间万象与营养快线提案。"
     />
     <template id="entry-fonts">
       <link rel="preload" href="/assets/fonts/zaozigongfang-yihei-home.woff2?v=73b0d42d7dbe" as="font" type="font/woff2" crossorigin />
@@ -21,13 +21,6 @@
   const home = root && !overview;
   const fonts = document.getElementById('entry-fonts').content.children;
   document.head.appendChild(fonts[home ? 0 : 1].cloneNode());
-  if (overview && matchMedia('(max-width: 760px)').matches) {
-    for (const href of ["assets/reading-previews/b799c3b9a133f2fc.webp","assets/reading-previews/9b7a0f8395cbb2ca.webp","assets/reading-previews/8925e69e870d82d7.webp"]) {
-      const link = document.createElement('link');
-      Object.assign(link, { rel: 'preload', as: 'image', href });
-      document.head.appendChild(link);
-    }
-  }
   let seen = false;
   const sessionKey = 'portfolio-entrance-v3';
   try { seen = Boolean(sessionStorage.getItem(sessionKey)); } catch { /* Storage is optional. */ }
@@ -38,12 +31,14 @@
     document.documentElement.classList.add('portfolio-entering');
     window.__portfolioEntrance.watchdog = setTimeout(() => document.documentElement.classList.remove('portfolio-entering'), 8000);
   }
-  if (!home) return;
+  const phoneOverview = overview && matchMedia('(max-width: 760px)').matches;
+  if (!home && !phoneOverview) return;
   const artwork = media.shanhai[innerWidth <= 760 ? 'mobile' : 'desktop'];
   const scenery = media.scene[innerWidth / innerHeight < .95 ? 'mobile' : 'desktop'];
   window.__portfolioLandingImages = new Map();
-  [artwork, scenery].forEach(item => {
-    const src = new URL(item.src, document.baseURI).href;
+  const urls = phoneOverview ? ["assets/reading-previews/b799c3b9a133f2fc.webp","assets/reading-previews/9b7a0f8395cbb2ca.webp","assets/reading-previews/8925e69e870d82d7.webp"] : [artwork.src, scenery.src];
+  urls.forEach(path => {
+    const src = new URL(path, document.baseURI).href;
     // Share the downloaded bytes with every rendered copy, including when the
     // browser's HTTP cache is disabled. Document-owned blob URLs die on unload.
     const ready = fetch(src, { priority: 'high' }).then(response => {
@@ -62,14 +57,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="石宜｜创意视觉与品牌设计作品集" />
-    <meta property="og:description" content="石宜，2027 届校招，求职设计管培生。创意视觉与品牌设计作品涵盖海岛文创、品牌策划、智能表盘与 AI 辅助影像。" />
+    <meta property="og:description" content="石宜，2027 届校招全职，方向为创意视觉与品牌设计。查看 vivo 壁纸、嵊泗商事、腕间万象与营养快线提案。" />
     <meta property="og:image" content="https://www.shiyisc.top/assets/social/share-cover.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="石宜视觉设计作品集：设计是沟通的艺术" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="石宜｜创意视觉与品牌设计作品集" />
-    <meta name="twitter:description" content="石宜，2027 届校招，求职设计管培生。创意视觉与品牌设计作品涵盖海岛文创、品牌策划、智能表盘与 AI 辅助影像。" />
+    <meta name="twitter:description" content="石宜，2027 届校招全职，方向为创意视觉与品牌设计。查看 vivo 壁纸、嵊泗商事、腕间万象与营养快线提案。" />
     <meta name="twitter:image" content="https://www.shiyisc.top/assets/social/share-cover.png" />
     <title>石宜｜创意视觉与品牌设计作品集</title>
   </head>

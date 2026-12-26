@@ -5,7 +5,7 @@ import './ProjectStrategy.css';
 
 const chapters = [['项目概览','.projectStrategyHeading'],['创意推导','.projectStrategyDecision'],['核心策略','.projectStrategyCopy']];
 
-export default function ProjectStrategy({ project, coverPreview, onBrowse, onReadPlan }) {
+export default function ProjectStrategy({ project, coverPreview, onBrowse, onReadPlan, children }) {
   const decision = project.strategyDecision;
   const strategy = decision ? project.strategy.filter(([title])=>title!=='主题切入') : project.strategy;
   const actions = <div className="projectStrategyActions"><button type="button" onClick={onBrowse}>{project.browseLabel || '浏览作品'} <ArrowDown size={14} aria-hidden="true"/></button>{onReadPlan ? <button type="button" onClick={onReadPlan} aria-haspopup="dialog">完整策划案 <ArrowDown size={14} aria-hidden="true"/></button> : project.document&&<a href={project.document} target="_blank" rel="noreferrer">完整策划案 <ArrowUpRight size={14} aria-hidden="true"/></a>}</div>;
@@ -29,5 +29,6 @@ export default function ProjectStrategy({ project, coverPreview, onBrowse, onRea
       <div className="projectStrategyCopy"><p className="projectStrategyLabel">核心策略</p><ol>{strategy.map(([title,text],index)=><li key={title}><span>{String(index+1).padStart(2,'0')}</span><div><h4>{title}</h4><p>{text}</p></div></li>)}</ol>
       </div>
     </div>
+    {children}
   </section>;
 }

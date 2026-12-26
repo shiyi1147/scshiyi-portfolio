@@ -4126,7 +4126,7 @@ const projects = [
     "name": "视觉中国",
     "group": "wallpaper",
     "category": "WALLPAPER COLLECTION",
-    "summary": "2026 年 5 月至 8 月，我在视觉中国 vivo 项目组担任 AI 视觉设计实习生，独立制作并优化静态与动态壁纸。这里选取了 16 张静态壁纸和 8 条动态壁纸。",
+    "summary": "2026 年 5 月至 8 月，我在视觉中国 vivo 项目组担任 AI 视觉设计实习生，独立制作并优化静态与动态壁纸。",
     "details": [
       [
         "实习背景",
@@ -4142,11 +4142,11 @@ const projects = [
       ],
       [
         "个人交付",
-        "独立制作并优化壁纸，日均交付约 72 张静态壁纸、30 条动态壁纸。"
+        "独立制作静态和动态壁纸，调整构图、光影与镜头运动。"
       ],
       [
         "作品选览",
-        "16 张静态精选按光影留白、材质构成、自然想象、趣味角色分组，另有 8 条动态壁纸可直接播放。本页为部分实习作品选览。"
+        "静态壁纸按光影留白、材质构成、自然想象、趣味角色分组。动态壁纸可直接播放。"
       ]
     ],
     "brief": {
@@ -4163,17 +4163,6 @@ const projects = [
           {"src": "assets/vcg-motion/sunlit-peak-review-3.webp", "time": "4.3 秒", "caption": "暖光铺向雪坡"}
         ]
       },
-      "metricsLabel": "个人日均最终交付约",
-      "metrics": [
-        [
-          "72",
-          "张静态壁纸"
-        ],
-        [
-          "30",
-          "条动态壁纸"
-        ]
-      ],
       "workflow": [
         ["确定画面重点", "从壁纸主题出发，安排主体与背景的比例，再调整色彩和光影。静态画面先看构图，动态画面还要考虑视线如何移动。"],
         ["搭建生成流程", "用小云雀搭建视频生成流程，参与工具配置与模型选择，把重复使用的提示词整理成模板。"],
@@ -4455,8 +4444,7 @@ const projects = [
       "壁纸主题选览"
     ],
     "eyebrow": "视觉中国 / vivo 项目组 / AI 视觉设计实习",
-    "number": "38",
-    "note": "16 张静态精选 / 8 条动态壁纸"
+    "number": "38"
   }
 ];
 const resolveMedia = value => {
@@ -4465,4 +4453,8 @@ const resolveMedia = value => {
   if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, resolveMedia(item)]));
   return value;
 };
+const wallpaperProject = projects.find(project => project.id === 'archive-vcg');
+const motionCount = wallpaperProject.items.filter(item => item.video).length;
+export const wallpaperSelection = `${wallpaperProject.items.length - motionCount} 张静态壁纸、${motionCount} 条动态壁纸`;
+wallpaperProject.note = wallpaperSelection;
 export const archiveProjects = resolveMedia(projects);

@@ -1,3 +1,4 @@
+import CaseActions from './CaseActions';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
@@ -17,7 +18,7 @@ const variantInfo = {
 };
 const frameLabel = item => item.label.split(' · ').slice(1).join(' · ') || item.label;
 const categories = ['全部', '重点案例', '趣味角色', '数字科技', '简约日常'];
-export default function WatchfaceExhibition({ project, onClose, directoryToggle }) {
+export default function WatchfaceExhibition({ project, onClose, directoryToggle, nextProject, onNextProject }) {
   const designs = useMemo(() => {
     const groups = new Map();
     project.items.forEach(item => {
@@ -133,6 +134,7 @@ export default function WatchfaceExhibition({ project, onClose, directoryToggle 
         <div className="wcCardArt"><div className="wcCardPreview"><img src={design.cover} alt="" width="432" height="514" loading="lazy" decoding="async" draggable="false"/></div>{design.category==='重点案例'&&<span className="wcFeaturedTag">重点案例</span>}</div>
         <div className="wcCardCaption"><div><h2>{design.title}</h2><span className="wcVersionInfo">{variantInfo[design.title] || `${design.items.length} 张预览`}</span><p>{featuredWatchfaces.get(design.id) || design.category}</p></div><ArrowUpRight size={19}/></div>
       </button>)}</div><p className="wcDirectoryEnd">选择一款表盘，查看完整设计与细节。</p>
+      <CaseActions nextProject={nextProject} onNextProject={onNextProject}/>
     </div>
     {selected&&<div className="wcDetail">
       <div className="wcDetailTop"><button type="button" ref={backRef} onClick={back}><ArrowLeft size={16}/>返回目录</button><span>{selected.category}</span></div>
