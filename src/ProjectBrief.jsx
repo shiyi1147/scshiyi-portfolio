@@ -55,7 +55,7 @@ export default function ProjectBrief({ project, onBrowse, entryMotion, children 
           <p>{brief.motionReview.text}</p>
           <div className="projectBriefReviewFrames" role="group" aria-label="雪山云光成片截帧">
             {brief.motionReview.frames.map(({src,time,caption}) => <figure key={src}>
-              <img src={src} alt="" width="360" height="640" loading="lazy" decoding="async"/>
+              <img src={src} alt="" width="360" height="640" fetchPriority="low" decoding="async"/>
               <figcaption><span>{time}</span><span>{caption}</span></figcaption>
             </figure>)}
           </div>

@@ -1,12 +1,18 @@
-import { featured } from './featuredProjects';
+import { featured, applications, filmFeature } from './featuredProjects';
 import { readingPreview } from './readingPreview';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, ChevronDown } from 'lucide-react';
-import { resumeDownloadUrl, resumeDownloadName } from './resumeAsset';
+import { applicationRole, resumeDownloadUrl, resumeDownloadName } from './resumeAsset';
 import { portfolioDownloadUrl, portfolioDownloadName } from './portfolioAsset';
 import InternshipAvailability from './InternshipAvailability';
 import './WorkArchive.css';
 import useProjectIntent from './useProjectIntent';
+
+const profile = applications[applicationRole];
+const highlightsById = profile ? new Map(profile.order.map(key => {
+  const id = 'archive-' + key;
+  return [id, key === 'film' ? filmFeature : featured.get(id)];
+})) : featured;
 
 const categories = [['all','全部'],['interface','智能表盘'],['motion','AI 影像'],['illustration','系列插画'],['brand','品牌设计'],['web','网页设计'],['spatial','3D 建模'],['wallpaper','壁纸作品']];
 const pad = value => String(value).padStart(2,'0');
@@ -67,12 +73,12 @@ export default function WorkArchive({ projects, visible, category, counts, onCat
   const intent=useProjectIntent(!hidden);
   useEffect(() => { if (pane.current) pane.current.scrollTop = 0; }, [category]);
   const highlights = category === 'all'
-    ? [...featured.keys()].map(id => projects.find(project => project.id === id)).filter(Boolean)
+    ? [...highlightsById.keys()].map(id => projects.find(project => project.id === id)).filter(Boolean)
     : [];
-  const remaining = category === 'all' ? visible.filter(project => !featured.has(project.id)) : visible;
+  const remaining = category === 'all' ? visible.filter(project => !highlightsById.has(project.id)) : visible;
   const sequence = [...highlights, ...remaining].map(project => project.id);
   const renderCard = (project, priority = false) => {
-    const entry = featured.get(project.id);
+    const entry = highlightsById.get(project.id);
     const result = project.islandCount && entry?.result ? `${project.islandCount} 个文创项目 · ${entry.result}` : entry?.result || project.achievementLabel || project.contextLabel;
     return <button type="button" className="archiveCard" key={project.id} data-project={project.id} data-group={project.group} onPointerEnter={intent.enter} onPointerLeave={intent.leave} onPointerDown={intent.down} onFocus={intent.focus} onClick={()=>onOpen(project.id, sequence)} aria-label={`查看${project.title}`} aria-description={[entry?.role,result,project.watchfaceCount?`${project.watchfaceCount} 款表盘`:null].filter(Boolean).join('，')||undefined} style={{'--card-accent':project.accent}}>
       <div className="archiveCardImage"><ArchiveCover project={project} priority={priority}/>{project.watchfaceCount>0&&<span className="archiveCollectionCount">{project.watchfaceCount} 款表盘</span>}<span className="archiveCardExplore">查看项目 <ArrowUpRight size={19} aria-hidden="true"/></span></div>
@@ -81,8 +87,8 @@ export default function WorkArchive({ projects, visible, category, counts, onCat
   };
   return <section id="work-overview" hidden={hidden} ref={pane} className="workArchive" aria-label="作品总览">
     <div className="archiveHeading">
-      <div><h1>石宜</h1><p className="archiveIntro">创意视觉与品牌设计</p><InternshipAvailability />
-        <p className="archiveBio">参与 vivo 壁纸与小米智能穿戴表盘项目，<wbr/>有 AI 视觉创作、品牌提案与海岛文创落地经验。</p>
+      <div><h1>石宜</h1><p className="archiveIntro">{profile?.title || '创意视觉与品牌设计'}</p><InternshipAvailability />
+        <p className="archiveBio">{profile?.bio || '为 vivo 壁纸设计动态画面，梳理小米表盘的信息层级，也将海岛文化融入角色与包装。'}</p>
       </div>
       <ArchiveActions />
     </div>

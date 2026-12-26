@@ -64,7 +64,7 @@ function StandardProjectExhibition({ directoryToggle, directoryOpen, project, co
   };
   useLayoutEffect(()=>{ if (clean) restoreButton.current?.focus({preventScroll:true}); },[clean]);
   const [view, setView] = useState('intro');
-  const caseActions = featured.has(project.id) && <CaseActions nextProject={nextProject} onNextProject={onNextProject}/>;
+  const caseActions = featured.has(project.id) && <CaseActions/>;
   const isShengsi = project.id === 'archive-shengsi';
   const [islandOpen,setIslandOpen] = useState(() => isShengsi && !!islandRoute());
   const [frame, setFrame] = useState(0);
@@ -333,7 +333,7 @@ function StandardProjectExhibition({ directoryToggle, directoryOpen, project, co
     </footer>
     {zoomOpen && <ImageLightbox src={zoomItem?.src || (reduced && item.still) || item.detail || item.src} label={zoomItem?.label || item.label} surface={zoomItem ? project.visualSurface : undefined} navigation={zoomNavigation} backgroundRef={rootRef} onClose={() => setZoomOpen(false)} />}
     {infoOpen && <div className="exhibitionInfoScrim" onClick={event=>{if(event.target===event.currentTarget)setInfoOpen(false);}}><aside ref={infoRef} id="exhibition-info" className="exhibitionInfoPanel" aria-label="项目说明"><div className="exhibitionInfoHeader"><span>PROJECT NOTES</span><button type="button" onClick={() => setInfoOpen(false)} aria-label="关闭项目说明"><X size={20}/></button></div><p className="exhibitionEyebrow">{notes.eyebrow}</p><h3>{notes.title}</h3><p className="exhibitionSummary">{notes.summary}</p><dl>{notes.details.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>{plan ? <button type="button" className="exhibitionDocument" onClick={openReader} aria-haspopup="dialog">阅读完整策划案 <ArrowDown size={16}/></button> : project.document && <a className="exhibitionDocument" href={project.document} target="_blank" rel="noreferrer">{project.documentLabel || '查看完整策划案 PDF'} <ArrowUpRight size={16}/></a>}</aside></div>}
-    {islandOpen && <ShengsiReader directoryToggle={directoryToggle} onClose={() => setIslandOpen(false)}>{caseActions}</ShengsiReader>}
+    {islandOpen && <ShengsiReader directoryToggle={directoryToggle} onClose={() => setIslandOpen(false)}><CaseActions nextProject={nextProject} onNextProject={onNextProject}/></ShengsiReader>}
     {readerOpen && <PlanReader project={project} plan={plan} backgroundRef={rootRef} initialScroll={readerScroll.current} onClose={scroll => { readerScroll.current = scroll; setReaderOpen(false); }}/>}
   </section>, document.body);
 }

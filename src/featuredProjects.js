@@ -4,3 +4,25 @@ export const featured = new Map([
   ['archive-watchfaces', { title:'腕间万象', role:'梳理时间与健康数据的显示层级，适配方形、圆形和跑道形屏幕。' }],
   ['archive-nutrition', { title:'营养快线', role:'担任 4 人团队领队，负责问卷调研、主题推导与主视觉设计。', result:'团队获全国优秀奖 · 收录大赛年鉴' }],
 ]);
+
+export const applications = {
+  brand: {
+    title:'品牌设计师', order:['shengsi','nutrition','vcg','watchfaces'],
+    bio:'从调研中提炼品牌主题，将海岛文化融入盲盒角色与包装设计。',
+  },
+  visual: {
+    title:'创意视觉设计师', order:['vcg','shengsi','watchfaces','nutrition'],
+    bio:'用构图和动效引导视线，也把角色设计延展到包装与线下陈列。',
+  },
+  trainee: {
+    title:'设计管培生', order:['nutrition','shengsi','vcg','watchfaces'],
+    bio:'曾带队完成品牌提案，也为海岛文创设计角色与包装，参与现场陈列。',
+  },
+  ai: {
+    title:'AI 视觉设计', order:['vcg','film','watchfaces','nutrition'],
+    bio:'在 vivo 壁纸与幻想影像中，结合 AI 生成和后期剪辑，调整构图、视角与动态节奏。',
+  },
+};
+export const filmFeature = {
+  title:'幻想影像', role:'用横屏展现建筑群，用竖屏引导视线上移，完成生成与剪辑。', result:'AI 影像探索',
+};
