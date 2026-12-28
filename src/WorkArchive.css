@@ -31,8 +31,13 @@ body:has(#top[data-view=overview]:not([hidden])) .workAtlasHeader {mix-blend-mod
 .archiveFilters button[aria-pressed=true]::after {transform:scaleX(1);}
 .archiveFilters button:hover {color:#e7efe0;}
 .archiveMobileSelect {display:none;}
-.archiveResultCount {flex-shrink:0;font-size:14px;font-variant-numeric:tabular-nums;color:#cfdbc6;}
-.archiveResultCount>span {font-size:10px;color:#8c9e8e;margin-left:7px;}
+/* Leave enough scroll range to anchor the filters even for a single card. */
+.archiveResults {min-height:calc(100% + 24px);display:flex;flex-direction:column;}
+.archiveResults>.archiveGrid {flex:1;align-content:start;}
+.archiveAllHeading {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:14px;}
+.archiveAllTitle {margin:0;}
+.archiveResultCount {font-size:12px;font-variant-numeric:tabular-nums;color:#a5baac;}
+
 .archiveGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px;}
 .archiveCard {align-self:start;min-width:0;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;}
 .archiveCardImage {position:relative;aspect-ratio:4/3;padding:clamp(8px,1vw,14px);background:#131e19;overflow:hidden;border:1px solid #c7ddc314;transition:border-color .25s;}
@@ -47,7 +52,9 @@ body:has(#top[data-view=overview]:not([hidden])) .workAtlasHeader {mix-blend-mod
 .archiveCardCaption h3 {margin:0 0 8px;font-size:18px;font-weight:400;line-height:1.4;letter-spacing:.025em;}
 .archiveCardCaption span {color:#839787;font-size:10px;letter-spacing:.06em;}
 .archiveCardCaption i {margin:0 10px;color:#48624f;font-style:normal;}
-.archiveCardCaption .archiveProjectContext {display:block;width:fit-content;margin-top:10px;padding:4px 7px;border:1px solid #b7ceb12e;border-radius:2px;color:#c4d7bd;font-size:10px;line-height:1.4;letter-spacing:.03em;}
+.archiveCardCaption .archiveProjectContext {display:flex;flex-wrap:wrap;column-gap:1.2em;overflow:hidden;width:fit-content;max-width:100%;margin-top:10px;padding:4px 7px;border:1px solid #b7ceb12e;border-radius:2px;color:#c4d7bd;font-size:10px;line-height:1.4;letter-spacing:.03em;}
+.archiveCardCaption .archiveProjectContext>span {position:relative;font:inherit;color:inherit;letter-spacing:inherit;}
+.archiveProjectContext>span+span::before {content:"·";position:absolute;right:100%;width:1.2em;text-align:center;}
 .archiveCardCaption .archiveProjectContext.is-achievement {color:#ebd69f;border-color:#d3b97755;background:#b78c1910;line-height:1.6;}
 .archiveCardCaption>svg {flex-shrink:0;color:#a0b39b;transition:transform .25s;}
 .archiveCard:hover .archiveCardCaption>svg {transform:translate(3px,-3px);}
@@ -63,7 +70,7 @@ body:has(#top[data-view=overview]:not([hidden])) .workAtlasHeader {mix-blend-mod
 @media(min-width:1101px) {.archiveHighlights .archiveGrid {grid-template-columns:repeat(4,minmax(0,1fr));}}
 @media(min-width:761px) and (max-width:1100px) {.archiveHighlights .archiveGrid {grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(min-width:1680px) {.archiveGrid {grid-template-columns:repeat(4,minmax(0,1fr));}}
-@media(max-width:1100px) and (min-width:761px) {.archiveGrid {gap:28px 18px;}.archiveFilters {gap:4px 14px;}.archiveResultCount {display:none;}.archiveCardCaption h3 {font-size:16px;}}
+@media(max-width:1100px) and (min-width:761px) {.archiveGrid {gap:28px 18px;}.archiveFilters {gap:4px 14px;}.archiveCardCaption h3 {font-size:16px;}}
 @media(max-width:760px) {
  .immersiveViewSwitch {top:213px;right:22px;padding:3px;}
  .immersiveViewSwitch button {min-height:44px;padding:0 12px;gap:7px;font-size:11px;}
@@ -93,14 +100,14 @@ body:has(#top[data-view=overview]:not([hidden])) .workAtlasHeader {mix-blend-mod
  .archiveMobileSelect select {appearance:none;min-height:44px;width:142px;padding:0 25px 0 10px;border:1px solid #b9d0b42e;border-radius:2px;background:#142019;color:#d6e3cd;font:inherit;font-size:12px;}
  .archiveMobileSelect option {background:#142019;color:#d6e3cd;}
  .archiveMobileSelect svg {position:absolute;right:8px;pointer-events:none;color:#9eb998;}
- .archiveResultCount {font-size:13px;}.archiveResultCount>span {display:none;}
+ .archiveResultCount {font-size:11px;}
  .archiveGrid {grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;}
  .archiveCardCaption {gap:7px;padding-top:11px;align-items:flex-start;}
  .archiveCardCaption h3 {font-size:14px;line-height:1.5;margin-bottom:6px;}
- .archiveCardCaption span {font-size:9px;letter-spacing:0;}
+ .archiveCardCaption span {font-size:11px;letter-spacing:0;color:#9bb2a6;}
  .archiveCardCaption>svg {width:14px;margin-top:3px;}
  .archiveCardCaption i {margin:0 6px;}
- .archiveCardCaption .archiveProjectContext {margin-top:8px;padding:3px 5px;font-size:9px;letter-spacing:0;}
+ .archiveCardCaption .archiveProjectContext {margin-top:8px;padding:3px 5px;font-size:11px;letter-spacing:0;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;}
  .archiveFeatured {left:7px;top:7px;font-size:8px;padding:3px 6px;}
  .archiveCollectionCount {right:7px;top:7px;font-size:9px;padding:3px 6px;}
  .archiveCardExplore {display:none;}
@@ -143,7 +150,7 @@ body:has(#top[data-view=overview]:not([hidden])) .workAtlasHeader {mix-blend-mod
 .archiveHighlights .archiveCard[data-project="archive-watchfaces"] .archiveCardImage img {transform:scale(1.09);mask-image:linear-gradient(transparent 18%,black 28% 72%,transparent 82%);}
 .archiveHighlights .archiveCollectionCount {top:5%;right:4%;bottom:auto;left:auto;}
 @media(max-width:760px) {
-  .archiveHighlights .archiveCollectionCount {font-size:8px;line-height:1;padding:1px 3px;top:1px;right:1px;background:#102019a6;border:0;}
+  .archiveHighlights .archiveCollectionCount {font-size:10px;line-height:1.2;padding:1px 3px;top:1px;right:1px;background:#102019db;border:0;}
   .archiveHighlights .archiveCard {grid-template-columns:clamp(88px,27vw,118px) minmax(0,1fr);}
 }
 

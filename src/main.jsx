@@ -1,4 +1,4 @@
-import { featured } from './featuredProjects';
+import { featured, profile, overviewSections } from './featuredProjects';
 import useProjectLink from './useProjectLink';
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -39,6 +39,8 @@ const archiveProjects = [...collectedProjects].sort((a,b) => {
   return rank(a) - rank(b);
 }).map((project,index) => ({ ...project, number: String(index+1).padStart(2,'0') }));
 const spatialShowcase = archiveProjects.slice(0,openingIds.length);
+const { highlights, remaining } = overviewSections(archiveProjects);
+const overviewProjects = [...highlights, ...remaining];
 const watchfaceTotal = archiveProjects.find(p => p.id === 'archive-watchfaces').watchfaceCount;
 const islandTotal = archiveProjects.find(p => p.id === 'archive-shengsi').islandCount;
 
@@ -220,11 +222,11 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [entrance, setEntrance] = useState(() => Boolean(window.__portfolioEntrance?.play));
 
-  const [caseSequence, setCaseSequence] = useState([]);
   const [caseEntryRect, setCaseEntryRect] = useState(null);
   const validProjectIds = useMemo(()=>new Set([...portfolioProjects,...archiveProjects,...sourceArchiveProjects].map(p=>p.id)),[]);
   const clearEntry = useCallback(()=>setCaseEntryRect(null),[]);
-  const [caseId,setCaseId,syncProjectLink] = useProjectLink(validProjectIds,clearEntry);
+  const [route,setCaseId,syncProjectLink] = useProjectLink(validProjectIds,clearEntry);
+  const { id: caseId, category, overview } = route;
   const { page, targetPage, navigating, shellRef, overlayRef, handleNavigationClick } = usePortfolioNavigation(() => {setMenuOpen(false);syncProjectLink();});
 
   const stages = portfolioProjects;
@@ -233,19 +235,17 @@ function App() {
     return [...stages, ...archiveProjects, ...sourceArchiveProjects].find(project => project.id === caseId) || null;
   }, [caseId]);
   const nextCase = useMemo(() => {
-    const projects = [...stages, ...archiveProjects, ...sourceArchiveProjects];
-    const defaultSequence = caseId?.startsWith('archive-')
-      ? archiveProjects
-      : stages;
-    const ids = (caseSequence.includes(caseId) ? caseSequence : defaultSequence.map(project => project.id))
-      .filter(id => projects.some(project => project.id === id));
-    const index = ids.indexOf(caseId);
-    return index >= 0 && ids.length > 1 ? projects.find(project => project.id === ids[(index + 1) % ids.length]) : null;
-  }, [caseId, caseSequence]);
-  const openResumeCase = id => {
-    setCaseSequence([]);
-    setCaseId(id);
-  };
+    if (!caseId) return null;
+    let sequence = stages;
+    if (caseId.startsWith('archive-')) {
+      sequence = category !== 'all'
+        ? archiveProjects.filter(project => project.group === category)
+        : overview ? overviewProjects : archiveProjects;
+    }
+    const index = sequence.findIndex(project => project.id === caseId);
+    return index >= 0 && sequence.length > 1 ? sequence[(index + 1) % sequence.length] : null;
+  }, [caseId, category, overview]);
+  const openResumeCase = id => setCaseId(id, 'all');
   const closeCase=()=>{setCaseId(null);setCaseEntryRect(null);};
   const entry = featured.get(caseId);
   const loading = selectedCase && <div className="exhibitionLoading">
@@ -258,8 +258,8 @@ function App() {
   </div>;
   const exhibition=(close,flight)=><Suspense fallback={flight ? <div className="screenFlightLoading" aria-busy="true"/> : loading}><ProjectExhibition key={caseId} project={selectedCase} nextProject={nextCase} directoryProjects={archiveProjects} onSwitchProject={id=>{
     setCaseEntryRect(null);
-    if (!caseSequence.includes(id)) setCaseSequence([]);
-    setCaseId(id);
+    const inFilter = archiveProjects.some(project => project.id === id && project.group === category);
+    setCaseId(id, inFilter ? category : 'all');
   }} entryRect={flight ? null : caseEntryRect} screenFlight={flight} onClose={close} onNextProject={()=>{setCaseEntryRect(null);if(nextCase)setCaseId(nextCase.id);}}/></Suspense>;
 
   return (
@@ -278,19 +278,18 @@ function App() {
         <button className="workAtlasMenu" type="button" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-label={menuOpen ? "关闭导航" : "打开导航"}><Menu size={18} /><span>MENU</span></button>
       </header>
 
-      <ImmersiveWork hidden={page !== 'top'} suspended={Boolean(caseId) || page !== 'top'} stages={archiveProjects} featured={spatialShowcase} onCancelPending={() => {
+      <ImmersiveWork hidden={page !== 'top'} suspended={Boolean(caseId) || page !== 'top'} stages={archiveProjects} featured={spatialShowcase} initialCategory={category} onCancelPending={() => {
         if (caseEntryRect?.kind === 'screen') setCaseId(null);
-      }} onOpen={(id, ids, rect) => {
+      }} onOpen={(id, filter, rect) => {
         setCaseEntryRect(rect);
-        setCaseSequence(ids);
-        setCaseId(id);
+        setCaseId(id, filter);
       }} />
 
       <section id="about" hidden={page !== 'about'} className="workAtlasAbout">
         <p className="workAtlasEyebrow">ABOUT ME</p>
         <div className="workAtlasAboutGrid">
           <div>
-            <h2>石宜<br/><span className="aboutJobTitle">创意视觉与品牌设计</span></h2>
+            <h2>石宜<br/><span className="aboutJobTitle">{profile.title}</span></h2>
             <p>吉首大学 · 视觉传达设计本科<br/>2027 届｜校招全职</p>
             <p>做「东海打工豚」时，我把角色从盲盒包装带到门店展架。做营养快线提案时，我和团队把出游的故事画进四座城市的海报。</p>
             <a className="aboutExperienceLink" href="#resume">实习经历与设计工具 <ArrowUpRight size={15} aria-hidden="true"/></a>
@@ -345,7 +344,7 @@ function App() {
       <footer id="contact" hidden={page !== 'contact'} className="workAtlasContact">
         <p className="workAtlasEyebrow">START A CONVERSATION</p>
         <h2 className="contactStatement"><span>期待下一次，</span><span>把想法变成看得见的作品。</span></h2>
-        <div className="workAtlasContactAvailability"><p className="workAtlasContactRole">创意视觉与品牌设计</p><InternshipAvailability /><p className="contactCities">意向城市　北京、上海、深圳、杭州</p></div>
+        <div className="workAtlasContactAvailability"><p className="workAtlasContactRole">{profile.title}</p><InternshipAvailability /><p className="contactCities">意向城市　北京、上海、深圳、杭州</p></div>
         <div className="workAtlasContactPrimary">
           <a href="mailto:1483399012@qq.com">发邮件 <ArrowUpRight size={16} aria-hidden="true"/></a>
           <a href={resumeDownloadUrl} download={resumeDownloadName}>下载简历 <ArrowDown size={16} aria-hidden="true"/></a>

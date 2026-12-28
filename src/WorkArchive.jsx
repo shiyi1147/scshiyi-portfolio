@@ -1,18 +1,12 @@
-import { featured, applications, filmFeature } from './featuredProjects';
+import { featured, overviewSections, profile } from './featuredProjects';
 import { readingPreview } from './readingPreview';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, ChevronDown } from 'lucide-react';
-import { applicationRole, resumeDownloadUrl, resumeDownloadName } from './resumeAsset';
+import { resumeDownloadUrl, resumeDownloadName } from './resumeAsset';
 import { portfolioDownloadUrl, portfolioDownloadName } from './portfolioAsset';
 import InternshipAvailability from './InternshipAvailability';
 import './WorkArchive.css';
 import useProjectIntent from './useProjectIntent';
-
-const profile = applications[applicationRole];
-const highlightsById = profile ? new Map(profile.order.map(key => {
-  const id = 'archive-' + key;
-  return [id, key === 'film' ? filmFeature : featured.get(id)];
-})) : featured;
 
 const categories = [['all','全部'],['interface','智能表盘'],['motion','AI 影像'],['illustration','系列插画'],['brand','品牌设计'],['web','网页设计'],['spatial','3D 建模'],['wallpaper','壁纸作品']];
 const pad = value => String(value).padStart(2,'0');
@@ -68,27 +62,41 @@ function ArchiveCover({ project, priority }) {
   return <CoverImage priority={priority} src={project.preview || project.cover} width="640" height="400"/>;
 }
 
-export default function WorkArchive({ projects, visible, category, counts, onCategoryChange, hidden, onOpen }) {
+export default function WorkArchive({ visible, category, counts, onCategoryChange, hidden, onOpen }) {
   const pane = useRef(null);
+  const filterHeading = useRef(null);
+  const changingCategory = useRef(false);
   const intent=useProjectIntent(!hidden);
-  useEffect(() => { if (pane.current) pane.current.scrollTop = 0; }, [category]);
-  const highlights = category === 'all'
-    ? [...highlightsById.keys()].map(id => projects.find(project => project.id === id)).filter(Boolean)
-    : [];
-  const remaining = category === 'all' ? visible.filter(project => !highlightsById.has(project.id)) : visible;
-  const sequence = [...highlights, ...remaining].map(project => project.id);
+  const changeCategory = next => {
+    if (next === category) return;
+    changingCategory.current = true;
+    onCategoryChange(next);
+  };
+  useLayoutEffect(() => {
+    const container = pane.current;
+    if (changingCategory.current || category !== 'all') {
+      // Anchor the controls before paint, even when the featured section reappears.
+      container.scrollTop += filterHeading.current.getBoundingClientRect().top - container.getBoundingClientRect().top - 12;
+    } else {
+      container.scrollTop = 0;
+    }
+    changingCategory.current = false;
+  }, [category]);
+  const { highlights, remaining } = category === 'all'
+    ? overviewSections(visible)
+    : { highlights: [], remaining: visible };
   const renderCard = (project, priority = false) => {
-    const entry = highlightsById.get(project.id);
+    const entry = featured.get(project.id);
     const result = project.islandCount && entry?.result ? `${project.islandCount} 个文创项目 · ${entry.result}` : entry?.result || project.achievementLabel || project.contextLabel;
-    return <button type="button" className="archiveCard" key={project.id} data-project={project.id} data-group={project.group} onPointerEnter={intent.enter} onPointerLeave={intent.leave} onPointerDown={intent.down} onFocus={intent.focus} onClick={()=>onOpen(project.id, sequence)} aria-label={`查看${project.title}`} aria-description={[entry?.role,result,project.watchfaceCount?`${project.watchfaceCount} 款表盘`:null].filter(Boolean).join('，')||undefined} style={{'--card-accent':project.accent}}>
+    return <button type="button" className="archiveCard" key={project.id} data-project={project.id} data-group={project.group} onPointerEnter={intent.enter} onPointerLeave={intent.leave} onPointerDown={intent.down} onFocus={intent.focus} onClick={()=>onOpen(project.id)} aria-label={`查看${project.title}`} aria-description={[entry?.role,result,project.watchfaceCount?`${project.watchfaceCount} 款表盘`:null].filter(Boolean).join('，')||undefined} style={{'--card-accent':project.accent}}>
       <div className="archiveCardImage"><ArchiveCover project={project} priority={priority}/>{project.watchfaceCount>0&&<span className="archiveCollectionCount">{project.watchfaceCount} 款表盘</span>}<span className="archiveCardExplore">查看项目 <ArrowUpRight size={19} aria-hidden="true"/></span></div>
-      <div className="archiveCardCaption"><div><h3>{entry?.title||project.name||project.title}</h3>{entry ? <p className="archiveCardRole">{entry.role}</p> : <span>{categories.find(([id])=>id===project.group)?.[1]}</span>}{result&&<span className={`archiveProjectContext${project.achievementLabel?' is-achievement':''}`}>{result}</span>}</div><ArrowUpRight size={19} aria-hidden="true"/></div>
+      <div className="archiveCardCaption"><div><h3>{entry?.title||project.name||project.title}</h3>{entry ? <p className="archiveCardRole">{entry.role}</p> : <span>{categories.find(([id])=>id===project.group)?.[1]}</span>}{result&&<span className={`archiveProjectContext${project.achievementLabel?' is-achievement':''}`}>{result.split(' · ').map(part => <span key={part}>{part}</span>)}</span>}</div><ArrowUpRight size={19} aria-hidden="true"/></div>
     </button>;
   };
   return <section id="work-overview" hidden={hidden} ref={pane} className="workArchive" aria-label="作品总览">
     <div className="archiveHeading">
-      <div><h1>石宜</h1><p className="archiveIntro">{profile?.title || '创意视觉与品牌设计'}</p><InternshipAvailability />
-        <p className="archiveBio">{profile?.bio || '为 vivo 壁纸设计动态画面，梳理小米表盘的信息层级，也将海岛文化融入角色与包装。'}</p>
+      <div><h1>石宜</h1><p className="archiveIntro">{profile.title}</p><InternshipAvailability />
+        <p className="archiveBio">{profile.bio}</p>
       </div>
       <ArchiveActions />
     </div>
@@ -96,17 +104,23 @@ export default function WorkArchive({ projects, visible, category, counts, onCat
       <h2>精选案例</h2>
       <div className="archiveGrid">{highlights.map(project=>renderCard(project,true))}</div>
     </section>}
-    <h2 className="archiveAllTitle">全部作品</h2>
-    <div className="archiveToolbar">
-      <div className="archiveFilters" aria-label="总览作品分类">{categories.map(([id,label]) => <button key={id} type="button" aria-pressed={category===id} onClick={()=>onCategoryChange(id)}>{label}<span>{pad(counts[id])}</span></button>)}</div>
-      <label className="archiveMobileSelect"><span>作品分类</span><select aria-label="总览作品分类" value={category} onChange={event=>onCategoryChange(event.target.value)}>{categories.map(([id,label])=><option key={id} value={id}>{label} · {counts[id]}</option>)}</select><ChevronDown size={15} aria-hidden="true"/></label>
-      <div className="archiveResultCount" role="status">{pad(visible.length)} <span>个项目与系列</span></div>
-    </div>
-    <div className="archiveGrid">{remaining.map(project=>renderCard(project))}</div>
-    <div className="archiveEnd">
-      <span>SHI YI / DESIGN & EXPLORATION</span>
-      <ArchiveActions />
-      <span className="archiveEndNote"><ArrowDown size={12} aria-hidden="true"/> 已展示当前分类全部项目</span>
+    <div className="archiveResults">
+      <div className="archiveAllHeading" ref={filterHeading}>
+        <h2 className="archiveAllTitle">全部作品</h2>
+        <span className="archiveResultCount" role="status">
+          {highlights.length ? `共 ${visible.length} 个，含上方 ${highlights.length} 个精选` : `当前分类 ${remaining.length} 个`}
+        </span>
+      </div>
+      <div className="archiveToolbar">
+        <div className="archiveFilters" aria-label="总览作品分类">{categories.map(([id,label]) => <button key={id} type="button" aria-pressed={category===id} onClick={()=>changeCategory(id)}>{label}<span>{pad(counts[id])}</span></button>)}</div>
+        <label className="archiveMobileSelect"><span>作品分类</span><select aria-label="总览作品分类" value={category} onChange={event=>changeCategory(event.target.value)}>{categories.map(([id,label])=><option key={id} value={id}>{label} · {counts[id]}</option>)}</select><ChevronDown size={15} aria-hidden="true"/></label>
+      </div>
+      <div className="archiveGrid">{remaining.map(project=>renderCard(project))}</div>
+      <div className="archiveEnd">
+        <span>SHI YI / DESIGN & EXPLORATION</span>
+        <ArchiveActions />
+        <span className="archiveEndNote"><ArrowDown size={12} aria-hidden="true"/> 已展示当前分类全部项目</span>
+      </div>
     </div>
   </section>;
 }

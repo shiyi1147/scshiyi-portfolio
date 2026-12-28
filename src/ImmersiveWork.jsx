@@ -7,6 +7,7 @@ import './ImmersiveWork.css';
 import SpatialStage, { stageMedia } from './SpatialStage';
 import './SpatialIndex.css';
 import WorkArchive from './WorkArchive';
+import { applicationRole, featured as roleHighlights } from './featuredProjects';
 import InternshipAvailability from './InternshipAvailability';
 import captureScreenEntry from './screenEntry';
 import useProjectIntent from './useProjectIntent';
@@ -27,8 +28,8 @@ export function useReducedMotion() {
 }
 
 // Selection responds immediately; decoded media follows without a blank screen.
-export default function ImmersiveWork({ stages, featured, onOpen, onCancelPending, hidden = false, suspended = false }) {
-  const [filter, setFilter] = useState('all');
+export default function ImmersiveWork({ stages, featured, onOpen, onCancelPending, initialCategory, hidden = false, suspended = false }) {
+  const [filter, setFilter] = useState(() => stages.some(work => work.group === initialCategory) ? initialCategory : 'all');
   const [overview, setOverview] = useState(() => new URLSearchParams(window.location.search).get('view') === 'overview');
   const [archiveMounted, setArchiveMounted] = useState(overview && !hidden && !suspended);
   const [stageMounted, setStageMounted] = useState(!hidden && !suspended && !overview);
@@ -54,7 +55,7 @@ export default function ImmersiveWork({ stages, featured, onOpen, onCancelPendin
   const intent=useProjectIntent(!hidden&&!suspended&&!overview);
   const reduced = useReducedMotion();
   const pointer=useScenePointer(rootRef,{enabled:!reduced&&!motionPaused&&!suspended&&!hidden&&!overview,frozen:suspended&&!reduced&&!motionPaused&&!hidden&&!overview});
-  const featuredIds = useMemo(() => new Set(featured.map(work => work.id)), [featured]);
+  const featuredIds = useMemo(() => new Set(applicationRole ? roleHighlights.keys() : featured.map(work => work.id)), [featured]);
   const ordered = useMemo(() => {
     const ranks = new Map(featured.map((work, index) => [work.id, index]));
     return [...stages].sort((a, b) => (ranks.get(a.id) ?? featured.length) - (ranks.get(b.id) ?? featured.length));
@@ -138,7 +139,7 @@ export default function ImmersiveWork({ stages, featured, onOpen, onCancelPendin
     cancelSelection();
     gsap.killTweensOf(listRef.current);wheelState.current.running=false;
     const version=++pendingOpen.current.version;pendingOpen.current.id=id;
-    if(reduced){pendingOpen.current.id=null;onOpen(id,visible.map(work=>work.id),null);return;}
+    if(reduced){pendingOpen.current.id=null;onOpen(id,filter,null);return;}
     const shown = screenRef.current?.querySelector('.spatialMedia.is-current');
     const alreadyShowing = shown?.dataset.project === id && shown.style.opacity === '1';
     if (!alreadyShowing) setOpeningId(id);
@@ -153,7 +154,7 @@ export default function ImmersiveWork({ stages, featured, onOpen, onCancelPendin
     const entry = captureScreenEntry(screenRef.current,{fallbackImage,motionAllowed:!motionPaused});
     const rect=entry?null:screenRef.current?.getBoundingClientRect();
     pendingOpen.current.id=null;setOpeningId(null);
-    onOpen(id, visible.map(work => work.id), entry || (rect ? {left:rect.left,top:rect.top,width:rect.width,height:rect.height} : null));
+    onOpen(id, filter, entry || (rect ? {left:rect.left,top:rect.top,width:rect.width,height:rect.height} : null));
   };
   const changeView = next => {
     cancelOpen();
@@ -167,10 +168,10 @@ export default function ImmersiveWork({ stages, featured, onOpen, onCancelPendin
     else url.searchParams.delete('view');
     window.history.replaceState(window.history.state, '', url);
   };
-  const openFromOverview = (id, sequence) => {
+  const openFromOverview = id => {
     cancelOpen();warmProjectExhibition();
     cancelSelection();
-    onOpen(id, sequence, null);
+    onOpen(id, filter, null);
   };
   useEffect(() => {
     const sync = () => setOverview(new URLSearchParams(window.location.search).get('view') === 'overview');
@@ -314,7 +315,7 @@ export default function ImmersiveWork({ stages, featured, onOpen, onCancelPendin
     <div ref={cursorRef} className="immersiveCursor" aria-hidden="true"><span>VIEW</span></div>
     <span className="immersiveEdgeLabel" aria-hidden="true">SHI YI — DESIGN & EXPLORATION — 2026</span>
     </div>
-    {(archiveMounted || (overview && !hidden && !suspended)) && <WorkArchive projects={ordered} visible={visible} category={filter} counts={counts} onCategoryChange={chooseFilter} hidden={!overview} onOpen={openFromOverview}/>}
+    {(archiveMounted || (overview && !hidden && !suspended)) && <WorkArchive visible={visible} category={filter} counts={counts} onCategoryChange={chooseFilter} hidden={!overview} onOpen={openFromOverview}/>}
   </section>;
 }
 
