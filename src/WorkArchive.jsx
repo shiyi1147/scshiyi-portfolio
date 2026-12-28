@@ -1,6 +1,7 @@
-import { featured, overviewSections, profile } from './featuredProjects';
+import { featured, overviewCovers, overviewSections, profile } from './featuredProjects';
 import { readingPreview } from './readingPreview';
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { usePreviewUrl } from './PreviewImage';
+import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowDown, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { resumeDownloadUrl, resumeDownloadName } from './resumeAsset';
 import { portfolioDownloadUrl, portfolioDownloadName } from './portfolioAsset';
@@ -12,31 +13,28 @@ const categories = [['all','全部'],['interface','智能表盘'],['motion','AI 
 const pad = value => String(value).padStart(2,'0');
 
 
+const mobileCovers = window.matchMedia('(max-width: 760px)');
+const watchWidth = notify => {
+  mobileCovers.addEventListener('change', notify);
+  return () => mobileCovers.removeEventListener('change', notify);
+};
+
 function CoverImage({ src, priority, ...props }) {
   const frame = useRef(null);
   const [near, setNear] = useState(false);
-  const small = readingPreview(src);
-  const pending = priority && window.__portfolioLandingImages?.get(new URL(small, document.baseURI).href);
-  const [preview, setPreview] = useState(null);
-  useEffect(() => {
-    if (!pending) return;
-    let active = true;
-    pending.then(url => { if (active) setPreview({ small, url: url || small }); });
-    return () => { active = false; };
-  }, [pending, small]);
+  const preview = usePreviewUrl(src);
   useEffect(() => {
     if (priority || near) return;
     if (!window.IntersectionObserver) { setNear(true); return; }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) setNear(true);
-    }, { root: frame.current.closest('.workArchive'), rootMargin: '220px 0px' });
+    }, { root: frame.current.closest('.workArchive'), rootMargin: '72px 0px' });
     observer.observe(frame.current.closest('.archiveCardImage'));
     return () => observer.disconnect();
   }, [priority, near, src]);
-  if ((!priority && !near) || (pending && preview?.small !== small)) return <picture className="archiveCover" ref={frame}/>;
+  if ((!priority && !near) || !preview) return <picture className="archiveCover" ref={frame}/>;
   return <picture className="archiveCover" key={src}>
-    {small !== src && <source media="(max-width: 760px)" srcSet={pending ? preview.url : small}/>}
-    <img src={src} loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'low'} decoding="async" alt=""
+    <img src={preview} data-cover-src={src} loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'low'} decoding="async" alt=""
       onLoad={event => { event.currentTarget.parentElement.dataset.state = 'ready'; }}
       onError={event => { event.currentTarget.parentElement.dataset.state = 'failed'; }} {...props}/>
   </picture>;
@@ -53,13 +51,12 @@ function ArchiveActions() {
 }
 
 function ArchiveCover({ project, priority }) {
-  if (project.id === 'archive-vcg') {
-    const trio = ['圆窗茶影', '雪山云光', '鲸跃云海'].map(label => project.items.find(item => item.label === label)?.thumb);
-    if (trio.every(Boolean)) return <div className="archiveWallpaperTrio">
-      {trio.map(src => <CoverImage key={src} src={src} priority={priority} width="360" height="640" />)}
-    </div>;
-  }
-  return <CoverImage priority={priority} src={project.preview || project.cover} width="640" height="400"/>;
+  const small = useSyncExternalStore(watchWidth, () => mobileCovers.matches);
+  const covers = overviewCovers(project).map(src => small ? readingPreview(src) : src);
+  if (covers.length === 3) return <div className="archiveWallpaperTrio">
+    {covers.map(src => <CoverImage key={src} src={src} priority={priority} width="360" height="640" />)}
+  </div>;
+  return <CoverImage priority={priority} src={covers[0]} width="640" height="400"/>;
 }
 
 export default function WorkArchive({ visible, category, counts, onCategoryChange, hidden, onOpen }) {

@@ -27,7 +27,7 @@ const filmFeature = {
   title:'幻想影像', role:'用横屏展现建筑群，用竖屏引导视线上移，完成生成与剪辑。', result:'AI 影像探索',
 };
 
-const requestedRole = new URLSearchParams(window.location.search).get('role');
+const requestedRole = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('role');
 export const applicationRole = Object.hasOwn(applications, requestedRole) ? requestedRole : '';
 export const profile = applications[applicationRole] || {
   title:'创意视觉与品牌设计',
@@ -38,6 +38,25 @@ export const featured = profile.order ? new Map(profile.order.map(key => {
   const id = 'archive-' + key;
   return [id, key === 'film' ? filmFeature : defaultFeatured.get(id)];
 })) : defaultFeatured;
+
+// The inline landing script needs the same order before React starts.
+export const featuredOrders = {
+  default: [...defaultFeatured.keys()],
+  ...Object.fromEntries(Object.entries(applications).map(([role, { order }]) =>
+    [role, order.map(key => 'archive-' + key)])),
+};
+
+// Keep the loading text in the overview font while the viewer downloads.
+export const viewerLoading = { status: '正在打开作品…', back: '返回作品' };
+export const motionReviewLabel = '雪山云光';
+
+export function overviewCovers(project) {
+  if (project.id === 'archive-vcg') {
+    const trio = ['圆窗茶影', motionReviewLabel, '鲸跃云海'].map(label => project.items.find(item => item.label === label)?.thumb);
+    if (trio.every(Boolean)) return trio;
+  }
+  return [project.preview || project.cover];
+}
 
 export function overviewSections(projects) {
   const highlights = [...featured.keys()].map(id => projects.find(project => project.id === id)).filter(Boolean);

@@ -1,16 +1,7 @@
 import { gsap } from 'gsap';
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-export default function RefractiveBackdrop({ src: landscapeSrc, mobileSrc, reduced }) {
-  const [portrait, setPortrait] = useState(() => window.matchMedia('(max-aspect-ratio: 4/5)').matches);
-  useEffect(() => {
-    if (!mobileSrc) return;
-    const query = window.matchMedia('(max-aspect-ratio: 4/5)');
-    const update = () => setPortrait(query.matches);
-    update(); query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
-  }, [mobileSrc]);
-  const src = portrait && mobileSrc ? mobileSrc : landscapeSrc;
+export default function RefractiveBackdrop({ src, reduced }) {
   const mountRef = useRef(null);
   const engineRef = useRef(null);
   const [ready, setReady] = useState(false);

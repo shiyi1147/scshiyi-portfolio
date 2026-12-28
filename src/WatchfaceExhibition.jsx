@@ -1,3 +1,4 @@
+import PreviewImage from './PreviewImage';
 import CaseActions from './CaseActions';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -131,7 +132,7 @@ export default function WatchfaceExhibition({ project, onClose, directoryToggle,
       <div className="wcDirectoryHeading"><div><p className="wcEyebrow">{designs.length} DESIGNS · SMALL SCREENS, MANY STORIES</p><h1>腕间万象</h1><p>{project.summary}</p></div><span className="wcDirectoryCount">{designs.length} <small>款表盘</small></span></div>
       <nav className="wcFilters" aria-label="表盘风格分类">{categories.map(category=><button type="button" key={category} aria-pressed={filter===category} onClick={()=>{setFilter(category);directoryRef.current.scrollTop=0;}}>{category}<span>{category==='全部'?designs.length:designs.filter(d=>d.category===category).length}</span></button>)}</nav>
       <div className={`wcGrid${showLeadRow?' is-curated':''}`}>{visible.map((design,index)=><button type="button" className={`wcCard${design.category==='重点案例'?' is-featured':''}${showLeadRow&&index<3?' is-lead':''}`} key={design.id} data-project={design.id} ref={node=>{if(node)cardRefs.current.set(design.id,node);else cardRefs.current.delete(design.id);}} onClick={()=>{setSelectedId(design.id);setFrame(0);setImageError(false);setMediaAttempt(0);}} aria-label={`查看${design.title}`}>
-        <div className="wcCardArt"><div className="wcCardPreview"><img src={design.cover} alt="" width="432" height="514" loading="lazy" decoding="async" draggable="false"/></div>{design.category==='重点案例'&&<span className="wcFeaturedTag">重点案例</span>}</div>
+        <div className="wcCardArt"><div className="wcCardPreview"><PreviewImage src={design.cover} alt="" width="432" height="514" loading="lazy" fetchPriority={index < 3 ? 'high' : 'low'} decoding="async" draggable="false"/></div>{design.category==='重点案例'&&<span className="wcFeaturedTag">重点案例</span>}</div>
         <div className="wcCardCaption"><div><h2>{design.title}</h2><span className="wcVersionInfo">{variantInfo[design.title] || `${design.items.length} 张预览`}</span><p>{featuredWatchfaces.get(design.id) || design.category}</p></div><ArrowUpRight size={19}/></div>
       </button>)}</div><p className="wcDirectoryEnd">选择一款表盘，查看完整设计与细节。</p>
       <CaseActions nextProject={nextProject} onNextProject={onNextProject}/>

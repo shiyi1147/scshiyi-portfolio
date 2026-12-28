@@ -31,22 +31,42 @@
     document.documentElement.classList.add('portfolio-entering');
     window.__portfolioEntrance.watchdog = setTimeout(() => document.documentElement.classList.remove('portfolio-entering'), 8000);
   }
-  const phoneOverview = overview && matchMedia('(max-width: 760px)').matches;
-  if (!home && !phoneOverview) return;
-  const artwork = media.shanhai[innerWidth <= 760 ? 'mobile' : 'desktop'];
-  const scenery = media.scene[innerWidth / innerHeight < .95 ? 'mobile' : 'desktop'];
   window.__portfolioLandingImages = new Map();
-  const urls = phoneOverview ? ["assets/reading-previews/b799c3b9a133f2fc.webp","assets/reading-previews/9b7a0f8395cbb2ca.webp","assets/reading-previews/8925e69e870d82d7.webp"] : [artwork.src, scenery.src];
-  urls.forEach(path => {
+  window.__portfolioPreload = (path, priority, wait) => {
     const src = new URL(path, document.baseURI).href;
     // Share the downloaded bytes with every rendered copy, including when the
     // browser's HTTP cache is disabled. Document-owned blob URLs die on unload.
-    const ready = fetch(src, { priority: 'high' }).then(response => {
+    if (window.__portfolioLandingImages.has(src)) return;
+    const start = () => fetch(src, { priority });
+    const ready = (wait ? wait.then(start) : start()).then(response => {
       if (!response.ok) throw new Error('Preview unavailable');
       return response.blob();
     }).then(blob => URL.createObjectURL(blob)).catch(() => null);
     window.__portfolioLandingImages.set(src, ready);
-  });
+  };
+  if (home) {
+    const artwork = media.shanhai[innerWidth <= 760 ? 'mobile' : 'desktop'];
+    const scenery = media.scene[innerWidth / innerHeight < .95 ? 'mobile' : 'desktop'];
+    [artwork, scenery].forEach(item => window.__portfolioPreload(item.src, 'high'));
+    return;
+  }
+  if (!overview || navigator.connection?.saveData) return;
+  const { orders, covers } = {"orders":{"default":["archive-vcg","archive-shengsi","archive-watchfaces","archive-nutrition"],"brand":["archive-shengsi","archive-nutrition","archive-vcg","archive-watchfaces"],"visual":["archive-vcg","archive-shengsi","archive-watchfaces","archive-nutrition"],"trainee":["archive-nutrition","archive-shengsi","archive-vcg","archive-watchfaces"],"ai":["archive-vcg","archive-film","archive-watchfaces","archive-nutrition"]},"covers":{"archive-vcg":[[["assets/vcg-selected/light-tea-thumb.webp",21626],["assets/reading-previews/b799c3b9a133f2fc.webp",4830]],[["assets/vcg-motion/sunlit-peak-thumb.webp",11442],["assets/reading-previews/9b7a0f8395cbb2ca.webp",4366]],[["assets/vcg-selected/nature-whale-thumb.webp",34140],["assets/reading-previews/8925e69e870d82d7.webp",6424]]],"archive-shengsi":[[["assets/shengsi/cards/collection-card.webp",82272],["assets/reading-previews/ba2a50d06df12a74.webp",17178]]],"archive-watchfaces":[[["assets/posters/watchfaces/collection-featured-thumb.webp",27452],["assets/reading-previews/a135a9d71bc9f134.webp",7856]]],"archive-nutrition":[[["assets/brand-covers/nutrition-card.webp",79284],["assets/reading-previews/c5863cf038c9f71c.webp",20976]]],"archive-film":[[["assets/portfolio/film-cloud-thumb.webp",24798],["assets/portfolio/film-cloud-thumb.webp",24798]]]}};
+  const role = new URLSearchParams(location.search).get('role');
+  const ids = Object.hasOwn(orders, role) ? orders[role] : orders.default;
+  const variant = matchMedia('(max-width: 760px)').matches ? 1 : 0;
+  // A full row of desktop covers can outweigh the application itself. Allow
+  // the mobile set up front, but keep large transfers off the script's path.
+  const appReady = new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}));
+  let remaining = 64 * 1024;
+  for (const id of ids) {
+    for (const pair of covers[id]) {
+      const [path, bytes] = pair[variant];
+      const early = bytes <= remaining;
+      if (early) remaining -= bytes;
+      window.__portfolioPreload(path, 'low', early ? null : appReady);
+    }
+  }
 })();
 
 </script>

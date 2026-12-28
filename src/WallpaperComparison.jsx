@@ -8,7 +8,7 @@ import './WallpaperComparison.css';
 
 const smooth = value => value * value * (3 - 2 * value);
 
-export default function WallpaperComparison({ comparison }) {
+export default function WallpaperComparison({ comparison, enabled = true }) {
   const reduced = useReducedMotion();
   const stageRef = useRef(null);
   const beforeRef = useRef(null);
@@ -30,7 +30,9 @@ export default function WallpaperComparison({ comparison }) {
   const [playing, setPlaying] = useState(false);
 
   const [attempt, setAttempt] = useState(0);
-  const imageUrl = src => retryMediaUrl(fullscreen ? src : readingPreview(src), attempt);
+  const imageUrl = src => enabled || fullscreen || attempt
+    ? retryMediaUrl(fullscreen ? src : readingPreview(src), attempt)
+    : undefined;
   const loaded = () => {
     if ([beforeRef.current, afterRef.current].every(img => img?.complete && img.naturalWidth)) {
       setFailed(false);

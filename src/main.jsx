@@ -1,4 +1,4 @@
-import { featured, profile, overviewSections } from './featuredProjects';
+import { featured, profile, overviewSections, viewerLoading, motionReviewLabel } from './featuredProjects';
 import useProjectLink from './useProjectLink';
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -25,10 +25,12 @@ import { resumeDownloadUrl, resumeDownloadName } from './resumeAsset';
 import { portfolioDownloadUrl, portfolioDownloadName } from './portfolioAsset';
 import { loadProjectExhibition } from './projectExhibitionLoader';
 const ProjectExhibition = lazy(loadProjectExhibition);
-import { portfolioProjects as sourcePortfolioProjects } from './portfolioContent';
-import { archiveProjects as sourceArchiveProjects, wallpaperSelection } from './archiveContent';
+import { portfolioProjects as sourcePortfolioProjects } from './portfolioContent.js?catalog';
+import { archiveProjects as sourceArchiveProjects, wallpaperSelection } from './archiveContent.js?catalog';
 import { withBoboPoster } from './boboPoster';
 import { withWatchfaceCollection } from './watchfaceCollection';
+import watchfaceCover from './watchfaceCover';
+import projectCoverPreview from './projectCoverPreview';
 import { NavigationTransition, usePortfolioNavigation } from './NavigationMotion';
 
 const portfolioProjects = withBoboPoster(sourcePortfolioProjects);
@@ -218,6 +220,38 @@ const shanhaiGallery = Array.from({ length: 17 }, (_, index) => {
   return { label: `山海经系列 / ${String(index + 1).padStart(2, '0')}`, src: asset(`projects/shanhai/${fileName}`), thumb: asset(`projects/shanhai/thumbs/${fileName}`) };
 });
 
+// Start the visible artwork alongside the lazy viewer only on actual navigation.
+// Hover/focus may warm code but must never request project media.
+function preloadProjectIntro(project) {
+  if (!project || navigator.connection?.saveData) return;
+  const image = src => { if (src) window.__portfolioPreload?.(src, 'high'); };
+  switch (project.id) {
+    case 'archive-vcg':
+      image(project.items[0]?.thumb);
+      image(project.items.find(item => item.video && item.label === motionReviewLabel)?.thumb);
+      break;
+    case 'archive-nutrition':
+      image(projectCoverPreview(project));
+      if (project.strategyDecision?.image) window.__portfolioPreload?.(project.strategyDecision.image, 'low');
+      break;
+    case 'archive-shengsi':
+      image(project.coverPortrait && matchMedia('(max-aspect-ratio: 4/5)').matches
+        ? project.coverPortrait : projectCoverPreview(project));
+      break;
+    case 'archive-watchfaces':
+      for (const item of project.items.slice(0, 3)) {
+        const src = watchfaceCover(item);
+        if (src.includes('/watchface-directory/')) image(src);
+      }
+      break;
+  }
+}
+
+function IntroPreload({ project }) {
+  React.useLayoutEffect(() => { preloadProjectIntro(project); }, [project]);
+  return null;
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [entrance, setEntrance] = useState(() => Boolean(window.__portfolioEntrance?.play));
@@ -249,12 +283,13 @@ function App() {
   const closeCase=()=>{setCaseId(null);setCaseEntryRect(null);};
   const entry = featured.get(caseId);
   const loading = selectedCase && <div className="exhibitionLoading">
+    <IntroPreload project={selectedCase}/>
     <div role="status">
-      <small>正在打开作品…</small>
+      <small>{viewerLoading.status}</small>
       <h2>{entry?.title || selectedCase.name || selectedCase.title}</h2>
       {entry && <p>{entry.role}</p>}
     </div>
-    <button type="button" onClick={closeCase}>返回作品</button>
+    <button type="button" onClick={closeCase}>{viewerLoading.back}</button>
   </div>;
   const exhibition=(close,flight)=><Suspense fallback={flight ? <div className="screenFlightLoading" aria-busy="true"/> : loading}><ProjectExhibition key={caseId} project={selectedCase} nextProject={nextCase} directoryProjects={archiveProjects} onSwitchProject={id=>{
     setCaseEntryRect(null);

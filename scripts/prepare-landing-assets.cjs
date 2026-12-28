@@ -18,8 +18,16 @@ module.exports=async function prepareLandingAssets(){
  };
  fs.writeFileSync('src/landingMedia.json',JSON.stringify(manifest,null,2)+'\n');
  const previews=JSON.parse(fs.readFileSync('src/readingPreviews.json','utf8'));
- const covers=Object.entries(previews).filter(([src])=>src.startsWith('assets/vcg-') && src.endsWith('-thumb.webp')).map(([,path])=>path);
- const boot=fs.readFileSync('scripts/landing-boot.js','utf8').replace('__LANDING_MEDIA__',JSON.stringify(manifest)).replace('__OVERVIEW_PREVIEWS__',JSON.stringify(covers));
+ const {featuredOrders,overviewCovers}=await import('../src/featuredProjects.js');
+ const {withWatchfaceCollection}=await import('../src/watchfaceCollection.js');
+ const catalog=withWatchfaceCollection(projects,'');
+ const covers={};
+ for(const id of new Set(Object.values(featuredOrders).flat())){
+  const project=catalog.find(item=>item.id===id);
+  if(!project)throw Error('Unknown featured project: '+id);
+  covers[id]=overviewCovers(project).map(src=>[src,previews[src]||src].map(path=>[path,fs.statSync('public/'+path).size]));
+ }
+ const boot=fs.readFileSync('scripts/landing-boot.js','utf8').replace('__LANDING_MEDIA__',JSON.stringify(manifest)).replace('__OVERVIEW_PREVIEWS__',JSON.stringify({orders:featuredOrders,covers}));
  const html=fs.readFileSync('index.html','utf8');
  const tag='<script id="landing-boot">\n'+boot+'\n</script>';
  const updated=html.includes('<script id="landing-boot">')?html.replace(/<script id="landing-boot">[\s\S]*?<\/script>/,()=>tag):html.replace('    <link rel="preload"', '    '+tag+'\n    <link rel="preload"');

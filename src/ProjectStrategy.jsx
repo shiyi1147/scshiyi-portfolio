@@ -1,3 +1,4 @@
+import PreviewImage from './PreviewImage';
 import SectionNav from './SectionNav';
 import React from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
@@ -17,13 +18,13 @@ export default function ProjectStrategy({ project, coverPreview, onBrowse, onRea
     </header>
     <div className="projectStrategyLayout">
       <div className="projectStrategyVisual">
-        <figure><img src={coverPreview} alt={`${project.name}策划案主视觉`} width="1500" height="1061"/><figcaption>{project.strategyCaption || '品牌策划提案 · 方案展示'}</figcaption></figure>
+        <figure><PreviewImage src={coverPreview} alt={`${project.name}策划案主视觉`} width="1500" height="1061" fetchPriority="high"/><figcaption>{project.strategyCaption || '品牌策划提案 · 方案展示'}</figcaption></figure>
         {!decision&&actions}
         {decision&&<section className="projectStrategyDecision">
           <h4>{decision.title}</h4>
           {decision.evidence && <p className="projectDecisionEvidence">{decision.evidence}</p>}
           <p>{decision.description}</p>
-          <figure><img src={decision.image} alt={decision.caption} width="900" height="636" loading="lazy" decoding="async"/><figcaption>{decision.caption}</figcaption></figure>
+          <figure><PreviewImage src={decision.image} alt={decision.caption} width="900" height="636" loading="lazy" decoding="async"/><figcaption>{decision.caption}</figcaption></figure>
         </section>}
       </div>
       <div className="projectStrategyCopy"><p className="projectStrategyLabel">核心策略</p><ol>{strategy.map(([title,text],index)=><li key={title}><span>{String(index+1).padStart(2,'0')}</span><div><h4>{title}</h4><p>{text}</p></div></li>)}</ol>

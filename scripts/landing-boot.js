@@ -17,20 +17,40 @@
     document.documentElement.classList.add('portfolio-entering');
     window.__portfolioEntrance.watchdog = setTimeout(() => document.documentElement.classList.remove('portfolio-entering'), 8000);
   }
-  const phoneOverview = overview && matchMedia('(max-width: 760px)').matches;
-  if (!home && !phoneOverview) return;
-  const artwork = media.shanhai[innerWidth <= 760 ? 'mobile' : 'desktop'];
-  const scenery = media.scene[innerWidth / innerHeight < .95 ? 'mobile' : 'desktop'];
   window.__portfolioLandingImages = new Map();
-  const urls = phoneOverview ? __OVERVIEW_PREVIEWS__ : [artwork.src, scenery.src];
-  urls.forEach(path => {
+  window.__portfolioPreload = (path, priority, wait) => {
     const src = new URL(path, document.baseURI).href;
     // Share the downloaded bytes with every rendered copy, including when the
     // browser's HTTP cache is disabled. Document-owned blob URLs die on unload.
-    const ready = fetch(src, { priority: 'high' }).then(response => {
+    if (window.__portfolioLandingImages.has(src)) return;
+    const start = () => fetch(src, { priority });
+    const ready = (wait ? wait.then(start) : start()).then(response => {
       if (!response.ok) throw new Error('Preview unavailable');
       return response.blob();
     }).then(blob => URL.createObjectURL(blob)).catch(() => null);
     window.__portfolioLandingImages.set(src, ready);
-  });
+  };
+  if (home) {
+    const artwork = media.shanhai[innerWidth <= 760 ? 'mobile' : 'desktop'];
+    const scenery = media.scene[innerWidth / innerHeight < .95 ? 'mobile' : 'desktop'];
+    [artwork, scenery].forEach(item => window.__portfolioPreload(item.src, 'high'));
+    return;
+  }
+  if (!overview || navigator.connection?.saveData) return;
+  const { orders, covers } = __OVERVIEW_PREVIEWS__;
+  const role = new URLSearchParams(location.search).get('role');
+  const ids = Object.hasOwn(orders, role) ? orders[role] : orders.default;
+  const variant = matchMedia('(max-width: 760px)').matches ? 1 : 0;
+  // A full row of desktop covers can outweigh the application itself. Allow
+  // the mobile set up front, but keep large transfers off the script's path.
+  const appReady = new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}));
+  let remaining = 64 * 1024;
+  for (const id of ids) {
+    for (const pair of covers[id]) {
+      const [path, bytes] = pair[variant];
+      const early = bytes <= remaining;
+      if (early) remaining -= bytes;
+      window.__portfolioPreload(path, 'low', early ? null : appReady);
+    }
+  }
 })();

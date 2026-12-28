@@ -1,3 +1,4 @@
+import PreviewImage from './PreviewImage';
 import CaseActions from './CaseActions';
 import { featured } from './featuredProjects';
 import ProjectDirectory from './ProjectDirectory';
@@ -22,6 +23,17 @@ import ProjectLinkButton from './ProjectLinkButton';
 import retryMediaUrl from './retryMediaUrl';
 import ScreenEntrySurface from './ScreenEntrySurface';
 import projectCoverPreview from './projectCoverPreview';
+import { readingPreview } from './readingPreview';
+import { archiveProjects } from './archiveContent';
+import { portfolioProjects } from './portfolioContent';
+import { withBoboPoster } from './boboPoster';
+import { withWatchfaceCollection } from './watchfaceCollection';
+
+const completeProjects = new Map([
+  ...archiveProjects,
+  ...withWatchfaceCollection(withBoboPoster(archiveProjects), import.meta.env.BASE_URL),
+  ...withBoboPoster(portfolioProjects),
+].map(project => [project.id, project]));
 
 const exhibitionAccents = {
   'archive-shanhai':'#f4ce94', 'archive-vcg':'#a6dffe', 'archive-shengsi':'#81e6dc',
@@ -327,7 +339,7 @@ function StandardProjectExhibition({ directoryToggle, directoryOpen, project, co
       <button type="button" className="exhibitionBack" onClick={isIntro ? close : () => setView('intro')}><ArrowLeft size={13}/>{isIntro ? '全部作品' : '项目封面'}</button>
       <div className="exhibitionControls"><button type="button" onClick={() => step(-1)} disabled={isIntro} aria-label="上一张作品"><ChevronLeft size={18}/></button><span aria-live="polite">{isIntro ? 'OVERVIEW' : `${pad(frame+1)} / ${pad(project.items.length)}`}</span><button type="button" onClick={() => step(1)} disabled={!isIntro && frame === project.items.length - 1} aria-label="下一张作品"><ChevronRight size={18}/></button></div>
       {nextProject && <button type="button" className="exhibitionNextProject" onClick={onNextProject} aria-label={`下个项目：${nextProject.name || nextProject.title}`} title={nextProject.title}>
-        <img src={nextProject.preview || nextProject.items[0]?.thumb || nextProject.cover} alt="" width="58" height="40" decoding="async"/>
+        <PreviewImage src={readingPreview(nextProject.preview || nextProject.items[0]?.thumb || nextProject.cover)} alt="" width="58" height="40" decoding="async" fetchPriority="low" loading="lazy"/>
         <span><small>下个项目</small><strong>{nextProject.name || nextProject.title}</strong></span><ArrowUpRight size={15}/>
       </button>}
     </footer>
@@ -348,15 +360,16 @@ function StandardProjectExhibition({ directoryToggle, directoryOpen, project, co
   </section>, document.body);
 }
 
-export default function ProjectExhibition(props) {
-  const project = useMemo(() => withSelectedVisuals(props.project), [props.project]);
+export default function ProjectExhibition({ project: card, ...props }) {
+  const fullProject = useMemo(() => ({ ...completeProjects.get(card.id), number: card.number }), [card]);
+  const project = useMemo(() => withSelectedVisuals(fullProject), [fullProject]);
   const [directoryOpen,setDirectoryOpen] = useState(false);
   const directoryToggle = <button type="button" className="projectDirectoryToggle" aria-label="切换项目" aria-haspopup="dialog" aria-expanded={directoryOpen} onClick={()=>setDirectoryOpen(true)}><List size={17} aria-hidden="true"/><span>切换项目</span></button>;
   return <>
     {directoryOpen && <ProjectDirectory projects={props.directoryProjects} current={project} onSelect={props.onSwitchProject} onDismiss={()=>setDirectoryOpen(false)}/>}
     <ExhibitionTransition entry={props.entryRect} onClose={props.onClose}>{(close,innerFlight) => {
     const flight=props.screenFlight || innerFlight;
-    return <ExhibitionReady onReady={flight?.onContentReady}>{props.project.id === "archive-watchfaces" ? <WatchfaceExhibition directoryToggle={directoryToggle} {...props} onClose={close}/> : <StandardProjectExhibition directoryOpen={directoryOpen} directoryToggle={directoryToggle} {...props} project={project} coverPreview={props.entryRect?.src || projectCoverPreview(props.project)} entryRect={null} seamlessEntry={Boolean(flight)} flight={flight} onClose={close}/>}</ExhibitionReady>;
+    return <ExhibitionReady onReady={flight?.onContentReady}>{project.id === "archive-watchfaces" ? <WatchfaceExhibition directoryToggle={directoryToggle} {...props} project={project} onClose={close}/> : <StandardProjectExhibition directoryOpen={directoryOpen} directoryToggle={directoryToggle} {...props} project={project} coverPreview={props.entryRect?.src || projectCoverPreview(fullProject)} entryRect={null} seamlessEntry={Boolean(flight)} flight={flight} onClose={close}/>}</ExhibitionReady>;
   }}</ExhibitionTransition></>;
 }
 
